@@ -1,6 +1,7 @@
 import Hero from "@/components/home/Hero";
 import SearchBox from "@/components/home/SearchBox";
 import Services from "@/components/home/Services";
+import Promise from "@/components/home/Promise";
 import HowItWorks from "@/components/home/HowItWorks";
 import HealthCardSection from "@/components/home/HealthCardSection";
 import BloodCta from "@/components/home/BloodCta";
@@ -13,6 +14,7 @@ export default function Home() {
       <SearchBox />
       <Services />
       <HowItWorks />
+      <Promise />
       <HealthCardSection />
       <BloodCta />
       <Faq />

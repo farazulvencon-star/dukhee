@@ -13,6 +13,7 @@ import Table, { type Column } from "@/components/Table";
 import EmptyState from "@/components/EmptyState";
 import Loading, { Spinner, Skeleton } from "@/components/Loading";
 import ModalDemo from "./ModalDemo";
+import { StitchLine, StitchWave, Lotus, PulseStitch, KanthaPattern } from "@/components/decor/Kantha";
 import { colorTokens, supportTokens } from "@/lib/tokens";
 
 export const metadata: Metadata = { title: "স্টাইল গাইড", robots: { index: false, follow: false } };
@@ -87,6 +88,31 @@ export default function StyleGuide() {
             <span className="rounded-card bg-surface px-3 py-2 shadow-lift">shadow-lift</span>
           </div>
         </div>
+      </Block>
+
+      <Block title="নিজস্ব নকশা: কাঁথা ও স্পন্দন">
+        <p className="mb-5 text-muted">নকশিকাঁথার রানিং স্টিচ (ফোঁড়), পদ্ম মোটিফ আর হৃদস্পন্দন — দূঃখির নিজস্ব পরিচয়। পরিমিত ব্যবহার করুন।</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Card className="space-y-4">
+            <p className="font-semibold">StitchLine / StitchWave</p>
+            <StitchLine className="text-primary/40" />
+            <StitchWave className="text-primary/50" />
+          </Card>
+          <Card className="flex items-center gap-4">
+            <Lotus className="h-24 w-24 shrink-0 text-primary/60" />
+            <div><p className="font-semibold">Lotus</p><p className="text-muted">পটভূমির অলংকার, ১০–২৫% স্বচ্ছতায়</p></div>
+          </Card>
+          <div className="relative overflow-hidden rounded-card bg-primary p-5 text-surface">
+            <KanthaPattern id="sg-kantha" className="text-surface opacity-10" />
+            <p className="relative font-semibold">KanthaPattern + PulseStitch</p>
+            <PulseStitch className="relative mt-2 h-10 w-64 text-rating" />
+          </div>
+          <div className="stitched rounded-card border border-border bg-surface p-5 [--stitch:var(--color-primary)]">
+            <p className="font-semibold">.stitched কার্ড</p>
+            <p className="text-muted">ভেতরে ফোঁড়ের বর্ডার; --stitch দিয়ে রং বদলান</p>
+          </div>
+        </div>
+        <p className="mt-4 font-heading text-3xl font-bold"><span className="font-wide">চওড়া শিরোনাম</span> <span className="text-base font-normal text-muted">.font-wide (Anek Bangla wdth অক্ষ)</span></p>
       </Block>
 
       <Block title="বোতাম (Button)">

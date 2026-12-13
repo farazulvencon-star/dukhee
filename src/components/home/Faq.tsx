@@ -13,7 +13,7 @@ const faqs = [
 export default function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-20 pt-4">
-      <SectionTitle title="সাধারণ প্রশ্ন" />
+      <SectionTitle eyebrow="জানতে চান?" title="সাধারণ প্রশ্ন" />
       <div className="space-y-3">
         {faqs.map(({ q, a }) => (
           <details key={q} className="group rounded-card border border-border bg-surface shadow-soft">

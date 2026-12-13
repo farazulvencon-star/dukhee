@@ -76,6 +76,34 @@
 @keyframes heroShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @keyframes blobFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(32px,-24px) scale(1.12); } }
 
+/* ===== কাঁথা ও স্পন্দন: দূঃখির নিজস্ব নকশা ===== */
+
+/* চওড়া শিরোনাম (Anek Bangla-র wdth অক্ষ) */
+.font-wide { font-stretch: 118%; letter-spacing: -0.01em; }
+
+/* কার্ডের ভেতরে কাঁথার ফোঁড়ের মতো ড্যাশ বর্ডার */
+.stitched { position: relative; }
+.stitched::after {
+  content: ""; position: absolute; inset: 6px; pointer-events: none;
+  border: 1.5px dashed var(--stitch, currentColor); border-radius: 8px; opacity: .22;
+  transition: opacity .25s ease, inset .25s ease;
+}
+.stitched:hover::after { opacity: .45; inset: 5px; }
+
+/* ফোঁড়ে আঁকা হৃদস্পন্দন: বাঁ থেকে ডানে আঁকা হয়, তারপর আলতো জ্বলে */
+.pulse-stitch path { stroke-dasharray: 1.4 1.1; }
+.pulse-stitch { clip-path: inset(0 100% 0 0); animation: stitchDraw 2.2s .3s cubic-bezier(.65,0,.35,1) forwards, pulseGlow 3.2s 2.6s ease-in-out infinite; }
+@keyframes stitchDraw { to { clip-path: inset(0 0 0 0); } }
+@keyframes pulseGlow { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* ধীরে ঘোরা পদ্ম */
+.lotus-spin { animation: lotusSpin 90s linear infinite; }
+@keyframes lotusSpin { to { transform: rotate(360deg); } }
+
+/* আড়াআড়ি স্ক্রলের স্ক্রলবার লুকাও */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* কম অ্যানিমেশন পছন্দ করলে সব থামাও */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -84,4 +112,5 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .pulse-stitch { clip-path: none; }
 }

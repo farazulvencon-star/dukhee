@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 
-const anek = Anek_Bangla({ subsets: ["bengali", "latin"], variable: "--font-anek", display: "swap" });
+const anek = Anek_Bangla({ subsets: ["bengali", "latin"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
 const hind = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
