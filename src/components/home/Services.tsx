@@ -1,39 +1,53 @@
+import Link from "next/link";
 import {
-  Stethoscope, Hospital, Star, CalendarCheck, IdCard, Droplet,
-  HeartHandshake, Ambulance, Video, Pill, Tent,
+  Stethoscope, Hospital, CalendarCheck, IdCard, Droplet, HeartHandshake,
+  Ambulance, Video, Pill, Tent, type LucideIcon,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import ServiceCard from "../ServiceCard";
 import SectionTitle from "../SectionTitle";
+import { cn } from "@/lib/cn";
 
-// সব সেবা এখনো তৈরি হচ্ছে — তাই comingSoon; চালু হলে href দিয়ে comingSoon সরাও
-// featured = বড় কার্ড (বেন্টো লেআউট)
-type S = { icon: LucideIcon; title: string; text: string; tone: "primary" | "green" | "emergency" | "rating"; featured?: boolean; points?: string[]; span?: string };
+type Tone = "primary" | "green" | "emergency";
+const tones: Record<Tone, string> = {
+  primary: "bg-primary-soft text-primary",
+  green: "bg-green-soft text-green-strong",
+  emergency: "bg-emergency-soft text-emergency",
+};
 
-const services: S[] = [
-  { icon: Stethoscope, title: "ডাক্তার", text: "সঠিক ডাক্তার খুঁজে নিন, এক নজরে সব তথ্য", tone: "primary", featured: true, points: ["BMDC নম্বর যাচাই", "ফি ও চেম্বারের সময়", "যাচাইকৃত রিভিউ ও রেটিং"], span: "col-span-2 sm:row-span-2" },
-  { icon: Hospital, title: "হাসপাতাল ও ডায়াগনস্টিক", text: "সেবা, দাম ও সনদ", tone: "primary", span: "col-span-2 sm:col-span-1 lg:col-span-2" },
-  { icon: Star, title: "যাচাইকৃত রিভিউ", text: "অনুমোদনের পরেই প্রকাশ", tone: "rating" },
-  { icon: CalendarCheck, title: "সিরিয়াল বুকিং", text: "ঘরে বসে সিরিয়াল", tone: "green" },
-  { icon: IdCard, title: "হেলথ কার্ড", text: "ছাড় ও বিনামূল্যে সেবা", tone: "green", span: "col-span-2 sm:col-span-1 lg:col-span-2" },
-  { icon: Droplet, title: "রক্তদাতা", text: "গ্রুপ ও এলাকা দিয়ে খুঁজুন", tone: "emergency" },
-  { icon: Ambulance, title: "অ্যাম্বুলেন্স", text: "কম খরচে, দ্রুত", tone: "emergency" },
-  { icon: HeartHandshake, title: "নার্স ও হোম কেয়ার", text: "যাচাইকৃত স্বাস্থ্যকর্মী", tone: "primary" },
-  { icon: Video, title: "অনলাইন পরামর্শ", text: "বিশেষজ্ঞের সাথে কথা", tone: "primary" },
-  { icon: Pill, title: "সাশ্রয়ী ওষুধ", text: "ন্যায্য দামে ওষুধ", tone: "green" },
-  { icon: Tent, title: "ফ্রি মেডিকেল ক্যাম্প", text: "আপনার এলাকার ক্যাম্প", tone: "primary", span: "sm:col-span-2 lg:col-span-1" },
+// href = যার "শীঘ্রই আসছে" পাতা আছে; না থাকলে ক্লিক হয় না (ভাঙা লিংক নয়)
+const services: { icon: LucideIcon; label: string; tone: Tone; href?: string }[] = [
+  { icon: Stethoscope, label: "ডাক্তার", tone: "primary", href: "/doctors" },
+  { icon: Hospital, label: "হাসপাতাল", tone: "primary", href: "/hospitals" },
+  { icon: CalendarCheck, label: "সিরিয়াল", tone: "green" },
+  { icon: IdCard, label: "হেলথ কার্ড", tone: "green", href: "/#health-card" },
+  { icon: Droplet, label: "রক্তদাতা", tone: "emergency", href: "/blood" },
+  { icon: Ambulance, label: "অ্যাম্বুলেন্স", tone: "emergency", href: "/ambulance" },
+  { icon: HeartHandshake, label: "নার্স", tone: "primary", href: "/nurses" },
+  { icon: Video, label: "অনলাইন পরামর্শ", tone: "primary" },
+  { icon: Pill, label: "সাশ্রয়ী ওষুধ", tone: "green" },
+  { icon: Tent, label: "মেডিকেল ক্যাম্প", tone: "primary" },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-8 pt-16">
-      <SectionTitle eyebrow="এক প্ল্যাটফর্মে" title="আমাদের সেবা" subtitle="সেবাগুলো ধাপে ধাপে চালু হচ্ছে" />
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-        {services.map(({ span, ...s }) => (
-          <li key={s.title} className={span}>
-            <ServiceCard {...s} comingSoon />
-          </li>
-        ))}
+    <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:pt-24">
+      <SectionTitle align="left" eyebrow="এক জায়গায়" title="সব সেবা" subtitle="সেবাগুলো ধাপে ধাপে চালু হচ্ছে" />
+      <ul className="grid grid-cols-4 gap-x-2 gap-y-6 sm:grid-cols-5 sm:gap-y-8">
+        {services.map(({ icon: Icon, label, tone, href }) => {
+          const inner = (
+            <>
+              <span className={cn("grid h-14 w-14 place-items-center rounded-[18px] transition-transform sm:h-16 sm:w-16", tones[tone], href && "group-hover:-translate-y-0.5")}>
+                <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.75} aria-hidden />
+              </span>
+              <span className="text-[0.95rem] font-medium leading-tight sm:text-base">{label}</span>
+            </>
+          );
+          const cls = "group flex flex-col items-center gap-2 text-center";
+          return (
+            <li key={label}>
+              {href ? <Link href={href} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

@@ -39,8 +39,7 @@ export default function ServiceCard({ icon: Icon, title, text, href, comingSoon,
     </>
   );
   const cls = cn(
-    "stitched relative flex h-full flex-col items-start gap-0 overflow-hidden rounded-card border border-border bg-surface p-4 shadow-soft sm:p-5",
-    t.stitch,
+    "relative flex h-full flex-col items-start gap-0 overflow-hidden rounded-card border border-border bg-surface p-4 shadow-soft sm:p-5",
     featured && "sm:p-6",
     className
   );
