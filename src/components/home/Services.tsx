@@ -18,7 +18,7 @@ const services: { icon: LucideIcon; label: string; tone: Tone; href?: string }[]
   { icon: Stethoscope, label: "ডাক্তার", tone: "primary", href: "/doctors" },
   { icon: Hospital, label: "হাসপাতাল", tone: "primary", href: "/hospitals" },
   { icon: CalendarCheck, label: "সিরিয়াল", tone: "green" },
-  { icon: IdCard, label: "হেলথ কার্ড", tone: "green", href: "/#health-card" },
+  { icon: IdCard, label: "হেলথ কার্ড", tone: "green", href: "/health-card" },
   { icon: Droplet, label: "রক্তদাতা", tone: "emergency", href: "/blood" },
   { icon: Ambulance, label: "অ্যাম্বুলেন্স", tone: "emergency", href: "/ambulance" },
   { icon: HeartHandshake, label: "নার্স", tone: "primary", href: "/nurses" },

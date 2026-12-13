@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, Stethoscope, Droplet, Ambulance, UserRound } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { isActive } from "@/lib/nav";
 
 const items = [
   { href: "/", label: "হোম", icon: House },
@@ -20,7 +21,7 @@ export default function BottomNav() {
     <nav aria-label="নিচের মেনু" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {items.map(({ href, label, icon: Icon, emergency }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          const active = isActive(pathname, href);
           return (
             <li key={href}>
               <Link

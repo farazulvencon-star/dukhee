@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import Logo from "./Logo";
-import { mainNav, EMERGENCY_TEL } from "@/lib/nav";
+import { mainNav, topLinks, EMERGENCY_TEL } from "@/lib/nav";
 
 export default function Footer() {
   return (
@@ -14,7 +14,7 @@ export default function Footer() {
         <div>
           <h2 className="mb-2 text-lg font-semibold text-surface">সেবা</h2>
           <ul>
-            {mainNav.map((n) => (
+            {mainNav.filter((n) => n.href !== "/").map((n) => (
               <li key={n.href}><Link href={n.href} className="inline-flex min-h-11 items-center text-surface/85 hover:text-surface hover:underline">{n.label}</Link></li>
             ))}
           </ul>
@@ -22,7 +22,9 @@ export default function Footer() {
         <div>
           <h2 className="mb-2 text-lg font-semibold text-surface">দূঃখি</h2>
           <ul>
-            <li><Link href="/#health-card" className="inline-flex min-h-11 items-center text-surface/85 hover:text-surface hover:underline">হেলথ কার্ড</Link></li>
+            {topLinks.map((n) => (
+              <li key={n.href}><Link href={n.href} className="inline-flex min-h-11 items-center text-surface/85 hover:text-surface hover:underline">{n.label}</Link></li>
+            ))}
             <li><Link href="/#faq" className="inline-flex min-h-11 items-center text-surface/85 hover:text-surface hover:underline">প্রশ্নোত্তর</Link></li>
             <li><Link href="/login" className="inline-flex min-h-11 items-center text-surface/85 hover:text-surface hover:underline">লগইন</Link></li>
           </ul>

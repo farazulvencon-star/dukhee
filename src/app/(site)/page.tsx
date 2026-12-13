@@ -1,5 +1,5 @@
 import Hero from "@/components/home/Hero";
-import SearchBox from "@/components/home/SearchBox";
+import ServiceTiles from "@/components/home/ServiceTiles";
 import Specialties from "@/components/home/Specialties";
 import Services from "@/components/home/Services";
 import Trust from "@/components/home/Trust";
@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <SearchBox />
+      <ServiceTiles />
       <Specialties />
       <Services />
       <Trust />
