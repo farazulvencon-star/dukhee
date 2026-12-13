@@ -8,7 +8,7 @@ export type Column<T> = { key: string; header: string; render?: (row: T) => Reac
 export default function Table<T extends Record<string, unknown>>({ columns, rows, rowKey, caption, empty }: {
   columns: Column<T>[]; rows: T[]; rowKey: (row: T) => string | number; caption?: string; empty?: { title: string; text?: string };
 }) {
-  if (rows.length === 0) return <EmptyState title={empty?.title ?? "কোনো তথ্য নেই"} text={empty?.text} />;
+  if (rows.length === 0) return <EmptyState title={empty?.title ?? "Nothing here yet"} text={empty?.text} />;
   return (
     <div className="overflow-x-auto rounded-card border border-border bg-surface shadow-soft">
       <table className="w-full min-w-[32rem] border-collapse text-left">

@@ -4,23 +4,23 @@ import Button from "../Button";
 import { EMERGENCY_TEL } from "@/lib/nav";
 
 const faqs = [
-  { q: "দূঃখি কী?", a: "একটি স্বাস্থ্যসেবা প্ল্যাটফর্ম — যাচাইকৃত ডাক্তার ও হাসপাতাল, রিভিউ, সিরিয়াল, রক্তদাতা ও হেলথ কার্ড এক জায়গায়।" },
-  { q: "রিভিউ কীভাবে যাচাই হয়?", a: "প্রতিটি রিভিউ অ্যাডমিন দেখে অনুমোদন দেওয়ার পরেই প্রকাশিত হয়।" },
-  { q: "ডাক্তারদের তথ্য কি যাচাই করা হয়?", a: "হ্যাঁ। BMDC নম্বরসহ তথ্য যাচাইয়ের পরেই ‘যাচাইকৃত’ চিহ্ন দেওয়া হয়।" },
-  { q: "হেলথ কার্ড কারা পাবেন?", a: "মূলত সুবিধাবঞ্চিত মানুষ। আবেদনের নিয়ম শীঘ্রই জানানো হবে।" },
-  { q: "রক্তদাতার ফোন নম্বর কি সবাই দেখবে?", a: "না। রক্তদাতা অনুমতি না দিলে নম্বর কখনো দেখানো হবে না।" },
+  { q: "What is Dukhee?", a: "A healthcare platform for Bangladesh — verified doctors and hospitals, reviews, appointments, blood donors and a health card, all in one place." },
+  { q: "How are reviews checked?", a: "Every review is checked by our team and published only after approval." },
+  { q: "Are doctors verified?", a: "Yes. A doctor is marked verified only after their BMDC registration and details are checked." },
+  { q: "Who can get the Health Card?", a: "Mainly underserved people. We will share how to apply soon." },
+  { q: "Can anyone see a blood donor's phone number?", a: "No. A donor's number is never shown unless they give permission." },
 ];
 
 export default function Faq() {
   return (
-    <section id="faq" className="scroll-mt-20 bg-surface py-16 sm:py-24">
+    <section id="faq" className="scroll-mt-40 border-t border-border bg-surface py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <div>
-          <SectionTitle align="left" eyebrow="প্রশ্নোত্তর" title="আপনার প্রশ্ন" subtitle="আরো কিছু জানতে চাইলে শীঘ্রই আমাদের সাথে যোগাযোগ করতে পারবেন।" />
-          <div className="rounded-card bg-emergency-soft p-5">
-            <p className="font-semibold">জরুরি অবস্থায়?</p>
-            <p className="mt-1 text-muted">জাতীয় জরুরি সেবায় কল করুন।</p>
-            <Button href={EMERGENCY_TEL} variant="emergency" className="mt-4" icon={<Phone />}>৯৯৯-এ কল করুন</Button>
+          <SectionTitle align="left" eyebrow="FAQ" title="Questions & answers" subtitle="Can't find what you need? Contact options are coming soon." />
+          <div className="rounded-[18px] bg-emergency-soft p-5">
+            <p className="font-bold">In an emergency?</p>
+            <p className="mt-1 text-muted">Call the national emergency service.</p>
+            <Button href={EMERGENCY_TEL} variant="emergency" className="mt-4" icon={<Phone />}>Call 999</Button>
           </div>
         </div>
         <div className="divide-y divide-border border-y border-border">

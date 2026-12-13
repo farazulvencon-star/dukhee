@@ -8,17 +8,17 @@ export default function ModalDemo() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>মোডাল খুলুন</Button>
+      <Button variant="outline" onClick={() => setOpen(true)}>Open modal</Button>
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="নিশ্চিত করুন"
+        title="Please confirm"
         footer={<>
-          <Button variant="ghost" onClick={() => setOpen(false)}>বাতিল</Button>
-          <Button onClick={() => setOpen(false)}>ঠিক আছে</Button>
+          <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+          <Button onClick={() => setOpen(false)}>OK</Button>
         </>}
       >
-        <p className="text-muted">এটি একটি উদাহরণ মোডাল। Esc চাপলে বা বাইরে ক্লিক করলে বন্ধ হয়।</p>
+        <p className="text-muted">This is an example modal. Press Esc or click outside to close it.</p>
       </Modal>
     </>
   );

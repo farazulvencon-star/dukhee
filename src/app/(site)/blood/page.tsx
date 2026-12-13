@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { Droplet } from "lucide-react";
 import ComingSoon from "@/components/ComingSoon";
 
-export const metadata: Metadata = { title: "রক্তদাতা" };
+export const metadata: Metadata = { title: "Blood Donors" };
 
 export default function Page() {
   return (
     <ComingSoon
-      title="রক্তদাতা নেটওয়ার্ক"
-      text="রক্তের গ্রুপ ও এলাকা দিয়ে রক্তদাতা খোঁজা এবং নিবন্ধন শীঘ্রই চালু হবে। অনুমতি ছাড়া কারো ফোন নম্বর দেখানো হবে না।"
+      title="Blood Donor Network"
+      text="Searching donors by blood group and area, and donor registration, are coming soon. No one's phone number is ever shown without consent."
       icon={<Droplet className="text-emergency" />}
     />
   );

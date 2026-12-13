@@ -41,8 +41,8 @@ export async function runMigrations(): Promise<MigrationStatus> {
   g.migrationStatus = status;
 
   if (!process.env.DB_NAME || !process.env.DB_USER) {
-    status.error = "DB env ভ্যারিয়েবল সেট করা নেই";
-    console.warn("[migrate] বাদ দেওয়া হলো:", status.error);
+    status.error = "DB env variables are not set";
+    console.warn("[migrate] skipped:", status.error);
     return status;
   }
 
@@ -50,7 +50,7 @@ export async function runMigrations(): Promise<MigrationStatus> {
   try {
     files = (await readdir(DIR)).filter((f) => /^\d{3,}_[\w-]+\.sql$/.test(f)).sort();
   } catch {
-    status.error = "database/migrations ফোল্ডার পাওয়া যায়নি";
+    status.error = "database/migrations folder not found";
     console.warn("[migrate]", status.error);
     return status;
   }
@@ -68,7 +68,7 @@ export async function runMigrations(): Promise<MigrationStatus> {
 
   try {
     const [lockRows] = await conn.query("SELECT GET_LOCK('dukhee_migrate', 60) AS l");
-    if (Number((lockRows as { l: number }[])[0]?.l) !== 1) throw new Error("মাইগ্রেশন লক পাওয়া যায়নি");
+    if (Number((lockRows as { l: number }[])[0]?.l) !== 1) throw new Error("could not get migration lock");
 
     await conn.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
       filename VARCHAR(190) PRIMARY KEY,
@@ -84,13 +84,13 @@ export async function runMigrations(): Promise<MigrationStatus> {
       const sum = createHash("sha256").update(sql).digest("hex");
 
       if (done.has(file)) {
-        if (done.get(file) !== sum) console.warn(`[migrate] সতর্কতা: ${file} চলার পরে বদলানো হয়েছে — আবার চালানো হবে না। নতুন ফাইল বানাও।`);
+        if (done.get(file) !== sum) console.warn(`[migrate] warning: ${file} changed after it ran — not re-run. Add a new file instead.`);
         continue;
       }
       const bad = checkSafe(sql);
-      if (bad) throw new Error(`${file}: নিষিদ্ধ কমান্ড "${bad}"`);
+      if (bad) throw new Error(`${file}: forbidden command "${bad}"`);
 
-      console.log(`[migrate] চলছে: ${file}`);
+      console.log(`[migrate] running: ${file}`);
       try {
         await conn.query(sql);
       } catch (e) {
@@ -103,10 +103,10 @@ export async function runMigrations(): Promise<MigrationStatus> {
     const [cnt] = await conn.query("SELECT COUNT(*) AS c FROM schema_migrations");
     status.total = Number((cnt as { c: number }[])[0]?.c ?? 0);
     status.ok = true;
-    console.log(`[migrate] সম্পন্ন। নতুন: ${status.applied.length}, মোট: ${status.total}`);
+    console.log(`[migrate] done. new: ${status.applied.length}, total: ${status.total}`);
   } catch (e) {
     status.error = (e as Error).message;
-    console.error("[migrate] ব্যর্থ:", status.error);
+    console.error("[migrate] failed:", status.error);
   } finally {
     status.finishedAt = new Date().toISOString();
     await conn.query("SELECT RELEASE_LOCK('dukhee_migrate')").catch(() => {});

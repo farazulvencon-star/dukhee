@@ -4,15 +4,15 @@ import ComingSoon from "@/components/ComingSoon";
 import Button from "@/components/Button";
 import { EMERGENCY_TEL } from "@/lib/nav";
 
-export const metadata: Metadata = { title: "অ্যাম্বুলেন্স" };
+export const metadata: Metadata = { title: "Ambulance" };
 
 export default function Page() {
   return (
     <ComingSoon
-      title="অ্যাম্বুলেন্স"
-      text="দূঃখির কম খরচের অ্যাম্বুলেন্স সেবা শীঘ্রই আসছে। এখন জরুরি প্রয়োজনে জাতীয় জরুরি সেবায় কল করুন।"
+      title="Ambulance"
+      text="Dukhee's low-cost ambulance service is coming soon. In an emergency, call the national emergency service now."
       icon={<Ambulance className="text-emergency" />}
-      extra={<Button href={EMERGENCY_TEL} variant="emergency" size="lg" full icon={<Phone />}>৯৯৯-এ কল করুন</Button>}
+      extra={<Button href={EMERGENCY_TEL} variant="emergency" size="lg" full icon={<Phone />}>Call 999</Button>}
     />
   );
 }

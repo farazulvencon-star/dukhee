@@ -10,9 +10,9 @@ export default function ComingSoon({ title, text, icon, extra }: { title: string
         {icon ?? <Clock />}
       </span>
       <h1 className="text-3xl font-bold text-primary">{title}</h1>
-      <p className="mt-2 text-muted">{text ?? "এই সেবাটি শীঘ্রই আসছে। একটু অপেক্ষা করুন।"}</p>
+      <p className="mt-2 text-muted">{text ?? "This service is coming soon. Thank you for your patience."}</p>
       {extra && <div className="mt-6 w-full">{extra}</div>}
-      <Button href="/" variant="outline" className="mt-6">হোমে ফিরে যান</Button>
+      <Button href="/" variant="outline" className="mt-6">Back to home</Button>
     </section>
   );
 }

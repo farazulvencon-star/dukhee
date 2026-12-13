@@ -1,25 +1,25 @@
-// সাইটের সব নেভিগেশন এক জায়গায়
+// All site navigation in one place
 
-// হেডারের তৃতীয় সারি (ক্যাটাগরি মেনু)
+// Header row 3 (category menu)
 export const mainNav = [
-  { href: "/", label: "হোম" },
-  { href: "/doctors", label: "ডাক্তার" },
-  { href: "/hospitals", label: "হাসপাতাল ও ল্যাব" },
-  { href: "/blood", label: "রক্তদাতা" },
-  { href: "/nurses", label: "নার্স ও হোম কেয়ার" },
-  { href: "/ambulance", label: "অ্যাম্বুলেন্স" },
-  { href: "/health-card", label: "হেলথ কার্ড" },
+  { href: "/", label: "Home" },
+  { href: "/doctors", label: "Doctors" },
+  { href: "/hospitals", label: "Hospitals & Labs" },
+  { href: "/blood", label: "Blood Donors" },
+  { href: "/nurses", label: "Nurses & Home Care" },
+  { href: "/ambulance", label: "Ambulance" },
+  { href: "/health-card", label: "Health Card" },
 ] as const;
 
-// "আরো" ড্রপডাউন — এখনো পাতা নেই, তাই ক্লিক হয় না ("শীঘ্রই")
-export const moreNav = ["অনলাইন পরামর্শ", "সাশ্রয়ী ওষুধ", "ফ্রি মেডিকেল ক্যাম্প"] as const;
+// "More" dropdown — no pages yet, so not clickable ("Soon")
+export const moreNav = ["Online Consultation", "Affordable Medicine", "Free Medical Camps"] as const;
 
-// হেডারের প্রথম সারির ছোট লিংক
+// Header row 1 small links
 export const topLinks = [
-  { href: "/join", label: "সেবাদাতা হোন" },
-  { href: "/health-tips", label: "স্বাস্থ্য তথ্য" },
+  { href: "/join", label: "Become a Provider" },
+  { href: "/health-tips", label: "Health Tips" },
 ] as const;
 
-export const EMERGENCY_TEL = "tel:999"; // জাতীয় জরুরি সেবা
+export const EMERGENCY_TEL = "tel:999"; // Bangladesh national emergency service
 
 export const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));

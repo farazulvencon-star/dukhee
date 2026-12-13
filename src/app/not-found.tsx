@@ -10,7 +10,7 @@ export default function NotFound() {
       <Header />
       <main id="main" className="mx-auto flex w-full max-w-xl flex-1 items-center px-4 py-16">
         <div className="w-full">
-          <EmptyState title="পাতাটি পাওয়া যায়নি" text="লিংকটি ভুল অথবা পাতাটি সরানো হয়েছে।" action={<Button href="/">হোমে ফিরে যান</Button>} />
+          <EmptyState title="Page not found" text="The link may be wrong, or the page has moved." action={<Button href="/">Back to home</Button>} />
         </div>
       </main>
       <Footer />

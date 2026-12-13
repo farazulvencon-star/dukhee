@@ -13,8 +13,8 @@ const styles: Record<Variant, string> = {
 };
 
 const defaults: Partial<Record<Variant, { icon: ReactNode; text: string }>> = {
-  verified: { icon: <BadgeCheck />, text: "যাচাইকৃত" },
-  soon: { icon: <Clock />, text: "শীঘ্রই আসছে" },
+  verified: { icon: <BadgeCheck />, text: "Verified" },
+  soon: { icon: <Clock />, text: "Coming soon" },
 };
 
 export default function Badge({ variant = "neutral", children, className }: { variant?: Variant; children?: ReactNode; className?: string }) {

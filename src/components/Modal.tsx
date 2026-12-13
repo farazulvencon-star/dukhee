@@ -26,7 +26,7 @@ export default function Modal({ open, onClose, title, children, footer }: {
     >
       <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <h2 id="modal-title" className="text-xl font-bold">{title}</h2>
-        <button type="button" onClick={onClose} aria-label="বন্ধ করুন" className="grid h-11 w-11 place-items-center rounded-btn text-muted hover:bg-background">
+        <button type="button" onClick={onClose} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-btn text-muted hover:bg-background">
           <X className="h-5 w-5" aria-hidden />
         </button>
       </div>

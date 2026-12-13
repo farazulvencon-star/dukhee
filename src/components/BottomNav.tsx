@@ -7,18 +7,18 @@ import { cn } from "@/lib/cn";
 import { isActive } from "@/lib/nav";
 
 const items = [
-  { href: "/", label: "হোম", icon: House },
-  { href: "/doctors", label: "ডাক্তার", icon: Stethoscope },
-  { href: "/blood", label: "রক্ত", icon: Droplet },
-  { href: "/ambulance", label: "অ্যাম্বুলেন্স", icon: Ambulance, emergency: true },
-  { href: "/account", label: "অ্যাকাউন্ট", icon: UserRound },
+  { href: "/", label: "Home", icon: House },
+  { href: "/doctors", label: "Doctors", icon: Stethoscope },
+  { href: "/blood", label: "Blood", icon: Droplet },
+  { href: "/ambulance", label: "Ambulance", icon: Ambulance, emergency: true },
+  { href: "/account", label: "Account", icon: UserRound },
 ];
 
 // শুধু মোবাইলে (md-এর নিচে)
 export default function BottomNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="নিচের মেনু" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+    <nav aria-label="Bottom menu" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {items.map(({ href, label, icon: Icon, emergency }) => {
           const active = isActive(pathname, href);

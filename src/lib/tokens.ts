@@ -1,14 +1,14 @@
-// স্টাইল গাইডে দেখানোর জন্য টোকেনের তালিকা। আসল মান globals.css-এর @theme-এ।
+// Token list for the style guide. Real values live in globals.css @theme.
 export const colorTokens = [
-  { name: "primary", hex: "#0F5C66", use: "প্রধান রং, বোতাম, লিংক" },
-  { name: "green", hex: "#1F8A62", use: "যাচাইকৃত, সফলতা" },
-  { name: "emergency", hex: "#C8324B", use: "শুধু জরুরি ও রক্ত" },
-  { name: "rating", hex: "#E9A21B", use: "রেটিং তারা" },
-  { name: "background", hex: "#F5FAF9", use: "পাতার পটভূমি" },
-  { name: "surface", hex: "#FFFFFF", use: "কার্ড, প্যানেল" },
-  { name: "border", hex: "#D9E8E6", use: "বর্ডার, বিভাজক" },
-  { name: "text", hex: "#12333A", use: "মূল লেখা" },
-  { name: "muted", hex: "#56707A", use: "গৌণ লেখা" },
+  { name: "primary", hex: "#0F5C66", use: "Brand, buttons, links" },
+  { name: "green", hex: "#1F8A62", use: "Verified, success" },
+  { name: "emergency", hex: "#C8324B", use: "Emergency and blood only" },
+  { name: "rating", hex: "#E9A21B", use: "Rating stars" },
+  { name: "background", hex: "#F5FAF9", use: "Page background" },
+  { name: "surface", hex: "#FFFFFF", use: "Cards, panels" },
+  { name: "border", hex: "#D9E8E6", use: "Borders, dividers" },
+  { name: "text", hex: "#12333A", use: "Main text" },
+  { name: "muted", hex: "#56707A", use: "Secondary text" },
 ] as const;
 
 export const supportTokens = [

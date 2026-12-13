@@ -1,45 +1,67 @@
 "use client";
 
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { BadgeCheck, Search, ShieldCheck } from "lucide-react";
 import Button from "../Button";
-import { PulseStitch } from "../decor/Kantha";
 
-// ভিডিও: Mixkit #28149 (ফ্রি লাইসেন্স) — public/hero.mp4 ও hero.webm; না চললে অ্যানিমেটেড গ্রেডিয়েন্ট
+// Light banner hero (like a soft promo banner) with the video in a rounded frame.
+// Video: Mixkit #28149 (free licence) — public/hero.mp4 + hero.webm; animated gradient if both fail.
 export default function Hero() {
   const [videoOk, setVideoOk] = useState(true);
 
   return (
-    <section className="hero-fallback relative isolate flex min-h-[64svh] items-end overflow-hidden sm:min-h-[560px] sm:items-center">
-      {videoOk && (
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/hero-poster.jpg"
-          aria-hidden
-          onError={() => setVideoOk(false)}
-        >
-          <source src="/hero.mp4" type="video/mp4" />
-          {/* শেষ source-ও ব্যর্থ হলে তবেই ফলব্যাক */}
-          <source src="/hero.webm" type="video/webm" onError={() => setVideoOk(false)} />
-        </video>
-      )}
-      {/* গাঢ় ওভারলে: মোবাইলে নিচ থেকে, ডেস্কটপে বাঁ দিক থেকে */}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-text/20 sm:bg-gradient-to-r sm:from-text/85 sm:via-primary/60 sm:to-transparent" />
+    <section className="mx-auto max-w-6xl px-4 pt-4 sm:pt-6">
+      <div className="relative overflow-hidden rounded-[24px] border border-border bg-gradient-to-br from-primary-soft via-surface to-green-soft">
+        <div className="grid items-center gap-8 p-5 pb-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:p-14">
+          <div className="animate-fade-up">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-green-strong shadow-soft">
+              <BadgeCheck className="h-4 w-4" aria-hidden /> Trusted care for Bangladesh
+            </span>
+            <h1 className="mt-4 text-[2.4rem] font-extrabold leading-[1.08] text-primary sm:text-5xl lg:text-6xl">
+              Healthcare for<br /> everyone
+            </h1>
+            <p className="mt-4 max-w-md text-lg text-muted">
+              Verified doctors, honest reviews and affordable care — all in one place.
+            </p>
+            <Button href="/doctors" size="lg" className="mt-7 rounded-full px-7" icon={<Search />}>
+              Find a Doctor
+            </Button>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] text-muted">
+              <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-green" aria-hidden /> BMDC verified</li>
+              <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-green" aria-hidden /> Approved reviews only</li>
+            </ul>
+          </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl animate-fade-up px-5 pb-28 pt-20 sm:pb-28">
-        <div className="max-w-xl text-center sm:text-left">
-          <h1 className="font-wide text-[2.9rem] font-bold leading-[1.1] text-surface sm:text-6xl lg:text-7xl">
-            সুস্থতা হোক<br /> সবার
-          </h1>
-          <PulseStitch className="mx-auto mt-4 h-8 w-56 text-rating sm:mx-0 sm:w-72" />
-          <Button href="/doctors" variant="light" size="lg" className="mt-7 rounded-full px-8" icon={<Search />}>
-            ডাক্তার খুঁজুন
-          </Button>
+          <div className="relative">
+            <div className="hero-fallback relative aspect-[4/3] overflow-hidden rounded-[20px] shadow-lift">
+              {videoOk && (
+                <video
+                  className="absolute inset-0 h-full w-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster="/hero-poster.jpg"
+                  aria-hidden
+                  onError={() => setVideoOk(false)}
+                >
+                  <source src="/hero.mp4" type="video/mp4" />
+                  {/* fall back only when the last source fails too */}
+                  <source src="/hero.webm" type="video/webm" onError={() => setVideoOk(false)} />
+                </video>
+              )}
+            </div>
+            <div aria-hidden className="absolute -bottom-4 left-4 flex items-center gap-3 rounded-card bg-surface px-4 py-3 shadow-lift sm:-left-6">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-green-soft text-green-strong">
+                <BadgeCheck className="h-5 w-5" />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-semibold">Verified doctors</span>
+                <span className="block text-sm text-muted">BMDC checked</span>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

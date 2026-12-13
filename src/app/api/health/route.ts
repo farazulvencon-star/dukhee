@@ -9,7 +9,7 @@ export async function GET() {
   const m = getMigrationStatus();
   const migrations = m
     ? { ok: m.ok, total: m.total, appliedNow: m.applied, error: m.error ?? null }
-    : { ok: false, error: "এখনো চলেনি" };
+    : { ok: false, error: "not run yet" };
   try {
     const [rows] = await db.query(
       "SELECT COUNT(*) AS tables FROM information_schema.tables WHERE table_schema = DATABASE()"

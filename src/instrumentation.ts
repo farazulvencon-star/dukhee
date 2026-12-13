@@ -6,6 +6,6 @@ export async function register() {
   try {
     await runMigrations();
   } catch (e) {
-    console.error("[migrate] DB সংযোগ হয়নি:", (e as { code?: string }).code ?? (e as Error).message);
+    console.error("[migrate] DB connection failed:", (e as { code?: string }).code ?? (e as Error).message);
   }
 }
