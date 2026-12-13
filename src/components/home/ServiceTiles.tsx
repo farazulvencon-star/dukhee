@@ -20,7 +20,7 @@ const tiles: { href: string; kicker: string; title: string; icon: LucideIcon; to
 // Soft pastel service cards (kicker + big title + Explore button + large icon)
 export default function ServiceTiles() {
   return (
-    <section aria-label="Main services" className="mx-auto max-w-6xl px-4 pt-10 sm:pt-12">
+    <section aria-label="Main services" className="relative z-10 mx-auto -mt-6 max-w-6xl px-4 sm:-mt-8">
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {tiles.map(({ href, kicker, title, icon: Icon, tone }) => (
           <li key={href}>
