@@ -7,3 +7,4 @@
 - পাসওয়ার্ড bcrypt হ্যাশ। .env কখনো কমিট করবে না।
 - একবারে একটি ধাপ, তারপর ইউজারের অনুমোদনের অপেক্ষা।
 - কমিটের আগে `npm run build` চালাও; পাস করলে নিজেই commit ও push করো।
+- **Hostinger নিয়ম (পুরনো glibc):** Hostinger-এর বিল্ড সার্ভারে GLIBC_2.29+ নেই, তাই native SWC/Turbopack চলে না। সবসময় `next build --webpack` (package.json-এর build স্ক্রিপ্ট) রাখো, কনফিগ শুধু `next.config.mjs` (প্লেইন JS; `next.config.ts` নয়)। `@next/swc-wasm-nodejs` প্যাকেজ next-এর একই ভার্সনে রাখো (WASM fallback); next আপগ্রেড করলে এটাও একই ভার্সনে আপগ্রেড করো। Next.js ডাউনগ্রেড করবে না।

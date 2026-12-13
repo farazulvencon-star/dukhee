@@ -36,7 +36,7 @@
 ## টেক স্ট্যাক
 - Next.js (App Router, TypeScript, Tailwind v4, src/)
 - ডাটাবেস: শুধু Hostinger MySQL, mysql2 + parameterized SQL (`src/lib/db.ts`)
-- হোস্টিং: Hostinger Node.js Web App, GitHub main ব্রাঞ্চ থেকে ডিপ্লয় (build: `npm run build`, start: `npm start`)
+- হোস্টিং: Hostinger Node.js Web App, GitHub main ব্রাঞ্চ থেকে ডিপ্লয় (build: `npm run build` = `next build --webpack`, start: `npm start`; কনফিগ `next.config.mjs`)
 - এনভায়রনমেন্ট ভ্যারিয়েবল: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, AUTH_SECRET
 
 ## কঠোর নিষেধ
@@ -75,9 +75,15 @@
 - নোট: schema.sql-এর users.role এ 'admin' আছে, কিন্তু ব্রিফে hospital admin ও super admin আলাদা — ধাপ ২-এ মাইগ্রেশন দিয়ে রোল ঠিক করতে হবে (যেমন 'hospital_admin','super_admin')।
 - নোট: hero.mp4 এখনো নেই; ফাইল না থাকলে অ্যানিমেটেড গ্রেডিয়েন্ট দেখায়।
 
+### ২০২৬-১২-১৩ — Hostinger বিল্ড সমস্যা সমাধান
+- সমস্যা: Hostinger-এ "GLIBC_2.29 not found" ও "Failed to load next.config.ts" — বিল্ড সার্ভারের glibc পুরনো, native SWC (GLIBC_2.30 লাগে) ও Turbopack চলে না।
+- সমাধান: build স্ক্রিপ্ট `next build --webpack`; `next.config.ts` → `next.config.mjs`; `@next/swc-wasm-nodejs` (next-এর একই ভার্সন) যোগ করা হয়েছে যাতে native SWC ব্যর্থ হলে WASM দিয়ে বিল্ড হয়।
+- যাচাই: অন্য native প্যাকেজ (Tailwind oxide, lightningcss: GLIBC_2.14; sharp: 2.17) পুরনো glibc-এ চলবে। `NEXT_TEST_WASM=1` দিয়ে শুধু WASM-এ বিল্ডও পাস করেছে।
+
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে।
 - এক ধাপ শেষ করে অনুমোদনের জন্য থামা।
+- Next.js ডাউনগ্রেড বা ফিচার বাদ দেওয়া যাবে না; Hostinger-এর জন্য webpack বিল্ড ও .mjs কনফিগ।
 
 ## পরের ধাপ
 - ইউজারের অনুমোদনের পর ধাপ ২: রেজিস্ট্রেশন/লগইন (ফোন + পাসওয়ার্ড, bcrypt), AUTH_SECRET দিয়ে সাইন করা httpOnly সেশন কুকি, রোল মাইগ্রেশন।
