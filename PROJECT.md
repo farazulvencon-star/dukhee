@@ -219,6 +219,10 @@
 - `Services.tsx`: সাদা প্যানেলের আইকন-গ্রিডের বদলে ১০টি প্যাস্টেল কার্ড (২ কলাম মোবাইল / ৩ sm / ৫ lg): রঙিন বর্ডার, সাদা আইকন চিপ, নাম, এক লাইন বর্ণনা, নিজ রঙের সলিড "Explore →" বোতাম। যেসব সেবার পাতা নেই (Appointments, Online Consult, Medicine, Medical Camps) সেগুলো একটু ফিকে + "Coming soon" (ক্লিক হয় না)।
 - লাইভ সেবা আগে সাজানো: Doctors, Hospitals, Blood Donors, Ambulance, Nurses, Health Card।
 
+### ২০২৬-১২-১৩ — "Our services" হিরোর ঠিক নিচে
+ইউজারের নির্দেশ: ৪টি সার্ভিস টাইলের জায়গাতেই "Our services" চাই।
+- `ServiceTiles.tsx` মুছে ফেলা হয়েছে (একই কাজ দুবার হচ্ছিল)। হোমের ক্রম এখন: Hero → Services (১০ কার্ড) → Specialties → Trust → HowItWorks → HealthCard → BloodCta → Faq।
+
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে। কিন্তু **সাইটের লেখা ইংরেজিতে**।
 - এক ধাপ শেষ করে অনুমোদনের জন্য থামা।

@@ -6,7 +6,7 @@ import {
 import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
 
-// Same style as the ServiceTiles cards: pastel card + border, white icon chip, solid button
+// Right under the hero: pastel cards + border, white icon chip, solid colored button
 type Tone = "primary" | "green" | "emergency" | "rating";
 const tones: Record<Tone, { card: string; hover: string; icon: string; btn: string }> = {
   primary: { card: "bg-primary-soft border-primary/15", hover: "hover:border-primary/40", icon: "text-primary", btn: "bg-primary text-surface group-hover:bg-primary-hover" },
@@ -31,8 +31,8 @@ const services: { icon: LucideIcon; label: string; text: string; tone: Tone; hre
 
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-6xl scroll-mt-40 px-4 pt-16 sm:pt-20">
-      <SectionTitle align="left" eyebrow="All in one place" title="Our services" subtitle="We are launching services step by step." className="mb-8" />
+    <section id="services" className="relative z-10 mx-auto max-w-6xl scroll-mt-40 px-4 pt-4 sm:pt-6">
+      <SectionTitle align="left" eyebrow="All in one place" title="Our services" subtitle="We are launching services step by step." className="mb-6" />
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
         {services.map(({ icon: Icon, label, text, tone, href }) => {
           const t = tones[tone];
