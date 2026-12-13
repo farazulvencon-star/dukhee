@@ -140,7 +140,7 @@
 - রক্ত CTA: ৮টি রক্তের গ্রুপ বোতাম → `/blood?group=`।
 - নতুন: `src/lib/blood.ts` (bloodGroups)। SectionTitle-এ `eyebrow` ও `tone="light"`; ServiceCard-এ `featured`, `points`।
 - পরীক্ষিত: ৩৬০px-এ আড়াআড়ি স্ক্রল নেই (হেলথ কার্ডের পেছনের স্তর ৫px বেরিয়ে যাচ্ছিল — ঠিক করা), ২৬টি লিংক 200, কনসোল এরর নেই।
-- GitHub push: এই সেশনে রিপোর push অনুমতি চলে গেছে (403, permissions.push=false) — কমিট লোকাল; ইউজারকে GitHub সংযোগ/Claude অ্যাপের write অনুমতি ঠিক করতে বলা হয়েছে।
+- GitHub push একবার 403 দিয়েছিল (permissions.push=false)। ইউজার GitHub আবার সংযোগ করার পর ঠিক হয়েছে। আবার হলে: https://claude.ai/connect-github এবং https://github.com/settings/installations (Claude অ্যাপ → Configure → রিপো অ্যাক্সেস)।
 
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে।
