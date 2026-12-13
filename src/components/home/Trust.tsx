@@ -21,7 +21,7 @@ export default function Trust() {
           <ul className="grid gap-6 sm:grid-cols-2">
             {points.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-green-soft text-green-strong">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
                   <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
                 </span>
                 <div>
@@ -35,7 +35,7 @@ export default function Trust() {
 
         {/* A sample of how a profile will look — not a real or invented doctor */}
         <div className="relative mx-auto w-full max-w-md" aria-label="Sample profile design">
-          <div aria-hidden className="absolute -inset-4 rounded-[28px] bg-gradient-to-br from-primary-soft to-green-soft sm:-inset-6" />
+          <div aria-hidden className="absolute -inset-4 rounded-[28px] bg-gradient-to-br from-primary-soft to-background sm:-inset-6" />
           <div className="relative rounded-[20px] border border-border bg-surface p-5 shadow-lift sm:p-6">
             <div className="flex items-start gap-4">
               <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
@@ -64,7 +64,7 @@ export default function Trust() {
             <div className="mt-4 border-t border-border pt-4">
               <RatingStars />
             </div>
-            <span className="absolute -top-3 right-5 rounded-full bg-rating px-3 py-0.5 text-sm font-semibold text-text">Sample design</span>
+            <span className="absolute -top-3 right-5 rounded-full border border-border bg-surface px-3 py-0.5 text-sm font-semibold text-muted">Sample design</span>
           </div>
         </div>
       </div>

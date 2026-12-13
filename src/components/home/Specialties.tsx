@@ -11,15 +11,7 @@ import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
 
 // Specialty categories (not doctor data) with common symptoms → /doctors?q=
-type Tone = "primary" | "green" | "emergency" | "rating";
-const tones: Record<Tone, { card: string; icon: string }> = {
-  primary: { card: "bg-primary-soft border-primary/15 hover:border-primary/40", icon: "text-primary" },
-  green: { card: "bg-green-soft border-green/15 hover:border-green/40", icon: "text-green-strong" },
-  emergency: { card: "bg-emergency-soft border-emergency/15 hover:border-emergency/40", icon: "text-emergency" },
-  rating: { card: "bg-rating-soft border-rating/25 hover:border-rating/60", icon: "text-rating" },
-};
-const toneOrder: Tone[] = ["primary", "green", "rating", "emergency"];
-
+// Light: white cards, one accent (primary)
 const items: { name: string; text: string; icon: LucideIcon }[] = [
   { name: "Internal Medicine", text: "Fever, dengue, typhoid, weakness", icon: Stethoscope },
   { name: "General Physician", text: "Cold & flu, fever, headache, body ache", icon: UserRound },
@@ -63,21 +55,20 @@ export default function Specialties() {
       </div>
 
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-        {shown.map(({ name, text, icon: Icon }, i) => {
-          const t = tones[toneOrder[i % toneOrder.length]];
+        {shown.map(({ name, text, icon: Icon }) => {
           return (
             <li key={name}>
               <Link
                 href={`/doctors?q=${encodeURIComponent(name)}`}
-                className={cn("group flex h-full flex-col rounded-[20px] border-2 p-4 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:flex-row sm:items-start sm:gap-4", t.card)}
+                className="group flex h-full flex-col rounded-[20px] border border-border bg-surface p-4 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift sm:flex-row sm:items-start sm:gap-4"
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-surface shadow-soft sm:h-14 sm:w-14">
-                  <Icon aria-hidden strokeWidth={1.75} className={cn("h-6 w-6 sm:h-7 sm:w-7", t.icon)} />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary transition group-hover:bg-primary group-hover:text-surface sm:h-14 sm:w-14">
+                  <Icon aria-hidden strokeWidth={1.75} className="h-6 w-6 sm:h-7 sm:w-7" />
                 </span>
                 <span className="mt-3 min-w-0 sm:mt-0">
                   <span className="flex items-center gap-1 break-words font-heading font-bold leading-tight [hyphens:auto] sm:text-[1.05rem]">
                     {name}
-                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-primary opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
                   </span>
                   <span className="mt-1 block text-sm leading-snug text-muted">{text}</span>
                 </span>
