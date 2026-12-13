@@ -159,6 +159,10 @@
 - মুছে ফেলা: `home/Promise.tsx`। নতুন: `home/Specialties.tsx`, `home/Trust.tsx`। SectionTitle থেকে StitchWave সরানো; ServiceCard থেকে stitched বর্ডার সরানো (decor কম্পোনেন্ট style-guide-এ আছে, ভবিষ্যতে পরিমিত ব্যবহার)।
 - পরীক্ষিত: ভিডিও চলে, ৩৬০px-এ আড়াআড়ি স্ক্রল নেই, ২৮টি লিংক 200, কনসোল এরর নেই।
 
+### ২০২৬-১২-১৩ — GitHub push 403-এর আসল কারণ
+- Claude-এ ভুল GitHub অ্যাকাউন্ট (`shahinuraktertaniya-alt`) সংযুক্ত ছিল, যার dukhee রিপোতে write নেই। ইউজার `farazulvencon-star` দিয়ে আবার সংযোগ করার পর ঠিক।
+- আবার 403 হলে আগে দেখো: `gh api user --jq .login` (হওয়া উচিত farazulvencon-star) ও `gh api repos/farazulvencon-star/dukhee --jq .permissions.push`।
+
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে।
 - এক ধাপ শেষ করে অনুমোদনের জন্য থামা।
