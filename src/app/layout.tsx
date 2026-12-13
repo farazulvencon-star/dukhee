@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: "স্বচ্ছ, সাশ্রয়ী ও জবাবদিহিমূলক স্বাস্থ্যসেবা। যাচাইকৃত ডাক্তার, হাসপাতাল, রিভিউ ও হেলথ কার্ড।",
 };
 
-export const viewport: Viewport = { themeColor: "#0F5C66" };
+export const viewport: Viewport = { themeColor: "#0F5C66", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

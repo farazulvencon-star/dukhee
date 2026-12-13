@@ -24,8 +24,7 @@
 
 ## ডিজাইন
 - সব UI টেক্সট বাংলায়। লাইট থিম, মোবাইল-ফার্স্ট, পরিচ্ছন্ন ও আকর্ষণীয়।
-- রং: primary #0F5C66, green #1F8A62, emergency red #C8324B, rating amber #E9A21B, background #F5FAF9
-  (Tailwind নাম: brand, leaf, alert, amber, mist; brand-dark #0B464E, ink #17312F)
+- রং ও বাকি টোকেন: নিচের "ধাপ ১.৫" লগ দেখো (Tailwind নাম: primary, green, emergency, rating, background, surface, border, text, muted)
 - ফন্ট: Anek Bangla (হেডিং), Hind Siliguri (বডি) — next/font/google দিয়ে
 - হিরো: public/hero.mp4 ফুল-উইডথ ব্যাকগ্রাউন্ড ভিডিও (autoplay, muted, loop, playsinline), শুধু "সুস্থতা হোক সবার" ও একটি বোতাম "ডাক্তার খুঁজুন"। ভিডিও না থাকলে নরম অ্যানিমেটেড গ্রেডিয়েন্ট।
 - হোম: হেডার (জরুরি অ্যাম্বুলেন্স বোতাম), হিরো, সার্চ, সার্ভিস কার্ড, হেলথ কার্ড, FAQ, ফুটার
@@ -56,6 +55,7 @@
 
 ## ধাপসমূহ ও অগ্রগতি
 - [x] ধাপ ১: Next.js সেটআপ, হোম পেজ, /api/health (ডাটাবেস চেক)
+- [x] ধাপ ১.৫: থিম ও ডিজাইন সিস্টেম (Phase 1.5: Theme)
 - [ ] ধাপ ২: রেজিস্ট্রেশন, লগইন, রোল
 - [ ] ধাপ ৩: অ্যাডমিন প্যানেল
 - [ ] ধাপ ৪: ডাক্তার ও হাসপাতাল প্রোফাইল, সার্চ, রিভিউ
@@ -95,6 +95,37 @@
 - লোকাল MariaDB-তে পরীক্ষিত: প্রথম চালুতে টেবিল তৈরি, দ্বিতীয়বার কিছু চলে না, DROP-ওয়ালা ফাইল আটকায়, নতুন নিরাপদ ফাইল চলে, DB env না থাকলেও হোম পেজ চলে।
 - সাইট ডিপ্লয়: GitHub-এ main আপ-টু-ডেট, কিন্তু Hostinger এখনো ডিপ্লয় করেনি — ইউজারকে hPanel-এ Auto-deploy/Redeploy ও env দেখতে বলা হয়েছে।
 
+### ২০২৬-১২-১৩ — ধাপ ১.৫: থিম ও ডিজাইন সিস্টেম (Phase 1.5: Theme)
+**স্টাইল:** বিশ্বাসযোগ্য, শান্ত, আধুনিক স্বাস্থ্যসেবা। শুধু লাইট থিম, মোবাইল-ফার্স্ট (৩৬০px আগে), প্রচুর ফাঁকা জায়গা, কম লেখা, সব বাংলায়।
+
+**টোকেন** (`src/app/globals.css`-এর `@theme`; Tailwind-এর ডিফল্ট রং বন্ধ `--color-*: initial`, তাই কম্পোনেন্টে hex/`white`/`black` লেখা যাবে না):
+| টোকেন | মান | ব্যবহার |
+|---|---|---|
+| primary | #0F5C66 | প্রধান, বোতাম, লিংক (hover #0B4A52, soft #E3F0EF) |
+| green | #1F8A62 | যাচাইকৃত/সফল (লেখার জন্য green-strong #17704F, soft #E4F3EC) |
+| emergency | #C8324B | **শুধু জরুরি ও রক্ত** (hover #A9283E, soft #FBE9EC) |
+| rating | #E9A21B | রেটিং তারা (soft #FDF3DF) |
+| background | #F5FAF9 | পাতার পটভূমি |
+| surface | #FFFFFF | কার্ড/প্যানেল, গাঢ় পটভূমিতে লেখা |
+| border | #D9E8E6 | বর্ডার |
+| text | #12333A | মূল লেখা; ওভারলে `bg-text/50` |
+| muted | #56707A | গৌণ লেখা |
+- ফন্ট: next/font — Anek Bangla (`font-heading`, h1–h4), Hind Siliguri (`font-body`), বডি ন্যূনতম ১৬px (`text-xs` ব্যবহার নিষেধ; ছোট লেবেল সর্বনিম্ন `text-sm`)।
+- রেডিয়াস: `rounded-card` 12px, `rounded-btn` 8px। ছায়া: `shadow-soft`, `shadow-lift`। টাচ টার্গেট ন্যূনতম ৪৪px (`min-h-11`)।
+- অ্যানিমেশন: শুধু হালকা (`animate-fade-up`, হোভার); `prefers-reduced-motion` হলে সব বন্ধ। ফোকাস: ৩px primary outline। "মূল অংশে যান" স্কিপ লিংক।
+- `src/lib/tokens.ts` = স্টাইল গাইডের তালিকা; globals.css বদলালে এটাও বদলাও।
+
+**কম্পোনেন্ট** (`src/components/`, অ্যাডমিনেও ব্যবহারযোগ্য): Button (`variant`: primary/secondary/outline/ghost/emergency/light, `href` দিলে লিংক, `buttonClass()` হেল্পার), Input, Select (label/hint/error, `groups`), Field, Card, ServiceCard (`comingSoon` হলে ক্লিক হয় না), Badge (verified/soon/neutral/warning/emergency), RatingStars (count না থাকলে "এখনো রিভিউ নেই"), SectionTitle, Modal (নেটিভ `<dialog>`), Table (`Column<T>`, খালি হলে EmptyState), EmptyState, Loading (Spinner, Skeleton), Header, MobileMenu, BottomNav (মোবাইলে), Footer, Logo, ComingSoon। হোম সেকশন: `src/components/home/`।
+- সহায়ক: `src/lib/cn.ts`, `src/lib/nav.ts` (মেনু + `EMERGENCY_TEL`), `src/lib/districts.ts` (৮ বিভাগ, ৬৪ জেলা)।
+
+**লেআউট:** পাবলিক পাতা `src/app/(site)/` রুট গ্রুপে — `(site)/layout.tsx`-এ Header, Footer, BottomNav। অ্যাডমিন পরে নিজস্ব লেআউট পাবে (`src/app/admin/`)।
+- হেডার: লোগো, ডাক্তার, হাসপাতাল, রক্তদাতা, নার্স, লগইন, লাল "জরুরি অ্যাম্বুলেন্স" (tel:999)। হেডারে backdrop-blur দেওয়া যাবে না — এতে fixed মোবাইল মেনুর ব্যাকড্রপ কেটে যায় (সমাধান করা সমস্যা)।
+- মোবাইল বটম নেভ: হোম, ডাক্তার, রক্ত, অ্যাম্বুলেন্স, অ্যাকাউন্ট।
+
+**হোম:** হিরো (ভিডিও/অ্যানিমেটেড ফলব্যাক + গাঢ় ওভারলে) → হিরোর নিচে ঝুলন্ত সার্চ (কী খুঁজছেন + জেলা) → সেবা কার্ড (lucide লাইন আইকন, সব "শীঘ্রই আসছে") → কীভাবে কাজ করে (৩ ধাপ) → হেলথ কার্ড (নমুনা নকশা) → রক্তদান CTA → FAQ → ফুটার।
+- ভাঙা লিংক নেই: /doctors, /hospitals, /blood, /nurses, /login, /account, /ambulance — সব "শীঘ্রই আসছে" পাতা (/ambulance-এ ৯৯৯ কল বোতাম)। /style-guide (noindex) — সব রং, ফন্ট, কম্পোনেন্ট।
+- পরীক্ষিত: ৩৬০px-এ আড়াআড়ি স্ক্রল নেই, সব অভ্যন্তরীণ লিংক 200, কনসোল এরর নেই, মোডাল Esc-এ বন্ধ, মেনু Esc-এ বন্ধ।
+
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে।
 - এক ধাপ শেষ করে অনুমোদনের জন্য থামা।
@@ -102,4 +133,5 @@
 - Next.js ডাউনগ্রেড বা ফিচার বাদ দেওয়া যাবে না; Hostinger-এর জন্য webpack বিল্ড ও .mjs কনফিগ।
 
 ## পরের ধাপ
+- ইউজার /style-guide ও হোম পেজ দেখে অনুমোদন দেবেন।
 - ইউজারের অনুমোদনের পর ধাপ ২: রেজিস্ট্রেশন/লগইন (ফোন + পাসওয়ার্ড, bcrypt), AUTH_SECRET দিয়ে সাইন করা httpOnly সেশন কুকি, রোল মাইগ্রেশন `002_...sql` (hospital_admin, super_admin)।

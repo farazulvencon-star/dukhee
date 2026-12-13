@@ -1,39 +1,87 @@
 @import "tailwindcss";
 
+/*
+ * দূঃখি ডিজাইন টোকেন — রং/রেডিয়াস/ছায়া এখানেই একবার।
+ * কম্পোনেন্টে কখনো hex কোড লিখবে না; Tailwind ক্লাস ব্যবহার করো
+ * (bg-primary, text-muted, border-border, rounded-card, shadow-soft ...)।
+ * src/lib/tokens.ts-এর তালিকা (স্টাইল গাইডের জন্য) এর সাথে মিলিয়ে রাখো।
+ */
 @theme {
-  --color-brand: #0F5C66;
-  --color-brand-dark: #0B464E;
-  --color-leaf: #1F8A62;
-  --color-alert: #C8324B;
-  --color-amber: #E9A21B;
-  --color-mist: #F5FAF9;
-  --color-ink: #17312F;
+  --color-*: initial;
+  --color-primary: #0F5C66;
+  --color-primary-hover: #0B4A52;
+  --color-primary-soft: #E3F0EF;
+  --color-green: #1F8A62;
+  --color-green-strong: #17704F; /* হালকা পটভূমিতে সবুজ লেখার জন্য (কন্ট্রাস্ট) */
+  --color-green-soft: #E4F3EC;
+  --color-emergency: #C8324B; /* শুধু জরুরি ও রক্ত */
+  --color-emergency-hover: #A9283E;
+  --color-emergency-soft: #FBE9EC;
+  --color-rating: #E9A21B;
+  --color-rating-soft: #FDF3DF;
+  --color-background: #F5FAF9;
+  --color-surface: #FFFFFF;
+  --color-border: #D9E8E6;
+  --color-text: #12333A;
+  --color-muted: #56707A;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
   --font-heading: var(--font-anek), "Hind Siliguri", sans-serif;
   --font-body: var(--font-hind), sans-serif;
+
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-full: 9999px;
+
+  --shadow-soft: 0 1px 2px rgb(18 51 58 / 0.04), 0 4px 16px rgb(18 51 58 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(18 51 58 / 0.05), 0 12px 32px rgb(18 51 58 / 0.10);
+
+  --animate-fade-up: fadeUp 0.5s ease-out both;
 }
 
-html { scroll-behavior: smooth; }
-body {
-  background: var(--color-mist);
-  color: var(--color-ink);
-  font-family: var(--font-body);
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
-h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem; /* ন্যূনতম ১৬px */
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.25; color: var(--color-text); }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--color-primary-soft); }
+}
 
 /* ভিডিও না থাকলে নরম অ্যানিমেটেড ব্যাকগ্রাউন্ড */
 .hero-fallback {
-  background: linear-gradient(120deg, #0F5C66, #1F8A62, #0B464E, #2a9d8f);
+  background: linear-gradient(120deg, var(--color-primary), var(--color-green), var(--color-primary-hover), var(--color-primary));
   background-size: 300% 300%;
-  animation: heroShift 16s ease-in-out infinite;
+  animation: heroShift 18s ease-in-out infinite;
 }
 .hero-blob {
-  position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .35;
-  animation: blobFloat 18s ease-in-out infinite;
+  position: absolute; border-radius: 9999px; filter: blur(64px); opacity: .3;
+  animation: blobFloat 20s ease-in-out infinite;
 }
 @keyframes heroShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-@keyframes blobFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.15); } }
+@keyframes blobFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(32px,-24px) scale(1.12); } }
 
+/* কম অ্যানিমেশন পছন্দ করলে সব থামাও */
 @media (prefers-reduced-motion: reduce) {
-  .hero-fallback, .hero-blob { animation: none; }
-  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
