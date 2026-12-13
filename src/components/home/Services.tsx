@@ -1,56 +1,73 @@
 import Link from "next/link";
 import {
-  Stethoscope, Hospital, CalendarCheck, IdCard, Droplet, HeartHandshake,
+  ArrowRight, Stethoscope, Hospital, CalendarCheck, IdCard, Droplet, HeartHandshake,
   Ambulance, Video, Pill, Tent, type LucideIcon,
 } from "lucide-react";
 import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
 
-type Tone = "primary" | "green" | "emergency";
-const tones: Record<Tone, string> = {
-  primary: "bg-primary-soft text-primary",
-  green: "bg-green-soft text-green-strong",
-  emergency: "bg-emergency-soft text-emergency",
+// Same style as the ServiceTiles cards: pastel card + border, white icon chip, solid button
+type Tone = "primary" | "green" | "emergency" | "rating";
+const tones: Record<Tone, { card: string; hover: string; icon: string; btn: string }> = {
+  primary: { card: "bg-primary-soft border-primary/15", hover: "hover:border-primary/40", icon: "text-primary", btn: "bg-primary text-surface group-hover:bg-primary-hover" },
+  green: { card: "bg-green-soft border-green/15", hover: "hover:border-green/40", icon: "text-green-strong", btn: "bg-green-strong text-surface group-hover:bg-green" },
+  emergency: { card: "bg-emergency-soft border-emergency/15", hover: "hover:border-emergency/40", icon: "text-emergency", btn: "bg-emergency text-surface group-hover:bg-emergency-hover" },
+  rating: { card: "bg-rating-soft border-rating/25", hover: "hover:border-rating/60", icon: "text-rating", btn: "bg-rating text-text group-hover:brightness-95" },
 };
 
-// href = has a "coming soon" page; otherwise not clickable (no broken links)
-const services: { icon: LucideIcon; label: string; tone: Tone; href?: string }[] = [
-  { icon: Stethoscope, label: "Doctors", tone: "primary", href: "/doctors" },
-  { icon: Hospital, label: "Hospitals", tone: "primary", href: "/hospitals" },
-  { icon: CalendarCheck, label: "Appointments", tone: "green" },
-  { icon: IdCard, label: "Health Card", tone: "green", href: "/health-card" },
-  { icon: Droplet, label: "Blood Donors", tone: "emergency", href: "/blood" },
-  { icon: Ambulance, label: "Ambulance", tone: "emergency", href: "/ambulance" },
-  { icon: HeartHandshake, label: "Nurses", tone: "primary", href: "/nurses" },
-  { icon: Video, label: "Online Consult", tone: "primary" },
-  { icon: Pill, label: "Medicine", tone: "green" },
-  { icon: Tent, label: "Medical Camps", tone: "primary" },
+// href = has a page; otherwise "Coming soon" and not clickable (no broken links)
+const services: { icon: LucideIcon; label: string; text: string; tone: Tone; href?: string }[] = [
+  { icon: Stethoscope, label: "Doctors", text: "Verified specialists", tone: "primary", href: "/doctors" },
+  { icon: Hospital, label: "Hospitals", text: "Hospitals and labs", tone: "green", href: "/hospitals" },
+  { icon: Droplet, label: "Blood Donors", text: "Find donors by group", tone: "emergency", href: "/blood" },
+  { icon: Ambulance, label: "Ambulance", text: "Emergency transport", tone: "rating", href: "/ambulance" },
+  { icon: HeartHandshake, label: "Nurses", text: "Nursing and home care", tone: "primary", href: "/nurses" },
+  { icon: IdCard, label: "Health Card", text: "Your records in one card", tone: "green", href: "/health-card" },
+  { icon: CalendarCheck, label: "Appointments", text: "Book a visit online", tone: "primary" },
+  { icon: Video, label: "Online Consult", text: "Talk to a doctor online", tone: "green" },
+  { icon: Pill, label: "Medicine", text: "Affordable medicines", tone: "rating" },
+  { icon: Tent, label: "Medical Camps", text: "Free health camps", tone: "primary" },
 ];
 
 export default function Services() {
   return (
     <section id="services" className="mx-auto max-w-6xl scroll-mt-40 px-4 pt-16 sm:pt-20">
-      <div className="rounded-[24px] border border-border bg-surface p-5 sm:p-10">
-        <SectionTitle align="left" eyebrow="All in one place" title="Our services" subtitle="We are launching services step by step." className="mb-8" />
-        <ul className="grid grid-cols-4 gap-x-2 gap-y-6 sm:grid-cols-5 sm:gap-y-8">
-          {services.map(({ icon: Icon, label, tone, href }) => {
-            const inner = (
-              <>
-                <span className={cn("grid h-14 w-14 place-items-center rounded-[16px] transition-transform sm:h-16 sm:w-16", tones[tone], href && "group-hover:-translate-y-0.5")}>
-                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.75} aria-hidden />
-                </span>
-                <span className="text-sm font-medium leading-tight sm:text-base">{label}</span>
-              </>
-            );
-            const cls = "group flex flex-col items-center gap-2 text-center";
-            return (
-              <li key={label}>
-                {href ? <Link href={href} className={cls}>{inner}</Link> : <div className={cls}>{inner}</div>}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <SectionTitle align="left" eyebrow="All in one place" title="Our services" subtitle="We are launching services step by step." className="mb-8" />
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        {services.map(({ icon: Icon, label, text, tone, href }) => {
+          const t = tones[tone];
+          const inner = (
+            <>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-surface shadow-soft sm:h-12 sm:w-12">
+                <Icon aria-hidden strokeWidth={1.75} className={cn("h-5 w-5 sm:h-6 sm:w-6", t.icon)} />
+              </span>
+              <span className="mt-3 block font-heading text-lg font-extrabold leading-tight">{label}</span>
+              <span className="mt-1 block text-sm leading-snug text-muted">{text}</span>
+              <span className="mt-auto pt-4">
+                {href ? (
+                  <span className={cn("flex min-h-10 w-full items-center justify-between gap-2 rounded-full px-4 text-sm font-semibold shadow-soft transition", t.btn)}>
+                    Explore <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                ) : (
+                  <span className="flex min-h-10 w-full items-center justify-center whitespace-nowrap rounded-full border border-border bg-surface/70 px-2 text-sm font-semibold text-muted">
+                    Coming soon
+                  </span>
+                )}
+              </span>
+            </>
+          );
+          const base = cn("group flex h-full min-h-52 flex-col rounded-[20px] border-2 p-4 shadow-soft", t.card);
+          return (
+            <li key={label}>
+              {href ? (
+                <Link href={href} className={cn(base, t.hover, "transition duration-300 hover:-translate-y-1 hover:shadow-lift")}>{inner}</Link>
+              ) : (
+                <div className={cn(base, "opacity-80")}>{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
