@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0F5C66;
+  --color-brand-dark: #0B464E;
+  --color-leaf: #1F8A62;
+  --color-alert: #C8324B;
+  --color-amber: #E9A21B;
+  --color-mist: #F5FAF9;
+  --color-ink: #17312F;
+  --font-heading: var(--font-anek), "Hind Siliguri", sans-serif;
+  --font-body: var(--font-hind), sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+/* ভিডিও না থাকলে নরম অ্যানিমেটেড ব্যাকগ্রাউন্ড */
+.hero-fallback {
+  background: linear-gradient(120deg, #0F5C66, #1F8A62, #0B464E, #2a9d8f);
+  background-size: 300% 300%;
+  animation: heroShift 16s ease-in-out infinite;
+}
+.hero-blob {
+  position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .35;
+  animation: blobFloat 18s ease-in-out infinite;
+}
+@keyframes heroShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes blobFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fallback, .hero-blob { animation: none; }
+  html { scroll-behavior: auto; }
+}
