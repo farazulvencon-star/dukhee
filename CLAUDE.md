@@ -2,7 +2,8 @@
 - **প্রতিটি সেশনে সবার আগে PROJECT.md পুরোটা পড়ো।** কাজ শেষে PROJECT.md-এ অগ্রগতি, সিদ্ধান্ত, ইউজারের পছন্দ, সমাধান করা সমস্যা ও পরের ধাপ আপডেট করো, এবং কোডের সাথে একসাথে কমিট করো।
 - Next.js (App Router, TypeScript, Tailwind, src/), mysql2 দিয়ে সরাসরি SQL। ORM নয়।
 - ডাটাবেস: শুধু Hostinger MySQL। সব কুয়েরি parameterized (?) হবে। Supabase/Firebase/অন্য কোনো DB বা অথ সার্ভিস নয়।
-- স্কিমা: database/schema.sql। পরিবর্তন হলে database/migrations/ এ নতুন .sql ফাইল দাও; টেবিল বা ডাটা মুছবে না। ইউজারকে phpMyAdmin-এ চালাতে বলো।
+- ডাটাবেসের কাজ Claude নিজেই করবে (ইউজারের সিদ্ধান্ত); একান্ত প্রয়োজন হলেই ইউজারকে phpMyAdmin-এ কিছু করতে বলবে।
+- **অটো-মাইগ্রেশন:** স্কিমা পরিবর্তন = database/migrations/-এ নতুন ফাইল, নাম পরের নম্বরে (যেমন 002_add_roles.sql)। সার্ভার চালু হলে `src/instrumentation.ts` → `src/lib/migrate.ts` ফাইলগুলো ক্রমে একবার চালায়, `schema_migrations` টেবিলে লিখে রাখে। পুরনো মাইগ্রেশন ফাইল কখনো বদলাবে/মুছবে না। DROP, TRUNCATE, DELETE FROM, RENAME TABLE নিষেধ (রানার ও GitHub workflow দুটোই আটকায়)। SQL idempotent রাখার চেষ্টা করো (IF NOT EXISTS)। database/schema.sql শুধু রেফারেন্স; নতুন পরিবর্তন সেখানেও মিলিয়ে রাখো। অবস্থা দেখা যায় /api/health-এর `migrations` অংশে।
 - ভাষা বাংলা, লাইট থিম: #0F5C66 #1F8A62 #C8324B #E9A21B, পটভূমি #F5FAF9; ফন্ট Anek Bangla, Hind Siliguri।
 - পাসওয়ার্ড bcrypt হ্যাশ। .env কখনো কমিট করবে না।
 - একবারে একটি ধাপ, তারপর ইউজারের অনুমোদনের অপেক্ষা।

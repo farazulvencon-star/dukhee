@@ -17,12 +17,18 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
-      - name: Stop if database changed
+      - name: Check database migrations are safe
         run: |
-          if ! git diff --quiet origin/main...HEAD -- database/migrations; then
-            echo "ডাটাবেস পরিবর্তন আছে: আগে phpMyAdmin-এ SQL চালান, তারপর হাতে merge করুন"
-            exit 1
+          # পুরনো মাইগ্রেশন ফাইল বদলানো বা মোছা যাবে না; শুধু নতুন ফাইল যোগ হবে
+          if git diff --name-status origin/main...HEAD -- database/migrations | grep -E '^(M|D|R)'; then
+            echo "পুরনো মাইগ্রেশন ফাইল বদলানো/মোছা হয়েছে — নতুন ফাইল বানাও"; exit 1
           fi
+          # ডাটা মোছার কমান্ড নিষেধ (সার্ভারেও আবার যাচাই হয়)
+          for f in $(git diff --name-only --diff-filter=A origin/main...HEAD -- database/migrations); do
+            if sed -e 's/--.*$//' -e 's/#.*$//' "$f" | grep -qiE '\b(DROP|TRUNCATE|DELETE[[:space:]]+FROM|RENAME[[:space:]]+TABLE)\b'; then
+              echo "$f: নিষিদ্ধ কমান্ড আছে"; exit 1
+            fi
+          done
       - name: Merge into main
         run: |
           git config user.name "github-actions"
