@@ -80,6 +80,10 @@
 - সমাধান: build স্ক্রিপ্ট `next build --webpack`; `next.config.ts` → `next.config.mjs`; `@next/swc-wasm-nodejs` (next-এর একই ভার্সন) যোগ করা হয়েছে যাতে native SWC ব্যর্থ হলে WASM দিয়ে বিল্ড হয়।
 - যাচাই: অন্য native প্যাকেজ (Tailwind oxide, lightningcss: GLIBC_2.14; sharp: 2.17) পুরনো glibc-এ চলবে। `NEXT_TEST_WASM=1` দিয়ে শুধু WASM-এ বিল্ডও পাস করেছে।
 
+### ২০২৬-১২-১৩ — অটো-মার্জ ওয়ার্কফ্লো
+- main থেকে `.github/workflows/auto-merge.yml` merge করা হয়েছে: `claude/**` ব্রাঞ্চে push হলে GitHub Actions `npm ci` + `npm run build` চালায়, পাস করলে main-এ merge করে (তারপর Hostinger ডিপ্লয়)।
+- `database/migrations/`-এ নতুন পরিবর্তন থাকলে অটো-মার্জ থেমে যায় — ইউজার আগে phpMyAdmin-এ SQL চালিয়ে হাতে merge করবেন।
+
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে।
 - এক ধাপ শেষ করে অনুমোদনের জন্য থামা।
