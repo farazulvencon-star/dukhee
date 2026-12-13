@@ -1,0 +1,33 @@
+name: Auto merge Claude branches
+on:
+  push:
+    branches: ['claude/**']
+permissions:
+  contents: write
+concurrency: auto-merge
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - name: Stop if database changed
+        run: |
+          if ! git diff --quiet origin/main...HEAD -- database/migrations; then
+            echo "ডাটাবেস পরিবর্তন আছে: আগে phpMyAdmin-এ SQL চালান, তারপর হাতে merge করুন"
+            exit 1
+          fi
+      - name: Merge into main
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout main
+          git pull origin main
+          git merge --no-edit "$GITHUB_SHA"
+          git push origin main
