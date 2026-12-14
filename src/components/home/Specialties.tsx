@@ -39,7 +39,7 @@ const items: { name: string; text: string; icon: LucideIcon }[] = [
   { name: "Colorectal Surgery", text: "Piles, fissure, fistula, rectal bleeding", icon: Activity },
 ];
 
-const FIRST = 12;
+const FIRST = 12; // mobile shows the first 6 until "Show all"
 
 export default function Specialties() {
   const [all, setAll] = useState(false);
@@ -54,40 +54,36 @@ export default function Specialties() {
         </Link>
       </div>
 
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-        {shown.map(({ name, text, icon: Icon }) => {
-          return (
-            <li key={name}>
+      {/* Different from "Our services": one white panel, borderless centered items (directory style) */}
+      <div className="rounded-[24px] border border-border bg-surface p-3 shadow-soft sm:p-6">
+        <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-2 lg:grid-cols-6">
+          {shown.map(({ name, text, icon: Icon }, i) => (
+            <li key={name} className={cn(!all && i >= 6 && "hidden sm:block")}>
               <Link
                 href={`/doctors?q=${encodeURIComponent(name)}`}
-                className="group flex h-full flex-col rounded-[20px] border border-border bg-surface p-4 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift sm:flex-row sm:items-start sm:gap-4"
+                className="group flex h-full flex-col items-center rounded-2xl px-2 py-4 text-center transition hover:bg-background sm:px-3 sm:py-5"
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary transition group-hover:bg-primary group-hover:text-surface sm:h-14 sm:w-14">
-                  <Icon aria-hidden strokeWidth={1.75} className="h-6 w-6 sm:h-7 sm:w-7" />
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-primary-soft text-primary ring-4 ring-primary-soft/40 transition duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-surface">
+                  <Icon aria-hidden strokeWidth={1.75} className="h-6 w-6" />
                 </span>
-                <span className="mt-3 min-w-0 sm:mt-0">
-                  <span className="flex items-center gap-1 break-words font-heading font-bold leading-tight [hyphens:auto] sm:text-[1.05rem]">
-                    {name}
-                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-primary opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
-                  </span>
-                  <span className="mt-1 block text-sm leading-snug text-muted">{text}</span>
-                </span>
+                <span className="mt-3 break-words font-heading font-bold leading-tight [hyphens:auto] group-hover:text-primary">{name}</span>
+                <span className="mt-1 text-sm leading-snug text-muted">{text}</span>
               </Link>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
 
-      <div className="mt-6 flex justify-center">
-        <button
-          type="button"
-          onClick={() => setAll((v) => !v)}
-          aria-expanded={all}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-primary/20 bg-surface px-6 font-semibold text-primary shadow-soft transition hover:border-primary hover:bg-primary-soft"
-        >
-          {all ? "Show less" : `Show all ${items.length} specialties`}
-          <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform", all && "rotate-180")} />
-        </button>
+        <div className="mt-3 flex justify-center border-t border-border pt-4 sm:mt-4">
+          <button
+            type="button"
+            onClick={() => setAll((v) => !v)}
+            aria-expanded={all}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-6 font-semibold text-primary transition hover:bg-primary-soft"
+          >
+            {all ? "Show less" : `Show all ${items.length} specialties`}
+            <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform", all && "rotate-180")} />
+          </button>
+        </div>
       </div>
     </section>
   );
