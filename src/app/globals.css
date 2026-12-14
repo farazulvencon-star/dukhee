@@ -160,6 +160,21 @@
 @keyframes trRipple { 0% { opacity: 0.55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.7); } }
 @keyframes trFloat { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
 
+/* ===== How it works phone (.hw-*) — ফোনের ভেতরের ধাপ; দেরি inline --d ===== */
+.hw-screen { animation: hwScreen 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hw-in { animation: trRise 0.5s var(--d, 0s) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hw-pop { animation: trPop 0.45s var(--d, 0s) cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+.hw-tap { opacity: 0; animation: hwTap 1s var(--d, 0s) ease-out both; }
+.hw-select { animation: hwSelect 0.5s calc(var(--d, 0s) + 0.5s) ease both; }
+.hw-success { opacity: 0; pointer-events: none; animation: trFadeIn 0.35s var(--d, 0s) ease both; }
+.hw-caret { animation: hwBlink 0.9s steps(1) infinite; }
+.hw-progress { animation-name: hwProgress; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes hwScreen { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes hwTap { 0% { opacity: 0; transform: scale(0.4); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes hwSelect { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes hwBlink { 50% { opacity: 0; } }
+@keyframes hwProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 /* উপরে পাতলা স্ক্রল-প্রগ্রেস লাইন (যেসব ব্রাউজারে scroll timeline আছে) */
 .scroll-progress { display: none; }
 @supports (animation-timeline: scroll()) {
