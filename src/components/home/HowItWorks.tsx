@@ -46,7 +46,7 @@ function ScreenSearch() {
   return (
     <div className="relative flex h-full flex-col gap-2.5 p-3">
       <div className="flex items-center gap-2 rounded-full border border-primary bg-surface px-3 py-2 text-[13px] shadow-soft">
-        <Search className="h-4 w-4 text-primary" aria-hidden />
+        <Search className="h-4 w-4 text-primary-ink" aria-hidden />
         <Typing text="Heart doctor" />
       </div>
       <div className="hw-in flex gap-1.5" style={d(1.5)}>
@@ -55,9 +55,9 @@ function ScreenSearch() {
       </div>
       {[0, 1, 2].map((i) => (
         <div key={i} className={cn("hw-in flex items-center gap-2.5 rounded-xl border bg-surface p-2.5", i === 0 ? "border-primary/50" : "border-border")} style={d(1.9 + i * 0.2)}>
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-soft text-primary"><UserRound className="h-5 w-5" aria-hidden /></span>
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><UserRound className="h-5 w-5" aria-hidden /></span>
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1 text-[12px] font-bold">Doctor {i + 1} <BadgeCheck className="h-3.5 w-3.5 text-primary" aria-hidden /></span>
+            <span className="flex items-center gap-1 text-[12px] font-bold">Doctor {i + 1} <BadgeCheck className="h-3.5 w-3.5 text-primary-ink" aria-hidden /></span>
             <span className="block text-[11px] text-muted">Cardiologist</span>
           </span>
           <span className="h-2 w-8 rounded-full bg-border" />
@@ -72,7 +72,7 @@ function ScreenCheck() {
   return (
     <div className="relative flex h-full flex-col gap-2.5 p-3">
       <div className="hw-in flex flex-col items-center rounded-2xl bg-surface p-3 text-center shadow-soft" style={d(0.1)}>
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-primary-soft text-primary"><UserRound className="h-7 w-7" aria-hidden /></span>
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-primary-soft text-primary-ink"><UserRound className="h-7 w-7" aria-hidden /></span>
         <span className="mt-1.5 text-[14px] font-bold">Doctor name</span>
         <span className="hw-pop mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-surface" style={d(0.8)}>
           <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Verified
@@ -82,7 +82,7 @@ function ScreenCheck() {
       <div className="grid grid-cols-2 gap-2">
         <div className="hw-in rounded-xl bg-surface p-2 shadow-soft" style={d(1.2)}>
           <span className="flex items-center gap-1 text-[10px] text-muted"><ReceiptText className="h-3 w-3" aria-hidden /> Fee</span>
-          <span className="mt-1 block text-[13px] font-bold text-primary">৳ ···</span>
+          <span className="mt-1 block text-[13px] font-bold text-primary-ink">৳ ···</span>
         </div>
         <div className="hw-in rounded-xl bg-surface p-2 shadow-soft" style={d(1.4)}>
           <span className="flex items-center gap-1 text-[10px] text-muted"><Clock className="h-3 w-3" aria-hidden /> Chamber</span>
@@ -180,11 +180,11 @@ export default function HowItWorks() {
                     active ? "border-primary/40 bg-surface shadow-lift" : "border-transparent bg-transparent hover:bg-surface/70",
                   )}
                 >
-                  <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-extrabold transition-colors duration-300", active ? "bg-primary text-surface" : "bg-primary-soft text-primary")}>
+                  <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-extrabold transition-colors duration-300", active ? "bg-primary text-surface" : "bg-primary-soft text-primary-ink")}>
                     {i + 1}
                   </span>
                   <span className="min-w-0">
-                    <span className="flex items-center gap-2 text-lg font-bold"><Icon className="h-5 w-5 text-primary" aria-hidden /> {title}</span>
+                    <span className="flex items-center gap-2 text-lg font-bold"><Icon className="h-5 w-5 text-primary-ink" aria-hidden /> {title}</span>
                     <span className={cn("mt-1 block transition-colors", active ? "text-text" : "text-muted")}>{text}</span>
                   </span>
                   {/* time left on this step */}
@@ -204,11 +204,11 @@ export default function HowItWorks() {
             <div className="relative h-full w-full overflow-hidden rounded-[30px] bg-background">
               {/* app bar */}
               <div className="flex items-center justify-between bg-surface px-3 pb-2 pt-6">
-                <span className="flex items-center gap-1.5 font-heading text-[13px] font-extrabold text-primary">
+                <span className="flex items-center gap-1.5 font-heading text-[13px] font-extrabold text-primary-ink">
                   <span className="grid h-5 w-5 place-items-center rounded-md bg-primary text-surface"><HeartPulse className="h-3 w-3" aria-hidden /></span>
                   Dukhee
                 </span>
-                <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary">Step {step + 1} of 3</span>
+                <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary-ink">Step {step + 1} of 3</span>
               </div>
               <div key={step} className="hw-screen h-[calc(100%-52px)]">
                 <Screen />

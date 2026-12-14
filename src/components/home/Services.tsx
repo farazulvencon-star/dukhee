@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 // Light, minimal cards: white card + thin border, one accent (primary); red only for blood/emergency
 type Tone = "primary" | "emergency";
 const tones: Record<Tone, string> = {
-  primary: "bg-primary-soft text-primary",
+  primary: "bg-primary-soft text-primary-ink",
   emergency: "bg-emergency-soft text-emergency",
 };
 
@@ -40,7 +40,7 @@ export default function Services() {
               <span className="mt-1 hidden text-sm leading-snug text-muted sm:block">{text}</span>
               <span className="mt-auto pt-2 sm:pt-3">
                 {href ? (
-                  <span className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary-soft px-4 text-sm font-semibold text-primary transition group-hover:bg-primary group-hover:text-surface">
+                  <span className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary-soft px-4 text-sm font-semibold text-primary-ink transition group-hover:bg-primary group-hover:text-surface">
                     Explore <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 ) : (

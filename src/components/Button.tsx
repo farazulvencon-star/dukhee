@@ -10,11 +10,11 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: "bg-primary text-surface hover:bg-primary-hover",
-  secondary: "bg-primary-soft text-primary hover:bg-border",
-  outline: "border border-border bg-surface text-primary hover:border-primary",
-  ghost: "text-primary hover:bg-primary-soft",
+  secondary: "bg-primary-soft text-primary-ink hover:bg-border",
+  outline: "border border-border bg-surface text-primary-ink hover:border-primary",
+  ghost: "text-primary-ink hover:bg-primary-soft",
   emergency: "bg-emergency text-surface hover:bg-emergency-hover",
-  light: "bg-surface text-primary shadow-soft hover:bg-primary-soft",
+  light: "bg-surface text-primary-ink shadow-soft hover:bg-primary-soft",
 };
 
 // সব সাইজেই ন্যূনতম ৪৪px উচ্চতা (টাচ টার্গেট)

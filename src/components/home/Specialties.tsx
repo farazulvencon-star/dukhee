@@ -46,7 +46,7 @@ export default function Specialties() {
     <section className="mx-auto max-w-6xl px-4 pt-16 sm:pt-20">
       <div className="flex items-end justify-between gap-4">
         <SectionTitle align="left" eyebrow="Specialties" title="Find a doctor by specialty" subtitle="Pick a specialty or a symptom you have." className="mb-6 sm:mb-8" />
-        <Link href="/doctors" className="mb-7 hidden shrink-0 items-center gap-1 font-semibold text-primary hover:underline sm:inline-flex">
+        <Link href="/doctors" className="mb-7 hidden shrink-0 items-center gap-1 font-semibold text-primary-ink hover:underline sm:inline-flex">
           View all doctors <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
@@ -60,10 +60,10 @@ export default function Specialties() {
                 href={`/doctors?q=${encodeURIComponent(name)}`}
                 className="group flex h-full flex-col items-center rounded-2xl px-2 py-4 text-center transition hover:bg-background sm:px-3 sm:py-5"
               >
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary ring-4 ring-primary-soft/40 transition duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-surface">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary-ink ring-4 ring-primary-soft/40 transition duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-surface">
                   <HealthIcon name={icon} className="h-10 w-10" />
                 </span>
-                <span className="mt-3 break-words font-heading font-bold leading-tight [hyphens:auto] group-hover:text-primary">{name}</span>
+                <span className="mt-3 break-words font-heading font-bold leading-tight [hyphens:auto] group-hover:text-primary-ink">{name}</span>
                 <span className="mt-1 text-sm leading-snug text-muted">{text}</span>
               </Link>
             </li>
@@ -75,7 +75,7 @@ export default function Specialties() {
             type="button"
             onClick={() => setAll((v) => !v)}
             aria-expanded={all}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-6 font-semibold text-primary transition hover:bg-primary-soft"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-6 font-semibold text-primary-ink transition hover:bg-primary-soft"
           >
             {all ? "Show less" : `Show all ${items.length} specialties`}
             <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform", all && "rotate-180")} />

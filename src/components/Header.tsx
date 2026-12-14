@@ -16,9 +16,9 @@ function SearchForm({ id, className }: { id: string; className?: string }) {
     <form action="/doctors" method="get" role="search" className={className}>
       <label htmlFor={id} className="sr-only">Search doctors, hospitals or services</label>
       <div className="flex items-center gap-2 rounded-full border border-border bg-background pl-4 transition-colors focus-within:border-primary focus-within:bg-surface">
-        <Search className="h-5 w-5 shrink-0 text-primary" aria-hidden />
+        <Search className="h-5 w-5 shrink-0 text-primary-ink" aria-hidden />
         <input id={id} name="q" placeholder="Search doctors or hospitals" autoComplete="off" className="min-h-11 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted" />
-        <button type="submit" className="m-1 min-h-9 shrink-0 rounded-full bg-primary-soft px-4 text-[0.95rem] font-semibold text-primary hover:bg-primary hover:text-surface sm:px-5">Search</button>
+        <button type="submit" className="m-1 min-h-9 shrink-0 rounded-full bg-primary-soft px-4 text-[0.95rem] font-semibold text-primary-ink hover:bg-primary hover:text-surface sm:px-5">Search</button>
       </div>
     </form>
   );
@@ -42,7 +42,7 @@ export default function Header() {
             <Link href="/register" className="flex min-h-11 items-center bg-primary px-4 text-[0.95rem] font-semibold text-surface hover:bg-primary-hover">Sign up</Link>
           </div>
           {/* Mobile: login icon */}
-          <Link href="/login" aria-label="Log In" className="grid h-11 w-11 place-items-center rounded-full text-primary hover:bg-primary-soft sm:hidden">
+          <Link href="/login" aria-label="Log In" className="grid h-11 w-11 place-items-center rounded-full text-primary-ink hover:bg-primary-soft sm:hidden">
             <UserRound className="h-5 w-5" aria-hidden />
           </Link>
           {/* Hotline — national emergency service 999 */}

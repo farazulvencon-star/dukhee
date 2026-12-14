@@ -1,5 +1,5 @@
 // Medical icons from Health Icons (https://healthicons.org) — public domain, CC0 1.0. No attribution required.
-// Generated from the outline-24px set; colour comes from currentColor (use token classes like text-primary).
+// Generated from the outline-24px set; colour comes from currentColor (use token classes like text-primary-ink).
 import type { SVGProps } from "react";
 
 export type HealthIconName = keyof typeof paths;

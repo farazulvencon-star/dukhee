@@ -22,7 +22,7 @@ export const metadata: Metadata = { title: "Style Guide", robots: { index: false
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-border py-10">
-      <h2 className="mb-5 text-xl font-bold text-primary">{title}</h2>
+      <h2 className="mb-5 text-xl font-bold text-primary-ink">{title}</h2>
       {children}
     </section>
   );
@@ -42,7 +42,7 @@ const columns: Column<Row>[] = [
 export default function StyleGuide() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-3xl font-extrabold text-primary sm:text-4xl">Dukhee Style Guide</h1>
+      <h1 className="text-3xl font-extrabold text-primary-ink sm:text-4xl">Dukhee Style Guide</h1>
       <p className="mt-2 text-muted">Colors, fonts and components. Everything here is example content, not real data.</p>
 
       <Block title="Colors (design tokens)">
@@ -74,7 +74,7 @@ export default function StyleGuide() {
         <div className="space-y-4">
           <div>
             <p className="text-sm text-muted">Headings — Plus Jakarta Sans</p>
-            <p className="font-heading text-4xl font-extrabold text-primary">Healthcare for everyone</p>
+            <p className="font-heading text-4xl font-extrabold text-primary-ink">Healthcare for everyone</p>
             <p className="font-heading text-2xl font-bold">Section heading</p>
           </div>
           <div>
@@ -173,7 +173,7 @@ export default function StyleGuide() {
       <Block title="Decorative (use sparingly)">
         <div className="space-y-4">
           <StitchLine className="text-primary/40" />
-          <PulseStitch className="h-10 w-64 text-primary [animation:none] [clip-path:none]" />
+          <PulseStitch className="h-10 w-64 text-primary-ink [animation:none] [clip-path:none]" />
         </div>
       </Block>
 

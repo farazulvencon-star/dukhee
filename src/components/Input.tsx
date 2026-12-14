@@ -11,7 +11,7 @@ export default function Input({ label, hint, error, icon, id, className, require
   return (
     <Field id={fid} label={label} hint={hint} error={error} required={required}>
       <div className="relative">
-        {icon && <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-primary [&>svg]:h-5 [&>svg]:w-5">{icon}</span>}
+        {icon && <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-primary-ink [&>svg]:h-5 [&>svg]:w-5">{icon}</span>}
         <input
           id={fid}
           required={required}

@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 type Tone = "primary" | "green" | "emergency" | "rating";
 const tones: Record<Tone, { tile: string; stitch: string; lotus: string }> = {
-  primary: { tile: "bg-primary-soft text-primary", stitch: "[--stitch:var(--color-primary)]", lotus: "text-primary/10" },
+  primary: { tile: "bg-primary-soft text-primary-ink", stitch: "[--stitch:var(--color-primary)]", lotus: "text-primary/10" },
   green: { tile: "bg-green-soft text-green-strong", stitch: "[--stitch:var(--color-green)]", lotus: "text-green/10" },
   emergency: { tile: "bg-emergency-soft text-emergency", stitch: "[--stitch:var(--color-emergency)]", lotus: "text-emergency/10" },
   rating: { tile: "bg-rating-soft text-text", stitch: "[--stitch:var(--color-rating)]", lotus: "text-rating/20" },

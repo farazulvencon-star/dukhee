@@ -28,7 +28,7 @@ export default function Faq() {
             <details key={q} className="group">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {q}
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-background text-primary transition-transform group-open:rotate-180">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-background text-primary-ink transition-transform group-open:rotate-180">
                   <ChevronDown className="h-5 w-5" aria-hidden />
                 </span>
               </summary>

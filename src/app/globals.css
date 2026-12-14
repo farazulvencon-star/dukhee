@@ -8,9 +8,12 @@
  */
 @theme {
   --color-*: initial;
-  --color-primary: #0F5C66;
-  --color-primary-hover: #0B4A52;
-  --color-primary-soft: #E3F0EF;
+  /* ব্র্যান্ড টিল (ইউজারের দেওয়া রং #14B8A6) — বোতাম, ব্যান্ড, ভরাট অংশে */
+  --color-primary: #14B8A6;
+  --color-primary-hover: #0FA393;
+  --color-primary-soft: #E3F6F3;
+  /* টিল রঙের লেখা/আইকনের জন্য গাঢ় টিল — সাদায় পড়ার মতো কন্ট্রাস্ট (5.5:1) */
+  --color-primary-ink: #0F766E;
   --color-green: #1F8A62;
   --color-green-strong: #17704F; /* হালকা পটভূমিতে সবুজ লেখার জন্য (কন্ট্রাস্ট) */
   --color-green-soft: #E4F3EC;
@@ -21,7 +24,7 @@
   --color-rating-soft: #FDF3DF;
   --color-background: #F5FAF9;
   --color-surface: #FFFFFF;
-  --color-border: #D9E8E6;
+  --color-border: #D6EBE7;
   --color-text: #12333A;
   --color-muted: #56707A;
   --color-transparent: transparent;

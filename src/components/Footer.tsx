@@ -4,7 +4,7 @@ import Logo from "./Logo";
 import { SocialIcons } from "./SocialRail";
 import { mainNav, topLinks, EMERGENCY_TEL } from "@/lib/nav";
 
-const linkCls = "inline-flex min-h-10 items-center text-muted hover:text-primary";
+const linkCls = "inline-flex min-h-10 items-center text-muted hover:text-primary-ink";
 
 export default function Footer() {
   return (

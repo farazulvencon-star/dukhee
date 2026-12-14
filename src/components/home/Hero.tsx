@@ -35,10 +35,10 @@ export default function Hero() {
 
       <div className="mx-auto flex min-h-[560px] max-w-6xl items-end px-4 pb-12 pt-48 sm:min-h-[580px] md:items-center md:py-20">
         <div className="max-w-xl animate-fade-up">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-primary shadow-soft">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-primary-ink shadow-soft">
             <BadgeCheck className="h-4 w-4" aria-hidden /> Trusted care for Bangladesh
           </span>
-          <h1 className="mt-4 text-[2.4rem] font-extrabold leading-[1.08] text-primary sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 text-[2.4rem] font-extrabold leading-[1.08] text-primary-ink sm:text-5xl lg:text-6xl">
             Healthcare for<br /> everyone
           </h1>
           <p className="mt-4 max-w-md text-lg text-text/80">
@@ -48,14 +48,14 @@ export default function Hero() {
             Find a Doctor
           </Button>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] font-medium text-text/80">
-            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary" aria-hidden /> BMDC verified</li>
-            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary" aria-hidden /> Approved reviews only</li>
+            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> BMDC verified</li>
+            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> Approved reviews only</li>
           </ul>
         </div>
       </div>
 
       <div aria-hidden className="absolute bottom-10 right-6 hidden items-center gap-3 rounded-card bg-surface/95 px-4 py-3 shadow-lift lg:flex xl:right-[max(1.5rem,calc((100vw-72rem)/2))]">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary-ink">
           <BadgeCheck className="h-5 w-5" />
         </span>
         <span className="leading-tight">

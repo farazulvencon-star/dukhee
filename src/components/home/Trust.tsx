@@ -52,7 +52,7 @@ function SceneVerified() {
       </g>
       <g className="tr-rise" style={d(0.3)}>
         <circle cx="90" cy="98" r="30" className="fill-surface stroke-border" strokeWidth="2" />
-        <HealthIcon name="doctor" x={66} y={74} width={48} height={48} className="text-primary" />
+        <HealthIcon name="doctor" x={66} y={74} width={48} height={48} className="text-primary-ink" />
       </g>
       <circle cx="170" cy="132" r="24" className="tr-ripple fill-none stroke-primary" strokeWidth="3" />
       <g className="tr-stamp" style={d(0.75)}>
@@ -100,7 +100,7 @@ function SceneCosts() {
       <circle cx="120" cy="96" r="70" className="fill-primary-soft" />
       <g className="tr-print" style={d(0.1)}>
         <path d="M70 26h100v128l-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8z" className="fill-surface stroke-border" strokeWidth="2" strokeLinejoin="round" />
-        <HealthIcon name="stethoscope" x={82} y={38} width={22} height={22} className="text-primary" />
+        <HealthIcon name="stethoscope" x={82} y={38} width={22} height={22} className="text-primary-ink" />
         <rect x="110" y="44" width="46" height="7" rx="3.5" className="fill-border" />
         <rect x="82" y="72" width="44" height="6" rx="3" className="fill-border" />
         <rect x="138" y="72" width="20" height="6" rx="3" className="fill-primary/40" />
@@ -128,7 +128,7 @@ function ScenePrivacy() {
         <rect x="56" y="18" width="84" height="150" rx="16" className="fill-surface stroke-text" strokeWidth="3" />
         <rect x="84" y="25" width="28" height="5" rx="2.5" className="fill-border" />
         <circle cx="98" cy="64" r="16" className="fill-primary-soft" />
-        <HealthIcon name="family" x={86} y={52} width={24} height={24} className="text-primary" />
+        <HealthIcon name="family" x={86} y={52} width={24} height={24} className="text-primary-ink" />
         <rect x="76" y="90" width="44" height="6" rx="3" className="fill-border" />
         <rect x="68" y="108" width="60" height="22" rx="11" className="fill-background stroke-border" strokeWidth="1.5" />
       </g>
@@ -167,7 +167,7 @@ export default function Trust() {
           <li key={title} className="group">
             <div className="h-full rounded-[24px] border border-border bg-surface p-3 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-background">
-                <span className="absolute left-3 top-3 z-10 grid h-7 w-7 place-items-center rounded-full bg-surface text-sm font-bold text-primary shadow-soft">{i + 1}</span>
+                <span className="absolute left-3 top-3 z-10 grid h-7 w-7 place-items-center rounded-full bg-surface text-sm font-bold text-primary-ink shadow-soft">{i + 1}</span>
                 <div className="transition-transform duration-500 group-hover:scale-105">{scene}</div>
               </div>
               <div className="px-2 pb-2 pt-4 text-center">

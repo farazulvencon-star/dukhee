@@ -6,7 +6,7 @@ type Variant = "verified" | "soon" | "neutral" | "emergency" | "warning";
 
 const styles: Record<Variant, string> = {
   verified: "bg-green-soft text-green-strong",
-  soon: "bg-primary-soft text-primary",
+  soon: "bg-primary-soft text-primary-ink",
   neutral: "bg-background text-muted border border-border",
   emergency: "bg-emergency-soft text-emergency",
   warning: "bg-rating-soft text-text",

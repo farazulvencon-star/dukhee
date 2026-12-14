@@ -29,7 +29,7 @@ export default function BottomNav() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8rem] font-medium leading-tight",
-                  active ? (emergency ? "text-emergency" : "text-primary") : emergency ? "text-emergency/90" : "text-muted"
+                  active ? (emergency ? "text-emergency" : "text-primary-ink") : emergency ? "text-emergency/90" : "text-muted"
                 )}
               >
                 <span className={cn("grid h-7 w-12 place-items-center rounded-full transition-colors", active && (emergency ? "bg-emergency-soft" : "bg-primary-soft"))}>
