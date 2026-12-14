@@ -162,7 +162,7 @@ function VideoLightbox({ video, onClose }: { video: Video | null; onClose: () =>
       onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
       aria-label={video?.title ?? "Video"}
-      className="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-text/95 open:grid open:place-items-center"
+      className="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-overlay/95 open:grid open:place-items-center"
     >
       <button
         type="button"

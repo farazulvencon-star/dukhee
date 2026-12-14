@@ -9,6 +9,7 @@ export const colorTokens = [
   { name: "surface", hex: "#FFFFFF", use: "Cards, panels" },
   { name: "border", hex: "#D6EBE7", use: "Borders, dividers" },
   { name: "text", hex: "#12333A", use: "Main text" },
+  { name: "overlay", hex: "#071114", use: "Dark screen behind the video pop-up" },
   { name: "muted", hex: "#56707A", use: "Secondary text" },
 ] as const;
 

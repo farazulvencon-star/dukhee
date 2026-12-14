@@ -26,6 +26,8 @@
   --color-surface: #FFFFFF;
   --color-border: #D6EBE7;
   --color-text: #12333A;
+  /* ভিডিও পপ-আপের পেছনের গাঢ় পর্দা (প্রায় কালো) */
+  --color-overlay: #071114;
   --color-muted: #56707A;
   --color-transparent: transparent;
   --color-current: currentColor;
