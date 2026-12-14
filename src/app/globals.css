@@ -131,6 +131,35 @@
 .group:hover .social-pop, .group:focus-visible .social-pop { animation: socialPop 0.45s ease-out both; }
 @keyframes railIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: none; } }
 
+/* ===== Trust scenes (home "Why you can trust Dukhee") =====
+   ছবিগুলো স্বাভাবিকভাবে শেষ অবস্থায় থাকে; স্ক্রলে <li>-এ .is-visible এলে অ্যানিমেশন চলে।
+   দেরি: inline style --d */
+.tr-rise, .tr-stamp, .tr-pop, .tr-drop, .tr-print, .tr-shackle, .tr-ripple, .tr-float { transform-box: fill-box; transform-origin: center; }
+.tr-ripple { opacity: 0; }
+.is-visible .tr-rise { animation: trRise 0.7s var(--d, 0s) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.is-visible .tr-stamp { animation: trStamp 0.6s var(--d, 0s) cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.is-visible .tr-draw { stroke-dasharray: 1; animation: trDraw 0.45s var(--d, 0s) ease-out both; }
+.is-visible .tr-pop { animation: trPop 0.45s var(--d, 0s) cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+.is-visible .tr-drop { animation: trDrop 0.9s var(--d, 0s) ease-out both; }
+.is-visible .tr-print { transform-origin: top; animation: trPrint 0.8s var(--d, 0s) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.is-visible .tr-shackle { transform-origin: bottom; animation: trShackle 0.35s var(--d, 0s) cubic-bezier(0.5, 0, 0.75, 0) both; }
+.is-visible .tr-fadeout { animation: trFadeOut 0.4s var(--d, 0s) ease both; }
+.tr-fadeout { opacity: 0; }
+.is-visible .tr-fadein { animation: trFadeIn 0.4s var(--d, 0s) ease both; }
+.is-visible .tr-ripple { animation: trRipple 2.6s calc(var(--d, 0s) + 1.2s) ease-out infinite; }
+.is-visible .tr-float { animation: trFloat 3s 2s ease-in-out infinite; }
+@keyframes trRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes trStamp { 0% { opacity: 0; transform: scale(2.4) rotate(-30deg); } 70% { opacity: 1; transform: scale(0.9) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+@keyframes trDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes trPop { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.3); } 100% { opacity: 1; transform: none; } }
+@keyframes trDrop { 0% { opacity: 0; transform: translateY(-90px); } 55% { opacity: 1; transform: translateY(0); } 72% { transform: translateY(-16px); } 86% { transform: translateY(0); } 93% { transform: translateY(-5px); } 100% { opacity: 1; transform: none; } }
+@keyframes trPrint { from { opacity: 0; transform: scaleY(0.2) translateY(-30px); } to { opacity: 1; transform: none; } }
+@keyframes trShackle { from { transform: translateY(-10px); } to { transform: none; } }
+@keyframes trFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes trFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trRipple { 0% { opacity: 0.55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes trFloat { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
+
 /* উপরে পাতলা স্ক্রল-প্রগ্রেস লাইন (যেসব ব্রাউজারে scroll timeline আছে) */
 .scroll-progress { display: none; }
 @supports (animation-timeline: scroll()) {
