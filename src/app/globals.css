@@ -112,6 +112,10 @@
 /* is-visible-এর পর হোভার ইত্যাদির transition দেরি না করুক */
 .reveal.is-visible:hover { transition-delay: 0ms; }
 
+/* ডানের সোশ্যাল বার পাতা খোলার পর ডান দিক থেকে ঢোকে */
+.rail-in { animation: railIn 0.7s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes railIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: none; } }
+
 /* উপরে পাতলা স্ক্রল-প্রগ্রেস লাইন (যেসব ব্রাউজারে scroll timeline আছে) */
 .scroll-progress { display: none; }
 @supports (animation-timeline: scroll()) {
