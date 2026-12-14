@@ -27,9 +27,9 @@ export default function VideoSection() {
   const [videoOk, setVideoOk] = useState(true);
 
   return (
-    <section id="videos" aria-label="Videos" className="overflow-hidden bg-surface">
+    <section id="videos" aria-label="Videos" className="flex h-[calc(100svh-72px)] min-h-[460px] scroll-mt-0 flex-col overflow-hidden bg-surface sm:h-[calc(100svh-110px)] sm:min-h-[520px]">
       {/* Big edge-to-edge video */}
-      <div className="relative isolate">
+      <div className="relative isolate min-h-0 flex-1">
         <div className="vs-zoom absolute inset-0 -z-20">
           {videoOk ? (
             <video
@@ -53,20 +53,20 @@ export default function VideoSection() {
         </div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-text/55" />
 
-        <div className="mx-auto flex min-h-[380px] max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:min-h-[520px]">
+        <div className="mx-auto flex h-full max-w-6xl flex-col items-center justify-center px-4 py-8 text-center">
           <h2 className="text-3xl font-extrabold leading-tight text-surface sm:text-5xl">Watch how Dukhee works</h2>
-          <PlayControl video={feature} onPlay={setPlaying} big className="mt-10" />
+          <PlayControl video={feature} onPlay={setPlaying} big className="mt-6 sm:mt-8" />
         </div>
       </div>
 
       {/* Sliding strip of video cards */}
-      <div className="vs-marquee py-8 sm:py-10">
+      <div className="vs-marquee shrink-0 py-4 sm:py-5">
         <div className="vs-track flex w-max gap-4 sm:gap-6">
           {[...cards, ...cards].map((v, k) => (
             <div
               key={k}
               aria-hidden={k >= cards.length || undefined}
-              className="group relative isolate aspect-[16/10] w-64 shrink-0 overflow-hidden rounded-[22px] shadow-soft sm:w-80"
+              className="group relative isolate aspect-[16/10] h-28 shrink-0 overflow-hidden rounded-[18px] shadow-soft sm:h-36 lg:h-40"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={v.poster} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -103,13 +103,13 @@ function PlayControl({ video, onPlay, big, className = "", tabbable = true }: {
   const circle = (
     <span
       className={`relative grid place-items-center rounded-full shadow-lift transition duration-300 group-hover:scale-110 ${
-        big ? "vs-pulse h-20 w-20 bg-primary text-surface sm:h-24 sm:w-24" : "h-14 w-14 bg-surface text-text"
+        big ? "vs-pulse h-20 w-20 bg-primary text-surface sm:h-24 sm:w-24" : "h-11 w-11 bg-surface text-text sm:h-12 sm:w-12"
       }`}
     >
-      <Play className={`${big ? "h-9 w-9 sm:h-10 sm:w-10" : "h-6 w-6"} translate-x-[2px] fill-current`} aria-hidden />
+      <Play className={`${big ? "h-9 w-9 sm:h-10 sm:w-10" : "h-5 w-5"} translate-x-[2px] fill-current`} aria-hidden />
     </span>
   );
-  const label = `text-sm font-semibold ${big ? "text-surface" : "text-surface"}`;
+  const label = `font-semibold text-surface ${big ? "text-sm" : "text-xs sm:text-sm"}`;
 
   if (video.youtube) {
     return (
