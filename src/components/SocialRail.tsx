@@ -1,41 +1,42 @@
+import type { CSSProperties } from "react";
 import { socialLinks } from "@/lib/nav";
 import { socialIconPaths } from "./icons/socialIcons";
 import { cn } from "@/lib/cn";
 
 /*
- * Social icons — quiet by default (muted), on hover the icon turns primary on a soft tile,
- * nudges toward the content and a small white label slides out.
+ * Social icons in their brand colours (tokens --color-facebook … in globals.css) so they are easy to recognise.
+ * Hover: a brand-coloured circle grows behind the icon, the icon turns white with a little "pop",
+ * a soft brand glow appears and a brand-coloured label slides out.
  * Links without a URL yet are buttons whose label says "Coming soon" (no broken links).
  */
 export function SocialIcons({ className, tip = "left" }: { className?: string; tip?: "left" | "top" }) {
   return (
-    <ul className={cn(tip === "top" && "relative", className)}>
-      {socialLinks.map(({ key, label, href }) => {
+    <ul className={className}>
+      {socialLinks.map(({ key, label, href }, i) => {
+        const brand = { "--brand": `var(--color-${key})` } as CSSProperties;
         const inner = (
           <>
-            <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px] transition-transform duration-300 ease-out group-hover:scale-110" fill="currentColor">
+            {/* brand circle that grows on hover */}
+            <span aria-hidden className="absolute inset-1 scale-0 rounded-full bg-[var(--brand)] opacity-0 transition duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 group-hover:shadow-[0_6px_16px_-4px_var(--brand)] group-focus-visible:scale-100 group-focus-visible:opacity-100" />
+            <svg viewBox="0 0 24 24" aria-hidden className="social-pop relative h-5 w-5 text-[var(--brand)] transition-colors duration-200 group-hover:text-surface group-focus-visible:text-surface" fill="currentColor">
               <path d={socialIconPaths[key]} />
             </svg>
             <span
               className={cn(
-                "pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-border bg-surface px-2.5 py-1 text-sm font-medium text-text opacity-0 shadow-soft transition duration-300 ease-out group-hover:opacity-100 group-focus:opacity-100",
+                "pointer-events-none absolute z-10 whitespace-nowrap rounded-full bg-[var(--brand)] px-3 py-1 text-sm font-semibold text-surface opacity-0 shadow-soft transition duration-300 ease-out group-hover:opacity-100 group-focus:opacity-100",
                 tip === "left"
-                  ? "right-full top-1/2 mr-3 -translate-y-1/2 translate-x-3 group-hover:translate-x-0 group-focus:translate-x-0"
-                  : "bottom-full left-2.5 mb-1 translate-y-1 group-hover:translate-y-0 group-focus:translate-y-0", // anchored to the row, stays on screen
+                  ? "right-full top-1/2 mr-3 -translate-y-1/2 translate-x-4 scale-90 group-hover:translate-x-0 group-hover:scale-100 group-focus:translate-x-0 group-focus:scale-100"
+                  : cn("bottom-full mb-1 translate-y-2 group-hover:translate-y-0 group-focus:translate-y-0", i < 4 ? "left-0" : "right-0"), // stays on screen
               )}
             >
               {label}
-              {!href && <span className="text-muted"> · Coming soon</span>}
+              {!href && <span className="font-normal opacity-80"> · Coming soon</span>}
             </span>
           </>
         );
-        // tip="top": label is positioned against the whole row (ul is relative), not the icon
-        const cls = cn(
-          "group grid h-11 w-11 cursor-pointer place-items-center rounded-xl text-muted outline-none transition duration-300 ease-out hover:bg-primary-soft hover:text-primary focus-visible:bg-primary-soft focus-visible:text-primary active:scale-95",
-          tip === "left" ? "relative hover:-translate-x-1" : "hover:-translate-y-0.5",
-        );
+        const cls = "group relative grid h-11 w-11 cursor-pointer place-items-center rounded-full outline-none active:scale-95";
         return (
-          <li key={key}>
+          <li key={key} style={brand}>
             {href ? (
               <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}>{inner}</a>
             ) : (
@@ -48,15 +49,11 @@ export function SocialIcons({ className, tip = "left" }: { className?: string; t
   );
 }
 
-// Slim bar docked to the right edge (xl+ only, where it does not cover content). Slides in after load.
+// Floating white bar on the right edge (xl+ only, where it does not cover content). Slides in after load.
 export default function SocialRail() {
   return (
-    <nav aria-label="Social media" className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
-      <div className="rail-in flex flex-col items-center rounded-l-2xl border border-r-0 border-border bg-surface/90 py-3 pl-1.5 pr-1 shadow-soft backdrop-blur">
-        <span aria-hidden className="mb-2 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-muted [writing-mode:vertical-rl] rotate-180">
-          Follow
-        </span>
-        <span aria-hidden className="mb-2 h-5 w-px bg-border" />
+    <nav aria-label="Social media" className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+      <div className="rail-in rounded-full border border-border bg-surface px-1 py-2 shadow-lift">
         <SocialIcons className="flex flex-col items-center gap-0.5" />
       </div>
     </nav>

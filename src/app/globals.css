@@ -112,8 +112,23 @@
 /* is-visible-এর পর হোভার ইত্যাদির transition দেরি না করুক */
 .reveal.is-visible:hover { transition-delay: 0ms; }
 
+/* সোশ্যাল ব্র্যান্ড রং — শুধু সোশ্যাল আইকনে (চেনার জন্য; ইউজারের সিদ্ধান্ত)।
+   @theme-এ নয়, কারণ Tailwind অব্যবহৃত থিম-ভেরিয়েবল বাদ দেয় (এগুলো var() দিয়ে ব্যবহার হয়) */
+:root {
+  --color-facebook: #1877F2;
+  --color-instagram: #E4405F;
+  --color-linkedin: #0A66C2;
+  --color-youtube: #FF0000;
+  --color-whatsapp: #25D366;
+  --color-x: #0F1419;
+  --color-tiktok: #111111;
+}
+
 /* ডানের সোশ্যাল বার পাতা খোলার পর ডান দিক থেকে ঢোকে */
 .rail-in { animation: railIn 0.7s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* হোভারে আইকন একটু লাফ দেয় */
+@keyframes socialPop { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-8deg); } 70% { transform: scale(0.95); } 100% { transform: scale(1.08); } }
+.group:hover .social-pop, .group:focus-visible .social-pop { animation: socialPop 0.45s ease-out both; }
 @keyframes railIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: none; } }
 
 /* উপরে পাতলা স্ক্রল-প্রগ্রেস লাইন (যেসব ব্রাউজারে scroll timeline আছে) */
