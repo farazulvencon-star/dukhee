@@ -191,6 +191,21 @@
 }
 
 /* কম অ্যানিমেশন পছন্দ করলে সব থামাও */
+/* Founders' words: soft fallback behind the video, floating plus signs, quote fade */
+.founders-fallback {
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-background), var(--color-primary-soft));
+}
+.fw-plus { animation: fwFloat var(--t, 10s) ease-in-out var(--d, 0s) infinite; }
+@keyframes fwFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(12deg); }
+}
+.fw-in { animation: fwIn 0.6s ease-out both; }
+@keyframes fwIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

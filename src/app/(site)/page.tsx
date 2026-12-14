@@ -7,6 +7,7 @@ import AppShowcase from "@/components/home/AppShowcase";
 import HealthCardSection from "@/components/home/HealthCardSection";
 import BloodCta from "@/components/home/BloodCta";
 import Faq from "@/components/home/Faq";
+import FounderWords from "@/components/home/FounderWords";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <AppShowcase />
       <HealthCardSection />
       <BloodCta />
+      <FounderWords />
       <Faq />
     </>
   );
