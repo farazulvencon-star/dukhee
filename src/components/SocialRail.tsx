@@ -2,27 +2,42 @@ import { socialLinks } from "@/lib/nav";
 import { socialIconPaths } from "./icons/socialIcons";
 import { cn } from "@/lib/cn";
 
-// Social icons. Links without a URL yet are faded and not clickable (no broken links).
-export function SocialIcons({ className, itemClassName }: { className?: string; itemClassName?: string }) {
+/*
+ * Social icons with a hover animation: the circle fills with primary, the icon pops up
+ * and a label slides out. Links without a URL yet are buttons that show "Coming soon"
+ * in the label instead of going anywhere (no broken links).
+ */
+export function SocialIcons({ className, tip = "left" }: { className?: string; tip?: "left" | "top" }) {
   return (
-    <ul className={className}>
+    <ul className={cn(tip === "top" && "relative", className)}>
       {socialLinks.map(({ key, label, href }) => {
-        const icon = (
-          <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px]" fill="currentColor">
-            <path d={socialIconPaths[key]} />
-          </svg>
+        const inner = (
+          <>
+            <span className="grid h-10 w-10 place-items-center rounded-full transition duration-300 ease-out group-hover:scale-110 group-hover:bg-primary group-hover:text-surface group-hover:shadow-soft group-focus-visible:bg-primary group-focus-visible:text-surface group-active:scale-95">
+              <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px] transition-transform duration-300 group-hover:rotate-[-8deg]" fill="currentColor">
+                <path d={socialIconPaths[key]} />
+              </svg>
+            </span>
+            <span
+              className={cn(
+                "pointer-events-none absolute z-10 whitespace-nowrap rounded-full bg-text px-3 py-1 text-sm font-medium text-surface opacity-0 shadow-soft transition duration-300 group-hover:opacity-100 group-focus:opacity-100",
+                tip === "left"
+                  ? "right-full top-1/2 mr-2 -translate-y-1/2 translate-x-2 group-hover:translate-x-0 group-focus:translate-x-0"
+                  : "bottom-full left-2.5 mb-1 translate-y-1 group-hover:translate-y-0 group-focus:translate-y-0", // anchored to the row, stays on screen
+              )}
+            >
+              {label}{!href && " · Coming soon"}
+            </span>
+          </>
         );
-        const cls = cn("grid h-11 w-11 place-items-center rounded-full transition-colors", itemClassName);
+        // tip="top": label is positioned against the whole row (ul is relative), not the icon
+        const cls = cn("group grid h-11 w-11 cursor-pointer place-items-center rounded-full text-text outline-none", tip === "left" && "relative");
         return (
           <li key={key}>
             {href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={cn(cls, "text-text hover:bg-primary-soft hover:text-primary")}>
-                {icon}
-              </a>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}>{inner}</a>
             ) : (
-              <span title={`${label} — coming soon`} aria-label={`${label} (coming soon)`} role="img" className={cn(cls, "cursor-default text-text/35")}>
-                {icon}
-              </span>
+              <button type="button" aria-label={`${label} (coming soon)`} className={cls}>{inner}</button>
             )}
           </li>
         );

@@ -13,7 +13,7 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-3 max-w-xs text-muted">Transparent, affordable and accountable healthcare for everyone in Bangladesh.</p>
-          <SocialIcons className="-ml-2.5 mt-4 flex flex-wrap" />
+          <SocialIcons tip="top" className="-ml-2.5 mt-4 flex flex-wrap" />
         </div>
         <div>
           <h2 className="mb-2 text-base font-bold">Services</h2>
