@@ -3,6 +3,7 @@ import Specialties from "@/components/home/Specialties";
 import Services from "@/components/home/Services";
 import Trust from "@/components/home/Trust";
 import HowItWorks from "@/components/home/HowItWorks";
+import AppShowcase from "@/components/home/AppShowcase";
 import HealthCardSection from "@/components/home/HealthCardSection";
 import BloodCta from "@/components/home/BloodCta";
 import Faq from "@/components/home/Faq";
@@ -15,6 +16,7 @@ export default function Home() {
       <Specialties />
       <Trust />
       <HowItWorks />
+      <AppShowcase />
       <HealthCardSection />
       <BloodCta />
       <Faq />

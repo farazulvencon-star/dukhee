@@ -1,0 +1,126 @@
+import type { CSSProperties } from "react";
+import { BadgeCheck, CalendarCheck, Droplet, IdCard, Siren, Tent, Search, HeartPulse, Check, type LucideIcon } from "lucide-react";
+import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
+
+/*
+ * Full-width primary band (like a "why our app" section): what Dukhee brings, with a phone on the right.
+ * Content = our own planned services, launching step by step (no telemedicine/medicine/payments claims).
+ * Phone screen is a SAMPLE design. Items/chips animate in via ScrollReveal's .is-visible (tr-rise / tr-float in globals.css).
+ */
+const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+
+const features: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: BadgeCheck, title: "Verified doctors near you", text: "Find doctors by specialty, symptom, district or name — every one BMDC-checked." },
+  { icon: CalendarCheck, title: "Book your serial from home", text: "Pick a day and time on your phone. No more waiting in long lines." },
+  { icon: Droplet, title: "Blood donors when you need them", text: "Search by blood group and district. Numbers are shared only with consent." },
+  { icon: IdCard, title: "Dukhee Health Card", text: "Lower costs at doctors and diagnostics, and priority at medical camps." },
+  { icon: Siren, title: "Emergency help", text: "Call the national emergency number 999 in one tap, any time." },
+  { icon: Tent, title: "Free medical camps", text: "Know when a free health camp is coming to your area." },
+];
+
+const tiles: { icon: HealthIconName; label: string; red?: boolean }[] = [
+  { icon: "stethoscope", label: "Doctors" },
+  { icon: "hospital", label: "Hospitals" },
+  { icon: "bloodDrop", label: "Blood", red: true },
+  { icon: "ambulance", label: "Ambulance", red: true },
+  { icon: "nurse", label: "Nurses" },
+  { icon: "healthCard", label: "Health Card" },
+];
+
+function Phone() {
+  return (
+    <div className="relative mx-auto w-fit">
+      {/* soft glow */}
+      <div aria-hidden className="absolute -inset-10 rounded-full bg-surface/10 blur-2xl" />
+      <div className="relative h-[460px] w-[230px] rotate-[4deg] rounded-[38px] border-[9px] border-text bg-text shadow-lift">
+        <span aria-hidden className="absolute left-1/2 top-1.5 z-20 h-4 w-16 -translate-x-1/2 rounded-full bg-text" />
+        <div className="h-full w-full overflow-hidden rounded-[29px] bg-background text-text">
+          <div className="bg-primary px-3 pb-4 pt-7 text-surface">
+            <span className="flex items-center gap-1.5 font-heading text-[13px] font-extrabold">
+              <span className="grid h-5 w-5 place-items-center rounded-md bg-surface text-primary"><HeartPulse className="h-3 w-3" aria-hidden /></span>
+              Dukhee
+            </span>
+            <span className="mt-2 block text-[15px] font-bold">Hello! How can we help?</span>
+            <span className="mt-2 flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1.5 text-[11px] text-muted">
+              <Search className="h-3.5 w-3.5 text-primary" aria-hidden /> Search doctors, hospitals…
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5 p-2.5">
+            {tiles.map(({ icon, label, red }) => (
+              <span key={label} className="flex flex-col items-center gap-1 rounded-xl bg-surface py-2 text-[10px] font-semibold shadow-soft">
+                <span className={red ? "grid h-8 w-8 place-items-center rounded-lg bg-emergency-soft text-emergency" : "grid h-8 w-8 place-items-center rounded-lg bg-primary-soft text-primary"}>
+                  <HealthIcon name={icon} className="h-5 w-5" />
+                </span>
+                {label}
+              </span>
+            ))}
+          </div>
+          <div className="mx-2.5 rounded-xl bg-primary-soft p-2.5">
+            <span className="text-[11px] font-bold text-primary">Dukhee Health Card</span>
+            <span className="mt-0.5 block text-[10px] text-muted">Lower cost care — coming soon</span>
+          </div>
+          <div className="mx-2.5 mt-2 flex items-center gap-2 rounded-xl bg-surface p-2 shadow-soft">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-primary-soft text-primary"><HealthIcon name="doctor" className="h-4 w-4" /></span>
+            <span className="flex-1">
+              <span className="block h-2 w-16 rounded-full bg-border" />
+              <span className="mt-1 block h-2 w-10 rounded-full bg-border" />
+            </span>
+            <BadgeCheck className="h-4 w-4 text-primary" aria-hidden />
+          </div>
+        </div>
+      </div>
+
+      {/* floating chips */}
+      <div className="tr-rise absolute -left-8 top-28 sm:-left-24" style={d(0.6)}>
+        <span className="tr-float flex items-center gap-2 whitespace-nowrap rounded-2xl bg-surface px-3 py-2 text-sm font-semibold text-text shadow-lift">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-surface"><BadgeCheck className="h-4 w-4" aria-hidden /></span>
+          Verified doctor
+        </span>
+      </div>
+      <div className="tr-rise absolute -right-6 top-1/2 sm:-right-20" style={d(0.9)}>
+        <span className="tr-float flex items-center gap-2 whitespace-nowrap rounded-2xl bg-surface px-3 py-2 text-sm font-semibold text-text shadow-lift [animation-delay:2.6s]">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-emergency-soft text-emergency"><Droplet className="h-4 w-4" aria-hidden /></span>
+          Donor found
+        </span>
+      </div>
+      <div className="tr-rise absolute -left-4 bottom-14 sm:-left-16" style={d(1.2)}>
+        <span className="tr-float flex items-center gap-2 whitespace-nowrap rounded-2xl bg-surface px-3 py-2 text-sm font-semibold text-text shadow-lift [animation-delay:3.2s]">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-surface"><Check className="h-4 w-4" strokeWidth={3} aria-hidden /></span>
+          Serial booked
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function AppShowcase() {
+  return (
+    <section className="mt-4 overflow-hidden bg-primary text-surface">
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 text-center sm:pt-20">
+        <h2 className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight text-surface sm:text-5xl">Easy healthcare for every village and town</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-surface/80">
+          Dukhee brings verified doctors, hospitals, blood donors and the Health Card together — in one simple place. Launching step by step.
+        </p>
+      </div>
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 lg:grid-cols-[1fr_auto] lg:gap-16">
+        <ul className="grid min-w-0 gap-x-8 gap-y-8 sm:grid-cols-2">
+          {features.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="tr-rise group flex gap-4" style={d(0.1 + i * 0.1)}>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-surface/15 text-surface ring-1 ring-surface/25 transition duration-300 group-hover:scale-110 group-hover:bg-surface group-hover:text-primary">
+                <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
+              </span>
+              <span>
+                <span className="block text-lg font-bold">{title}</span>
+                <span className="mt-1 block text-surface/80">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="min-w-0 sm:px-24 lg:px-20">
+          <Phone />
+          <p className="mt-6 text-center text-sm text-surface/70">Sample screen — the app is coming soon.</p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -221,7 +221,7 @@
 
 ### ২০২৬-১২-১৩ — "Our services" হিরোর ঠিক নিচে
 ইউজারের নির্দেশ: ৪টি সার্ভিস টাইলের জায়গাতেই "Our services" চাই।
-- `ServiceTiles.tsx` মুছে ফেলা হয়েছে (একই কাজ দুবার হচ্ছিল)। হোমের ক্রম এখন: Hero → Services (১০ কার্ড) → Specialties → Trust → HowItWorks → HealthCard → BloodCta → Faq।
+- `ServiceTiles.tsx` মুছে ফেলা হয়েছে (একই কাজ দুবার হচ্ছিল)। হোমের ক্রম এখন: Hero → Services (১০ কার্ড) → Specialties → Trust → HowItWorks → HealthCard → BloodCta → Faq। (পরে HowItWorks-এর পরে AppShowcase যোগ হয়েছে।)
 
 ### ২০২৬-১২-১৩ — Specialties: ২৪টি বিভাগ + উপসর্গ
 ইউজারের নির্দেশ: shukhee-র মতো বিশেষজ্ঞ বিভাগের তালিকা, কিন্তু আমাদের কার্ড-স্টাইলে, ছবিসহ।
@@ -310,6 +310,13 @@
   3. Book — দিন ও সময় বাছাই, "Confirm serial" ট্যাপ, তারপর বড় টিক "Serial booked!"।
 - কীফ্রেম globals.css-এ "How it works phone" (`.hw-*`)। মোবাইলে ফোন আগে, ধাপ নিচে।
 - আসল অ্যাপ তৈরি হলে এই নমুনা স্ক্রিন আসল স্ক্রিনশটে বদলানো যাবে।
+
+### ২০২৬-১২-১৪ — নতুন সেকশন: AppShowcase (টিল ব্যান্ড + ফোন)
+ইউজারের নির্দেশ: sehatkahani.com-এর মতো সেকশন (রঙিন ব্যান্ড, বাঁয়ে সুবিধা, ডানে হাতে ফোন), আমাদের রঙ ও কনটেন্টে।
+- `AppShowcase.tsx`, How it works-এর পরে: পুরো চওড়া **primary (টিল) ব্যান্ড**, সাদা লেখা। শিরোনাম "Easy healthcare for every village and town" + "Launching step by step"।
+- ৬টি সুবিধা (২ কলাম, আইকন চিপ, হোভারে সাদা): Verified doctors near you, Book your serial from home, Blood donors (consent), Dukhee Health Card, Emergency help (999), Free medical camps। টেলিমেডিসিন/ওষুধ/পেমেন্ট উল্লেখ নেই (আইনি অনুমতির অপেক্ষা)।
+- ডানে হেলানো ফোন (নমুনা অ্যাপ হোম: সার্চ, ৬টি সেবা টাইল HealthIcon দিয়ে, Health Card ব্যানার), চারপাশে ভাসমান চিপ "Verified doctor", "Donor found", "Serial booked" (`tr-rise` + `tr-float`)। নিচে "Sample screen — the app is coming soon"।
+- আসল হাতের ছবি নেই (লাইসেন্স-মুক্ত ছবি দরকার হবে); আপাতত ভাসমান চিপ দিয়ে প্রাণবন্ত।
 
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে। কিন্তু **সাইটের লেখা ইংরেজিতে**।
