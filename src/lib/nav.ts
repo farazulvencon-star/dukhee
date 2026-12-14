@@ -23,3 +23,15 @@ export const topLinks = [
 export const EMERGENCY_TEL = "tel:999"; // Bangladesh national emergency service
 
 export const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+// Social media links (vertical rail on the right + footer).
+// href "" = account not ready yet → shown faded, not clickable (no broken links). Fill in when the user gives the URLs.
+export const socialLinks = [
+  { key: "facebook", label: "Facebook", href: "" },
+  { key: "instagram", label: "Instagram", href: "" },
+  { key: "linkedin", label: "LinkedIn", href: "" },
+  { key: "youtube", label: "YouTube", href: "" },
+  { key: "whatsapp", label: "WhatsApp", href: "" },
+  { key: "x", label: "X", href: "" },
+  { key: "tiktok", label: "TikTok", href: "" },
+] as const;

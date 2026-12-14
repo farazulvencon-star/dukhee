@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import Logo from "./Logo";
+import { SocialIcons } from "./SocialRail";
 import { mainNav, topLinks, EMERGENCY_TEL } from "@/lib/nav";
 
 const linkCls = "inline-flex min-h-10 items-center text-muted hover:text-primary";
@@ -12,6 +13,7 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-3 max-w-xs text-muted">Transparent, affordable and accountable healthcare for everyone in Bangladesh.</p>
+          <SocialIcons className="-ml-2.5 mt-4 flex flex-wrap" />
         </div>
         <div>
           <h2 className="mb-2 text-base font-bold">Services</h2>

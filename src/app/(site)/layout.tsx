@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
 import ScrollReveal from "@/components/ScrollReveal";
+import SocialRail from "@/components/SocialRail";
 
 // পাবলিক সাইটের লেআউট (অ্যাডমিন পরে আলাদা লেআউট পাবে)
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -12,6 +13,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main" className="flex-1">{children}</main>
       <Footer />
       <BottomNav />
+      <SocialRail />
       <ScrollReveal />
     </div>
   );
