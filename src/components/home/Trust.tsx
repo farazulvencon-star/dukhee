@@ -1,73 +1,69 @@
-import { BadgeCheck, MessageSquareCheck, ShieldCheck, ReceiptText, UserRound, MapPin, Clock } from "lucide-react";
+import type { ReactNode } from "react";
+import { BadgeCheck, MessageSquareCheck, ReceiptText, ShieldCheck, EyeOff, type LucideIcon } from "lucide-react";
 import SectionTitle from "../SectionTitle";
-import Badge from "../Badge";
-import RatingStars from "../RatingStars";
-import { Skeleton } from "../Loading";
 
-// Dukhee's promises — principles, not statistics
-const points = [
-  { icon: BadgeCheck, title: "BMDC verified", text: "Doctors are marked verified only after their registration is checked." },
-  { icon: MessageSquareCheck, title: "Real reviews", text: "Every review is published only after approval." },
-  { icon: ReceiptText, title: "Clear costs", text: "See fees and prices before you go." },
-  { icon: ShieldCheck, title: "Your privacy", text: "No phone number is shown without consent." },
+/*
+ * Why trust Dukhee — 4 plain promises (principles, not statistics).
+ * Each promise also shows the small sign the patient will actually see on the site,
+ * so it is easy to understand what we mean.
+ */
+const promises: { icon: LucideIcon; title: string; text: string; see: ReactNode }[] = [
+  {
+    icon: BadgeCheck,
+    title: "Real, verified doctors",
+    text: "We check every doctor's BMDC registration before showing them as verified.",
+    see: <><BadgeCheck className="h-4 w-4" aria-hidden /> Verified</>,
+  },
+  {
+    icon: MessageSquareCheck,
+    title: "Honest reviews",
+    text: "Only real patients can review, and each review is checked before it goes live.",
+    see: <><MessageSquareCheck className="h-4 w-4" aria-hidden /> Approved review</>,
+  },
+  {
+    icon: ReceiptText,
+    title: "Clear costs",
+    text: "See the doctor's fee and test prices before you go — no surprises.",
+    see: <><ReceiptText className="h-4 w-4" aria-hidden /> Fee shown upfront</>,
+  },
+  {
+    icon: ShieldCheck,
+    title: "Your privacy first",
+    text: "Your phone number is never shown to anyone without your permission.",
+    see: <><EyeOff className="h-4 w-4" aria-hidden /> Phone number hidden</>,
+  },
 ];
 
 export default function Trust() {
   return (
     <section className="mx-auto max-w-6xl px-4 pt-16 sm:pt-24">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <SectionTitle align="left" eyebrow="Why Dukhee" title="Verified information, honest reviews" subtitle="Healthcare you can trust — transparent and accountable." />
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {points.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
-                  <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
-                </span>
-                <div>
-                  <h3 className="text-lg font-bold">{title}</h3>
-                  <p className="text-muted">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* A sample of how a profile will look — not a real or invented doctor */}
-        <div className="relative mx-auto w-full max-w-md" aria-label="Sample profile design">
-          <div aria-hidden className="absolute -inset-4 rounded-[28px] bg-gradient-to-br from-primary-soft to-background sm:-inset-6" />
-          <div className="relative rounded-[20px] border border-border bg-surface p-5 shadow-lift sm:p-6">
-            <div className="flex items-start gap-4">
-              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
-                <UserRound className="h-8 w-8" aria-hidden />
+      <SectionTitle
+        eyebrow="Why Dukhee"
+        title="Why you can trust Dukhee"
+        subtitle="Four simple promises we keep, so you can choose a doctor with confidence."
+        className="mb-8 sm:mb-10"
+      />
+      <ul className="grid overflow-hidden rounded-[24px] border border-border bg-surface shadow-soft sm:grid-cols-2 lg:grid-cols-4">
+        {promises.map(({ icon: Icon, title, text, see }, i) => (
+          <li
+            key={title}
+            className="group flex flex-col border-border p-6 transition-colors hover:bg-background max-sm:[&:not(:first-child)]:border-t sm:max-lg:[&:nth-child(n+3)]:border-t sm:max-lg:[&:nth-child(even)]:border-l lg:[&:not(:first-child)]:border-l"
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary-soft text-primary transition duration-300 group-hover:bg-primary group-hover:text-surface">
+                <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
               </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-heading text-xl font-bold">Doctor name</span>
-                  <Badge variant="verified" />
-                </div>
-                <p className="text-muted">Specialty · Degrees</p>
-                <p className="mt-1 font-mono text-sm text-muted">BMDC: A-•••••</p>
-              </div>
+              <span aria-hidden className="font-heading text-3xl font-extrabold text-border">0{i + 1}</span>
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-card bg-background p-3">
-                <p className="flex items-center gap-1.5 text-sm text-muted"><ReceiptText className="h-4 w-4" aria-hidden /> Fee</p>
-                <Skeleton className="mt-2 h-4 w-16 animate-none" />
-              </div>
-              <div className="rounded-card bg-background p-3">
-                <p className="flex items-center gap-1.5 text-sm text-muted"><Clock className="h-4 w-4" aria-hidden /> Chamber</p>
-                <Skeleton className="mt-2 h-4 w-20 animate-none" />
-              </div>
+            <h3 className="mt-4 text-lg font-bold">{title}</h3>
+            <p className="mt-1 text-muted">{text}</p>
+            <div className="mt-auto pt-5">
+              <p className="text-sm text-muted">On Dukhee you&apos;ll see:</p>
+              <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-sm font-semibold text-primary">{see}</span>
             </div>
-            <p className="mt-4 flex items-center gap-1.5 text-muted"><MapPin className="h-4 w-4" aria-hidden /> District</p>
-            <div className="mt-4 border-t border-border pt-4">
-              <RatingStars />
-            </div>
-            <span className="absolute -top-3 right-5 rounded-full border border-border bg-surface px-3 py-0.5 text-sm font-semibold text-muted">Sample design</span>
-          </div>
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
