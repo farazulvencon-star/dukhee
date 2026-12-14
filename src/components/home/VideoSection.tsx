@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
-import Modal from "../Modal";
+import { Play, X } from "lucide-react";
 
 // Video section (layout the user picked from a reference site): a full-width video
 // banner with the heading and a play button, then a gap-free, slowly sliding row of
@@ -80,28 +79,7 @@ export default function VideoSection() {
         </div>
       </div>
 
-      <Modal open={!!playing} onClose={() => setPlaying(null)} title={playing?.title ?? ""} size="lg">
-        {playing && (
-          <>
-            <div className="aspect-video overflow-hidden rounded-btn bg-text">
-              {playing.youtube ? (
-                <iframe
-                  className="h-full w-full"
-                  src={`https://www.youtube-nocookie.com/embed/${playing.youtube}?autoplay=1&rel=0`}
-                  title={playing.title}
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <video key={playing.src} className="h-full w-full" src={playing.src} poster={playing.poster} controls autoPlay playsInline />
-              )}
-            </div>
-            {!playing.youtube && (
-              <p className="mt-3 text-sm text-muted">Sample clip — Dukhee&apos;s own video on this topic is coming soon.</p>
-            )}
-          </>
-        )}
-      </Modal>
+      <VideoLightbox video={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }
@@ -163,5 +141,60 @@ function VideoCard({ video, index, copy, onPlay }: { video: Video; index: number
         <span className="vs-progress block h-full bg-primary" style={{ animationDuration: video.length === "0:07" ? "7.4s" : "8s" }} />
       </span>
     </button>
+  );
+}
+
+// Borderless pop-up player: dark backdrop, just the video and a close button
+// (native <dialog>: Esc closes, focus stays inside; a click outside the video closes).
+function VideoLightbox({ video, onClose }: { video: Video | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (video && !d.open) d.showModal();
+    if (!video && d.open) d.close();
+  }, [video]);
+
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) onClose(); }}
+      aria-label={video?.title ?? "Video"}
+      className="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-text/95 open:grid open:place-items-center"
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close video"
+        className="fixed right-3 top-3 z-10 grid h-12 w-12 place-items-center rounded-full text-surface transition hover:bg-surface/15 sm:right-6 sm:top-6"
+      >
+        <X className="h-8 w-8" aria-hidden />
+      </button>
+
+      {video && (
+        <div className="relative aspect-video w-[min(92vw,calc((100svh-7rem)*16/9),1100px)] overflow-hidden bg-text shadow-lift animate-fade-up">
+          {video.youtube ? (
+            <iframe
+              className="h-full w-full"
+              src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0`}
+              title={video.title}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <>
+              <video key={video.src} className="h-full w-full object-cover" src={video.src} poster={video.poster} controls autoPlay playsInline />
+              {/* Title in the corner, like a video player; says honestly that this is a sample */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-text/80 to-transparent px-4 pb-10 pt-3 sm:px-6 sm:pt-5">
+                <p className="text-base font-bold text-surface sm:text-xl">{video.title}</p>
+                <p className="text-xs text-surface sm:text-sm">Sample clip · Dukhee&apos;s own video is coming soon</p>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </dialog>
   );
 }
