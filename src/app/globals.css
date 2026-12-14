@@ -195,6 +195,32 @@
 }
 
 /* কম অ্যানিমেশন পছন্দ করলে সব থামাও */
+/* Video band: card strip slides on its own; pauses on hover/focus */
+.vs-track { animation: vsSlide 45s linear infinite; }
+.vs-marquee:hover .vs-track, .vs-marquee:focus-within .vs-track { animation-play-state: paused; }
+@keyframes vsSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+@media (min-width: 640px) {
+  @keyframes vsSlide {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 0.75rem)); }
+  }
+}
+/* Big video gently zooms out as it scrolls into view (where supported) */
+@supports (animation-timeline: view()) {
+  .vs-zoom {
+    animation: vsZoom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+  @keyframes vsZoom {
+    from { transform: scale(1.18); }
+    to { transform: scale(1); }
+  }
+}
+
 /* Video section: soft ring pulsing out of the play button */
 .vs-pulse::after {
   content: ""; position: absolute; inset: 0; border-radius: 9999px;

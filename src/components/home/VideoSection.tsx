@@ -1,28 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, Play } from "lucide-react";
-import SectionTitle from "../SectionTitle";
+import { Play } from "lucide-react";
 import Modal from "../Modal";
 
-// "Watch how Dukhee works" — one big video plus a row of short guides.
-// Backgrounds and posters are Mixkit stock footage (free licence: #6562, #4915, #4766,
-// #4711, #5550), used only as pictures. Dukhee's own videos aren't made yet, so every
-// item says "Coming soon". When a video is ready on YouTube, put its id in `youtube`
-// and the play button starts working (opens a player in a pop-up).
-type Video = { title: string; text: string; poster: string; youtube?: string };
+// Full-width video band: one big edge-to-edge video with only a heading and a play
+// button, then a strip of video cards that slides on its own (pauses on hover).
+// Pictures are Mixkit stock footage (free licence: #6562, #4915, #4766, #4711, #5550,
+// #5959). Dukhee's own videos aren't made yet, so the play buttons say "Coming soon".
+// When a video is on YouTube, put its id in `youtube` and the button plays it in a pop-up.
+type Video = { title: string; poster: string; youtube?: string };
 
-const feature: Video = {
-  title: "Dukhee in 2 minutes",
-  text: "How we bring verified doctors, blood donors and the Health Card to every village.",
-  poster: "/videos/feature.jpg",
-};
+const feature: Video = { title: "Dukhee in 2 minutes", poster: "/videos/feature.jpg" };
 
-const guides: Video[] = [
-  { title: "How to find a doctor", text: "Search by specialty or symptom", poster: "/videos/find-doctor.jpg" },
-  { title: "How to book a serial", text: "Pick a day and time from home", poster: "/videos/book-serial.jpg" },
-  { title: "Finding blood donors", text: "By blood group and district", poster: "/videos/blood-donors.jpg" },
-  { title: "About the Health Card", text: "Lower costs for those in need", poster: "/videos/health-card.jpg" },
+const cards: Video[] = [
+  { title: "How to find a doctor", poster: "/videos/find-doctor.jpg" },
+  { title: "How to book a serial", poster: "/videos/book-serial.jpg" },
+  { title: "Finding blood donors", poster: "/videos/blood-donors.jpg" },
+  { title: "About the Health Card", poster: "/videos/health-card.jpg" },
+  { title: "Talking to your doctor", poster: "/videos/doctor-visit.jpg" },
+  { title: "A regular check-up", poster: "/videos/checkup.jpg" },
 ];
 
 export default function VideoSection() {
@@ -30,15 +27,13 @@ export default function VideoSection() {
   const [videoOk, setVideoOk] = useState(true);
 
   return (
-    <section id="videos" className="bg-surface py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4">
-        <SectionTitle eyebrow="Videos" title="Watch how Dukhee works" subtitle="Short, simple videos — so anyone can learn to use Dukhee." />
-
-        {/* Big feature video */}
-        <div className="relative isolate overflow-hidden rounded-[28px] shadow-lift">
+    <section id="videos" aria-label="Videos" className="overflow-hidden bg-surface">
+      {/* Big edge-to-edge video */}
+      <div className="relative isolate">
+        <div className="vs-zoom absolute inset-0 -z-20">
           {videoOk ? (
             <video
-              className="absolute inset-0 -z-20 h-full w-full object-cover"
+              className="h-full w-full object-cover"
               autoPlay
               muted
               loop
@@ -53,35 +48,35 @@ export default function VideoSection() {
             </video>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={feature.poster} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <img src={feature.poster} alt="" className="h-full w-full object-cover" />
           )}
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-text/85 via-text/45 to-text/25" />
-
-          <div className="flex min-h-[340px] flex-col items-center justify-center px-6 py-12 text-center sm:min-h-[440px]">
-            <PlayControl video={feature} onPlay={setPlaying} big />
-            <h3 className="mt-6 text-2xl font-extrabold text-surface sm:text-4xl">{feature.title}</h3>
-            <p className="mt-2 max-w-xl text-lg text-surface">{feature.text}</p>
-          </div>
         </div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-text/55" />
 
-        {/* Short guides: swipe on mobile, 4 across on desktop */}
-        <ul className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {guides.map((v) => (
-            <li key={v.title} className="w-[78%] shrink-0 snap-start sm:w-auto">
-              <div className="group relative isolate aspect-[4/3] overflow-hidden rounded-[22px] shadow-soft">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={v.poster} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-text/90 via-text/40 to-text/10" />
-                <div className="flex h-full flex-col items-center justify-center p-4 text-center">
-                  <PlayControl video={v} onPlay={setPlaying} />
-                  <p className="mt-auto font-bold text-surface">{v.title}</p>
-                  <p className="text-sm text-surface">{v.text}</p>
-                </div>
+        <div className="mx-auto flex min-h-[380px] max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:min-h-[520px]">
+          <h2 className="text-3xl font-extrabold leading-tight text-surface sm:text-5xl">Watch how Dukhee works</h2>
+          <PlayControl video={feature} onPlay={setPlaying} big className="mt-10" />
+        </div>
+      </div>
+
+      {/* Sliding strip of video cards */}
+      <div className="vs-marquee py-8 sm:py-10">
+        <div className="vs-track flex w-max gap-4 sm:gap-6">
+          {[...cards, ...cards].map((v, k) => (
+            <div
+              key={k}
+              aria-hidden={k >= cards.length || undefined}
+              className="group relative isolate aspect-[16/10] w-64 shrink-0 overflow-hidden rounded-[22px] shadow-soft sm:w-80"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={v.poster} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-text/35 transition group-hover:bg-text/45" />
+              <div className="grid h-full place-items-center">
+                <PlayControl video={v} onPlay={setPlaying} tabbable={k < cards.length} />
               </div>
-            </li>
+            </div>
           ))}
-        </ul>
-        <p className="mt-4 text-center text-sm text-muted">Our videos are being made — they will appear here soon.</p>
+        </div>
       </div>
 
       <Modal open={!!playing} onClose={() => setPlaying(null)} title={playing?.title ?? ""}>
@@ -101,30 +96,39 @@ export default function VideoSection() {
   );
 }
 
-// A real button when the video exists; otherwise a play badge with "Coming soon"
-function PlayControl({ video, onPlay, big }: { video: Video; onPlay: (v: Video) => void; big?: boolean }) {
-  const size = big ? "h-20 w-20 sm:h-24 sm:w-24" : "h-14 w-14";
-  const icon = big ? "h-9 w-9 sm:h-10 sm:w-10" : "h-6 w-6";
+// A real button once the video exists; until then the same look with "Coming soon"
+function PlayControl({ video, onPlay, big, className = "", tabbable = true }: {
+  video: Video; onPlay: (v: Video) => void; big?: boolean; className?: string; tabbable?: boolean;
+}) {
   const circle = (
-    <span className={`vs-pulse relative grid ${size} place-items-center rounded-full bg-primary text-surface shadow-lift transition duration-300 group-hover:scale-110`}>
-      <Play className={`${icon} translate-x-[2px] fill-current`} aria-hidden />
+    <span
+      className={`relative grid place-items-center rounded-full shadow-lift transition duration-300 group-hover:scale-110 ${
+        big ? "vs-pulse h-20 w-20 bg-primary text-surface sm:h-24 sm:w-24" : "h-14 w-14 bg-surface text-text"
+      }`}
+    >
+      <Play className={`${big ? "h-9 w-9 sm:h-10 sm:w-10" : "h-6 w-6"} translate-x-[2px] fill-current`} aria-hidden />
     </span>
   );
+  const label = `text-sm font-semibold ${big ? "text-surface" : "text-surface"}`;
 
   if (video.youtube) {
     return (
-      <button type="button" onClick={() => onPlay(video)} className="group flex flex-col items-center gap-2" aria-label={`Play video: ${video.title}`}>
+      <button
+        type="button"
+        tabIndex={tabbable ? 0 : -1}
+        onClick={() => onPlay(video)}
+        className={`group flex flex-col items-center gap-2 ${className}`}
+        aria-label={`Play video: ${video.title}`}
+      >
         {circle}
-        <span className="text-sm font-semibold text-surface">Play this video</span>
+        <span className={label}>Play this video</span>
       </button>
     );
   }
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className={`group flex flex-col items-center gap-2 ${className}`} title={`${video.title} — coming soon`}>
       {circle}
-      <span className="inline-flex items-center gap-1 rounded-full bg-surface/90 px-3 py-1 text-sm font-semibold text-text">
-        <Clock className="h-4 w-4" aria-hidden /> Coming soon
-      </span>
+      <span className={label}>Video coming soon</span>
     </div>
   );
 }
