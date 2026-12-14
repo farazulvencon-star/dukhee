@@ -2,41 +2,38 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight, ChevronDown, Stethoscope, UserRound, Brain, Venus, Mars, Ribbon, Hand, Users,
-  HeartPulse, TestTubeDiagonal, Soup, PersonStanding, Salad, Smile, Ear, Sparkles, Baby, Bean,
-  HeartHandshake, Eye, Bone, SmilePlus, Scissors, Activity, type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
 
 // Specialty categories (not doctor data) with common symptoms → /doctors?q=
 // Light: white cards, one accent (primary)
-const items: { name: string; text: string; icon: LucideIcon }[] = [
-  { name: "Internal Medicine", text: "Fever, dengue, typhoid, weakness", icon: Stethoscope },
-  { name: "General Physician", text: "Cold & flu, fever, headache, body ache", icon: UserRound },
-  { name: "Neuromedicine", text: "Migraine, stroke, seizure, numbness", icon: Brain },
-  { name: "Gynaecology & Obstetrics", text: "Pregnancy care, irregular periods, PCOS", icon: Venus },
-  { name: "Urology", text: "Kidney stone, burning urine, prostate, UTI", icon: Mars },
-  { name: "Oncology", text: "Breast lump, cancer screening, chemotherapy", icon: Ribbon },
-  { name: "Rheumatology", text: "Joint pain, arthritis, gout, back stiffness", icon: Hand },
-  { name: "Family Medicine", text: "Routine checkup, BP, diabetes, fever", icon: Users },
-  { name: "Cardiology", text: "Chest pain, high BP, palpitations", icon: HeartPulse },
-  { name: "Endocrinology", text: "Diabetes, thyroid, obesity, hormones", icon: TestTubeDiagonal },
-  { name: "Gastroenterology", text: "Gastric, acidity, fatty liver, constipation", icon: Soup },
-  { name: "Physical Medicine", text: "Back pain, neck pain, paralysis, sports injury", icon: PersonStanding },
-  { name: "Nutrition", text: "Weight loss, diet plan, diabetic diet", icon: Salad },
-  { name: "Dentistry", text: "Toothache, cavity, gum bleeding, root canal", icon: Smile },
-  { name: "ENT", text: "Sinusitis, tonsillitis, ear pain, hearing loss", icon: Ear },
-  { name: "Dermatology", text: "Acne, hair fall, eczema, fungal infection", icon: Sparkles },
-  { name: "Pediatrics", text: "Child fever, cough, diarrhoea, vaccination", icon: Baby },
-  { name: "Nephrology", text: "Kidney disease, dialysis, high creatinine", icon: Bean },
-  { name: "Psychology", text: "Anxiety, stress, depression, relationships", icon: HeartHandshake },
-  { name: "Ophthalmology", text: "Blurry vision, cataract, red eye, glaucoma", icon: Eye },
-  { name: "Orthopedics", text: "Fracture, knee pain, back pain, joint injury", icon: Bone },
-  { name: "Psychiatry", text: "Depression, insomnia, bipolar, OCD", icon: SmilePlus },
-  { name: "General Surgery", text: "Hernia, gallstone, appendicitis, lumps", icon: Scissors },
-  { name: "Colorectal Surgery", text: "Piles, fissure, fistula, rectal bleeding", icon: Activity },
+const items: { name: string; text: string; icon: HealthIconName }[] = [
+  { name: "Internal Medicine", text: "Fever, dengue, typhoid, weakness", icon: "stethoscope" },
+  { name: "General Physician", text: "Cold & flu, fever, headache, body ache", icon: "doctor" },
+  { name: "Neuromedicine", text: "Migraine, stroke, seizure, numbness", icon: "neurology" },
+  { name: "Gynaecology & Obstetrics", text: "Pregnancy care, irregular periods, PCOS", icon: "pregnant" },
+  { name: "Urology", text: "Kidney stone, burning urine, prostate, UTI", icon: "bladder" },
+  { name: "Oncology", text: "Breast lump, cancer screening, chemotherapy", icon: "ribbon" },
+  { name: "Rheumatology", text: "Joint pain, arthritis, gout, back stiffness", icon: "joints" },
+  { name: "Family Medicine", text: "Routine checkup, BP, diabetes, fever", icon: "family" },
+  { name: "Cardiology", text: "Chest pain, high BP, palpitations", icon: "heart" },
+  { name: "Endocrinology", text: "Diabetes, thyroid, obesity, hormones", icon: "thyroid" },
+  { name: "Gastroenterology", text: "Gastric, acidity, fatty liver, constipation", icon: "stomach" },
+  { name: "Physical Medicine", text: "Back pain, neck pain, paralysis, sports injury", icon: "backPain" },
+  { name: "Nutrition", text: "Weight loss, diet plan, diabetic diet", icon: "nutrition" },
+  { name: "Dentistry", text: "Toothache, cavity, gum bleeding, root canal", icon: "tooth" },
+  { name: "ENT", text: "Sinusitis, tonsillitis, ear pain, hearing loss", icon: "ear" },
+  { name: "Dermatology", text: "Acne, hair fall, eczema, fungal infection", icon: "skin" },
+  { name: "Pediatrics", text: "Child fever, cough, diarrhoea, vaccination", icon: "baby" },
+  { name: "Nephrology", text: "Kidney disease, dialysis, high creatinine", icon: "kidneys" },
+  { name: "Psychology", text: "Anxiety, stress, depression, relationships", icon: "mentalHealth" },
+  { name: "Ophthalmology", text: "Blurry vision, cataract, red eye, glaucoma", icon: "eye" },
+  { name: "Orthopedics", text: "Fracture, knee pain, back pain, joint injury", icon: "bone" },
+  { name: "Psychiatry", text: "Depression, insomnia, bipolar, OCD", icon: "head" },
+  { name: "General Surgery", text: "Hernia, gallstone, appendicitis, lumps", icon: "stitches" },
+  { name: "Colorectal Surgery", text: "Piles, fissure, fistula, rectal bleeding", icon: "intestine" },
 ];
 
 const FIRST = 12; // mobile shows the first 6 until "Show all"
@@ -57,14 +54,14 @@ export default function Specialties() {
       {/* Different from "Our services": one white panel, borderless centered items (directory style) */}
       <div className="rounded-[24px] border border-border bg-surface p-3 shadow-soft sm:p-6">
         <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-2 lg:grid-cols-6">
-          {shown.map(({ name, text, icon: Icon }, i) => (
+          {shown.map(({ name, text, icon }, i) => (
             <li key={name} className={cn(!all && i >= 6 && "hidden sm:block")}>
               <Link
                 href={`/doctors?q=${encodeURIComponent(name)}`}
                 className="group flex h-full flex-col items-center rounded-2xl px-2 py-4 text-center transition hover:bg-background sm:px-3 sm:py-5"
               >
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-primary-soft text-primary ring-4 ring-primary-soft/40 transition duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-surface">
-                  <Icon aria-hidden strokeWidth={1.75} className="h-6 w-6" />
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary ring-4 ring-primary-soft/40 transition duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-surface">
+                  <HealthIcon name={icon} className="h-10 w-10" />
                 </span>
                 <span className="mt-3 break-words font-heading font-bold leading-tight [hyphens:auto] group-hover:text-primary">{name}</span>
                 <span className="mt-1 text-sm leading-snug text-muted">{text}</span>

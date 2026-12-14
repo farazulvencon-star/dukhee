@@ -1,8 +1,6 @@
 import Link from "next/link";
-import {
-  ArrowRight, Stethoscope, Hospital, CalendarCheck, IdCard, Droplet, HeartHandshake,
-  Ambulance, Video, Pill, Tent, type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
 
@@ -14,17 +12,17 @@ const tones: Record<Tone, string> = {
 };
 
 // href = has a page; otherwise "Coming soon" and not clickable (no broken links)
-const services: { icon: LucideIcon; label: string; text: string; tone: Tone; href?: string }[] = [
-  { icon: Stethoscope, label: "Doctors", text: "Verified specialists", tone: "primary", href: "/doctors" },
-  { icon: Hospital, label: "Hospitals", text: "Hospitals and labs", tone: "primary", href: "/hospitals" },
-  { icon: Droplet, label: "Blood Donors", text: "Find donors by group", tone: "emergency", href: "/blood" },
-  { icon: Ambulance, label: "Ambulance", text: "Emergency transport", tone: "emergency", href: "/ambulance" },
-  { icon: HeartHandshake, label: "Nurses", text: "Nursing and home care", tone: "primary", href: "/nurses" },
-  { icon: IdCard, label: "Health Card", text: "Your records in one card", tone: "primary", href: "/health-card" },
-  { icon: CalendarCheck, label: "Appointments", text: "Book a visit online", tone: "primary" },
-  { icon: Video, label: "Online Consult", text: "Talk to a doctor online", tone: "primary" },
-  { icon: Pill, label: "Medicine", text: "Affordable medicines", tone: "primary" },
-  { icon: Tent, label: "Medical Camps", text: "Free health camps", tone: "primary" },
+const services: { icon: HealthIconName; label: string; text: string; tone: Tone; href?: string }[] = [
+  { icon: "stethoscope", label: "Doctors", text: "Verified specialists", tone: "primary", href: "/doctors" },
+  { icon: "hospital", label: "Hospitals", text: "Hospitals and labs", tone: "primary", href: "/hospitals" },
+  { icon: "bloodDrop", label: "Blood Donors", text: "Find donors by group", tone: "emergency", href: "/blood" },
+  { icon: "ambulance", label: "Ambulance", text: "Emergency transport", tone: "emergency", href: "/ambulance" },
+  { icon: "nurse", label: "Nurses", text: "Nursing and home care", tone: "primary", href: "/nurses" },
+  { icon: "healthCard", label: "Health Card", text: "Your records in one card", tone: "primary", href: "/health-card" },
+  { icon: "clinic", label: "Appointments", text: "Book a visit online", tone: "primary" },
+  { icon: "video", label: "Online Consult", text: "Talk to a doctor online", tone: "primary" },
+  { icon: "pills", label: "Medicine", text: "Affordable medicines", tone: "primary" },
+  { icon: "mobileClinic", label: "Medical Camps", text: "Free health camps", tone: "primary" },
 ];
 
 export default function Services() {
@@ -32,11 +30,11 @@ export default function Services() {
     <section id="services" className="relative z-10 mx-auto max-w-6xl scroll-mt-40 px-4 pt-4 sm:pt-6">
       <SectionTitle align="left" eyebrow="All in one place" title="Our services" subtitle="We are launching services step by step." className="mb-6" />
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-        {services.map(({ icon: Icon, label, text, tone, href }) => {
+        {services.map(({ icon, label, text, tone, href }) => {
           const inner = (
             <>
               <span className={cn("grid h-10 w-10 place-items-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl", href ? tones[tone] : "bg-background text-muted")}>
-                <Icon aria-hidden strokeWidth={1.75} className="h-5 w-5 sm:h-6 sm:w-6" />
+                <HealthIcon name={icon} className="h-7 w-7 sm:h-8 sm:w-8" />
               </span>
               <span className={cn("mt-3 block font-heading text-base font-bold leading-tight sm:mt-4 sm:text-lg", !href && "text-muted")}>{label}</span>
               <span className="mt-1 hidden text-sm leading-snug text-muted sm:block">{text}</span>
