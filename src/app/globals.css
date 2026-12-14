@@ -204,6 +204,20 @@
   to { transform: translateX(calc(-50% - var(--vs-gap) / 2)); }
 }
 
+/* Video cards pop in one by one when the row scrolls into view */
+.reveal:not(.is-visible) .vs-card { opacity: 0; }
+.is-visible .vs-card { animation: vsCardIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes vsCardIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+/* Running progress line on each card */
+.vs-progress { transform-origin: left; animation: vsProgress 8s linear infinite; }
+@keyframes vsProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Video section: soft ring pulsing out of the play button */
 .vs-pulse::after {
   content: ""; position: absolute; inset: 0; border-radius: 9999px;

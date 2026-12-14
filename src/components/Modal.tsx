@@ -4,8 +4,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
 // নেটিভ <dialog>: Esc-এ বন্ধ, ফোকাস ভেতরে আটকে থাকে
-export default function Modal({ open, onClose, title, children, footer }: {
-  open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode;
+export default function Modal({ open, onClose, title, children, footer, size = "md" }: {
+  open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; size?: "md" | "lg";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -22,7 +22,7 @@ export default function Modal({ open, onClose, title, children, footer }: {
       onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
       aria-labelledby="modal-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-card border border-border bg-surface p-0 text-text shadow-lift backdrop:bg-text/50 open:animate-fade-up"
+      className={`m-auto w-[calc(100%-2rem)] ${size === "lg" ? "max-w-3xl" : "max-w-lg"} rounded-card border border-border bg-surface p-0 text-text shadow-lift backdrop:bg-text/50 open:animate-fade-up`}
     >
       <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <h2 id="modal-title" className="text-xl font-bold">{title}</h2>
