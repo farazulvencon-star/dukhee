@@ -101,6 +101,29 @@
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* স্ক্রল অ্যানিমেশন (ScrollReveal.tsx JS দিয়ে ক্লাস বসায়) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+/* is-visible-এর পর হোভার ইত্যাদির transition দেরি না করুক */
+.reveal.is-visible:hover { transition-delay: 0ms; }
+
+/* উপরে পাতলা স্ক্রল-প্রগ্রেস লাইন (যেসব ব্রাউজারে scroll timeline আছে) */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform-origin: 0 50%;
+    animation: scrollProgress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes scrollProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
 /* কম অ্যানিমেশন পছন্দ করলে সব থামাও */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -110,4 +133,6 @@
     scroll-behavior: auto !important;
   }
   .pulse-stitch { clip-path: none; }
+  .reveal { opacity: 1; transform: none; }
+  .scroll-progress { display: none; }
 }

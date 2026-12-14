@@ -11,7 +11,7 @@ export default function Hero() {
   const [videoOk, setVideoOk] = useState(true);
 
   return (
-    <section className="hero-fallback relative isolate overflow-hidden">
+    <section data-no-reveal className="hero-fallback relative isolate overflow-hidden">
       {videoOk && (
         <video
           className="absolute inset-0 -z-10 h-full w-full object-cover"
