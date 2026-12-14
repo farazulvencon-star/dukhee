@@ -9,6 +9,7 @@ import BloodCta from "@/components/home/BloodCta";
 import Faq from "@/components/home/Faq";
 import FounderWords from "@/components/home/FounderWords";
 import VideoSection from "@/components/home/VideoSection";
+import NursingCare from "@/components/home/NursingCare";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <HowItWorks />
       <VideoSection />
       <AppShowcase />
+      <NursingCare />
       <HealthCardSection />
       <BloodCta />
       <FounderWords />

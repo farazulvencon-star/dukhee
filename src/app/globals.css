@@ -206,6 +206,57 @@
   to { transform: translateX(calc(-50% - var(--vs-gap) / 2)); }
 }
 
+/* Nursing scene: a nurse walks to the house, door glows, heartbeat, "done".
+   Base styles = the final picture (used without JS or with reduced motion). */
+.nc-door { opacity: 0.25; }
+.nc-beat { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.nc-chip { opacity: 0; }
+.nc-chip-3 { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .nc-walk { animation: ncWalk 10s ease-in-out infinite; }
+  .is-visible .nc-bob { animation: ncBob 0.5s ease-in-out infinite alternate; }
+  .is-visible .nc-door { animation: ncDoor 10s ease-in-out infinite; }
+  .is-visible .nc-beat { animation: ncBeat 10s linear infinite; }
+  .is-visible .nc-chip-1 { animation: ncChip1 10s ease infinite; }
+  .is-visible .nc-chip-2 { animation: ncChip2 10s ease infinite; }
+  .is-visible .nc-chip-3 { animation: ncChip3 10s ease infinite; }
+  .nc-ping { animation: ncPing 1.4s ease-out infinite; }
+}
+@keyframes ncWalk {
+  0% { transform: translateX(-180px); opacity: 0; }
+  6% { opacity: 1; }
+  40%, 92% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes ncBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes ncDoor {
+  0%, 40% { opacity: 0; }
+  48% { opacity: 0.55; }
+  60%, 92% { opacity: 0.25; }
+  100% { opacity: 0; }
+}
+@keyframes ncBeat {
+  0%, 50% { stroke-dashoffset: 1; }
+  68%, 95% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+@keyframes ncChip1 {
+  0% { opacity: 0; transform: translateY(8px); }
+  6%, 36% { opacity: 1; transform: none; }
+  42%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes ncChip2 {
+  0%, 40% { opacity: 0; transform: translateY(8px); }
+  46%, 63% { opacity: 1; transform: none; }
+  68%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes ncChip3 {
+  0%, 66% { opacity: 0; transform: translateY(8px) scale(0.95); }
+  72%, 94% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes ncPing { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
+
 /* Video cards pop in one by one when the row scrolls into view */
 .reveal:not(.is-visible) .vs-card { opacity: 0; }
 .is-visible .vs-card { animation: vsCardIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
