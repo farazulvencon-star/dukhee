@@ -35,12 +35,12 @@ export default function Services() {
         {services.map(({ icon: Icon, label, text, tone, href }) => {
           const inner = (
             <>
-              <span className={cn("grid h-12 w-12 place-items-center rounded-2xl", href ? tones[tone] : "bg-background text-muted")}>
-                <Icon aria-hidden strokeWidth={1.75} className="h-6 w-6" />
+              <span className={cn("grid h-10 w-10 place-items-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl", href ? tones[tone] : "bg-background text-muted")}>
+                <Icon aria-hidden strokeWidth={1.75} className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
-              <span className={cn("mt-4 block font-heading text-lg font-bold leading-tight", !href && "text-muted")}>{label}</span>
-              <span className="mt-1 block text-sm leading-snug text-muted">{text}</span>
-              <span className="mt-auto pt-4">
+              <span className={cn("mt-3 block font-heading text-base font-bold leading-tight sm:mt-4 sm:text-lg", !href && "text-muted")}>{label}</span>
+              <span className="mt-1 hidden text-sm leading-snug text-muted sm:block">{text}</span>
+              <span className="mt-auto pt-2 sm:pt-3">
                 {href ? (
                   <span className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary-soft px-4 text-sm font-semibold text-primary transition group-hover:bg-primary group-hover:text-surface">
                     Explore <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -51,7 +51,7 @@ export default function Services() {
               </span>
             </>
           );
-          const base = "group flex h-full min-h-56 flex-col rounded-[20px] border border-border bg-surface p-5";
+          const base = "group flex aspect-square flex-col rounded-[20px] border border-border bg-surface p-4 sm:p-5"; // square cards (user)
           return (
             <li key={label}>
               {href ? (
