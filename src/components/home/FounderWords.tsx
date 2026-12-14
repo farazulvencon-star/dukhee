@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, HeartHandshake, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import FounderAvatar from "./FounderAvatar";
 
 // "From our founders" — a quote carousel over a soft looping video.
 // Video: Mixkit #34372 (free licence) — public/founders-bg.mp4 + .webm, poster .jpg.
@@ -112,7 +113,7 @@ export default function FounderWords() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={w.photo} alt={w.who} className="h-full w-full object-cover" />
               ) : (
-                <HeartHandshake className="h-11 w-11" aria-hidden />
+                <FounderAvatar variant={(i % 3) as 0 | 1 | 2} />
               )}
             </span>
             <Quote className="mx-auto mt-6 h-8 w-8 text-primary" aria-hidden />

@@ -118,6 +118,10 @@
 /* সোশ্যাল ব্র্যান্ড রং — শুধু সোশ্যাল আইকনে (চেনার জন্য; ইউজারের সিদ্ধান্ত)।
    @theme-এ নয়, কারণ Tailwind অব্যবহৃত থিম-ভেরিয়েবল বাদ দেয় (এগুলো var() দিয়ে ব্যবহার হয়) */
 :root {
+  /* Illustrated founder avatars (placeholders until real photos arrive) */
+  --avatar-skin-1: #C98E64;
+  --avatar-skin-2: #A8724E;
+  --avatar-hair: #2A2421;
   --color-facebook: #1877F2;
   --color-instagram: #E4405F;
   --color-linkedin: #0A66C2;
