@@ -195,6 +195,17 @@
 }
 
 /* কম অ্যানিমেশন পছন্দ করলে সব থামাও */
+/* Video section: soft ring pulsing out of the play button */
+.vs-pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 9999px;
+  border: 2px solid var(--color-primary);
+  animation: vsPulse 2.2s ease-out infinite;
+}
+@keyframes vsPulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
 /* Founders' words: soft fallback behind the video, floating plus signs, quote fade */
 .founders-fallback {
   background: linear-gradient(135deg, var(--color-primary-soft), var(--color-background), var(--color-primary-soft));
