@@ -30,10 +30,10 @@ export default function VideoSection() {
   return (
     <section id="videos" aria-label="Videos" className="overflow-hidden bg-text">
       {/* Full-width banner */}
-      <div className="relative isolate h-[300px] sm:h-[400px]">
+      <div className="relative isolate h-[240px] sm:h-[300px]">
         {videoOk ? (
           <video
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_12%]"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_4%]"
             autoPlay
             muted
             loop
@@ -48,11 +48,11 @@ export default function VideoSection() {
           </video>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={feature.poster} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_12%]" />
+          <img src={feature.poster} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_4%]" />
         )}
         <div aria-hidden className="absolute inset-0 -z-10 bg-text/65" />
 
-        <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-4 pt-10 text-center sm:pt-14">
+        <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-4 pt-7 text-center sm:pt-9">
           <h2 className="text-[1.75rem] font-extrabold leading-tight text-surface sm:text-5xl">Watch how Dukhee works</h2>
           <div className="flex flex-1 items-center pb-6">
             <PlayControl video={feature} onPlay={setPlaying} big />
@@ -61,13 +61,13 @@ export default function VideoSection() {
       </div>
 
       {/* Dark band with sliding video cards */}
-      <div className="vs-marquee py-10 sm:py-14">
-        <div className="vs-track flex w-max gap-5 sm:gap-12">
+      <div className="vs-marquee">
+        <div className="vs-track flex w-max">
           {[...cards, ...cards].map((v, k) => (
             <div
               key={k}
               aria-hidden={k >= cards.length || undefined}
-              className="group relative isolate aspect-[295/200] w-60 shrink-0 overflow-hidden rounded-[26px] bg-text sm:w-[295px]"
+              className="group relative isolate aspect-[295/200] w-60 shrink-0 overflow-hidden bg-text sm:w-[295px]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={v.poster} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" />

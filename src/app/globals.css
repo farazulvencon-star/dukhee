@@ -196,9 +196,8 @@
 
 /* কম অ্যানিমেশন পছন্দ করলে সব থামাও */
 /* Video band: card row slides on its own; pauses on hover/focus.
-   Shift = half the track (one copy of the cards) plus half a gap. */
-.vs-track { --vs-gap: 1.25rem; animation: vsSlide 50s linear infinite; }
-@media (min-width: 640px) { .vs-track { --vs-gap: 3rem; } }
+   Shift = half the track (one copy of the cards); no gap between cards. */
+.vs-track { --vs-gap: 0px; animation: vsSlide 50s linear infinite; }
 .vs-marquee:hover .vs-track, .vs-marquee:focus-within .vs-track { animation-play-state: paused; }
 @keyframes vsSlide {
   from { transform: translateX(0); }
