@@ -7,8 +7,8 @@ import { cn } from "@/lib/cn";
 
 /*
  * How it works — shown step by step on a phone, so people who rarely use apps can follow.
- * The phone plays 1 → 2 → 3 by itself once the section is on screen (pauses on hover/touch),
- * and each step can be tapped. Screens are SAMPLE designs (no real doctor data); labelled below the phone.
+ * The phone changes 1 → 2 → 3 → 1 by itself while the section is on screen (never pauses on hover —
+ * user decision), and each step can be tapped to jump to it. Screens are SAMPLE designs (no real doctor data); labelled below the phone.
  * Keyframes: globals.css "How it works phone" (.hw-*).
  */
 
@@ -139,7 +139,6 @@ const screens = [ScreenSearch, ScreenCheck, ScreenBook];
 export default function HowItWorks() {
   const [step, setStep] = useState(0);
   const [running, setRunning] = useState(false);
-  const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   // start playing when the phone scrolls into view
@@ -152,10 +151,10 @@ export default function HowItWorks() {
   }, []);
 
   useEffect(() => {
-    if (!running || paused) return;
+    if (!running) return;
     const t = setTimeout(() => setStep((s) => (s + 1) % steps.length), STEP_MS);
     return () => clearTimeout(t);
-  }, [step, running, paused]);
+  }, [step, running]);
 
   const Screen = screens[step];
 
@@ -165,8 +164,6 @@ export default function HowItWorks() {
       <div
         ref={ref}
         className="grid items-center gap-8 md:grid-cols-[minmax(0,30rem)_auto] md:justify-center md:gap-12 lg:gap-20"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
       >
         {/* steps */}
         <ol className="order-2 grid gap-3 md:order-1">
@@ -191,7 +188,7 @@ export default function HowItWorks() {
                     <span className={cn("mt-1 block transition-colors", active ? "text-text" : "text-muted")}>{text}</span>
                   </span>
                   {/* time left on this step */}
-                  {active && running && !paused && (
+                  {active && running && (
                     <span key={step} aria-hidden className="hw-progress absolute inset-x-0 bottom-0 h-1 origin-left bg-primary" style={{ animationDuration: `${STEP_MS}ms` }} />
                   )}
                 </button>
