@@ -20,10 +20,14 @@ const services: { icon: HealthIconName; label: string; text: string; tone: Tone;
   { icon: "nurse", label: "Nurses", text: "Nursing and home care", tone: "primary", href: "/nurses" },
   { icon: "elderly", label: "Hospital Help", text: "A companion all day", tone: "primary", href: "/hospital-companion" },
   { icon: "healthCard", label: "Health Card", text: "Your records in one card", tone: "primary", href: "/health-card" },
+  { icon: "nutrition", label: "Health Tips", text: "Advice to stay well", tone: "primary", href: "/health-tips" },
   { icon: "clinic", label: "Appointments", text: "Book a visit online", tone: "primary" },
   { icon: "video", label: "Online Consult", text: "Talk to a doctor online", tone: "primary" },
   { icon: "pills", label: "Medicine", text: "Affordable medicines", tone: "primary" },
   { icon: "mobileClinic", label: "Medical Camps", text: "Free health camps", tone: "primary" },
+  { icon: "microscope", label: "Lab Tests", text: "Tests and home sample", tone: "primary" },
+  { icon: "pregnant", label: "Mother & Child", text: "Pregnancy and baby care", tone: "primary" },
+  { icon: "backPain", label: "Physiotherapy", text: "Therapy at home", tone: "primary" },
 ];
 
 export default function Services() {

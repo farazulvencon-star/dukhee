@@ -388,6 +388,9 @@
 - নতুন: পেছনে টিল ট্রেইল বাড়ে; প্রতিটি স্টপে পৌঁছালে টিল + টিক + ঢেউ (`.hc-burst`); হাঁটার সময় শরীর দোলে ও পা নড়ে (`.hc-bob`, `.hc-step-*`); দিক বদলালে মুখ ঘোরে; মাথার ওপর কথার বেলুন ("Going for tests" → "Tests done" … "Going home, all done"); মাঝখানে চিপে দিন গড়ায় (Morning → Afternoon → Evening)। সব লেবেল স্টপের নিচে, মানুষ দুজন একটু বড়।
 - রিডিউসড মোশন/JS ছাড়া: দিনের শেষ ছবি (সব টিক, বাড়ি ফেরা)।
 
+### ২০২৬-১২-১৫ — সার্ভিসে আরও ৪টি কার্ড (মোট ১৫ = ডেস্কটপে ৫×৩, কোনো কার্ড একা নয়)
+- নতুন: Health Tips (চালু পাতা /health-tips, তাই Health Card-এর পরে "Explore"), Lab Tests ("Tests and home sample"; নতুন Health Icon `microscope`), Mother & Child ("Pregnancy and baby care"), Physiotherapy ("Therapy at home") — শেষ তিনটি "Coming soon"।
+
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে। কিন্তু **সাইটের লেখা ইংরেজিতে**।
 - এক ধাপ শেষ করে অনুমোদনের জন্য থামা।
