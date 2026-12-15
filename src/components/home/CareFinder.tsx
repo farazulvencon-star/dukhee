@@ -102,7 +102,7 @@ export default function CareFinder() {
   const o = options[i];
 
   return (
-    <section ref={ref} id="care-finder" className="scroll-mt-40 bg-surface py-16 sm:py-24">
+    <section ref={ref} id="care-finder" className="scroll-mt-40 bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <p className="mb-2 text-sm font-semibold text-primary-ink">Doctors · Hospitals · Ambulance</p>
@@ -163,7 +163,7 @@ export default function CareFinder() {
           id="cf-panel"
           role="tabpanel"
           aria-labelledby={`cf-tab-${o.key}`}
-          className="mt-4 grid items-center gap-8 rounded-[24px] border border-border bg-background p-5 sm:mt-6 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12"
+          className="mt-4 grid items-center gap-8 rounded-[24px] border border-border bg-surface p-5 sm:mt-6 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12"
         >
           <div key={`txt-${o.key}`} className="cf-in">
             <h3 className="text-2xl font-bold leading-tight sm:text-3xl">{o.title}</h3>

@@ -20,7 +20,6 @@ export default function Home() {
       <Hero />
       <Services />
       <Specialties />
-      <CareFinder />
       <Trust />
       <HowItWorks />
       <VideoSection />
@@ -28,6 +27,7 @@ export default function Home() {
       <NursingCare />
       <HospitalCompanion />
       <HealthCardSection />
+      <CareFinder />
       <BloodNetwork />
       <BloodCta />
       <FounderWords />
