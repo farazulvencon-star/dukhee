@@ -2,6 +2,7 @@ import Hero from "@/components/home/Hero";
 import Specialties from "@/components/home/Specialties";
 import Services from "@/components/home/Services";
 import Trust from "@/components/home/Trust";
+import CareFinder from "@/components/home/CareFinder";
 import HowItWorks from "@/components/home/HowItWorks";
 import AppShowcase from "@/components/home/AppShowcase";
 import HealthCardSection from "@/components/home/HealthCardSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <Hero />
       <Services />
       <Specialties />
+      <CareFinder />
       <Trust />
       <HowItWorks />
       <VideoSection />

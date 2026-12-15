@@ -377,6 +377,37 @@
   to { opacity: 1; transform: none; }
 }
 
+/* CareFinder (ডাক্তার · হাসপাতাল · অ্যাম্বুলেন্স) — বেসে শেষ ছবি, মোশন শুধু no-preference-এ */
+.cf-tap { opacity: 0; }
+.cf-progress { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cf-in { animation: cfIn 0.5s ease-out both; }
+  .cf-point { animation: cfIn 0.45s ease-out both; animation-delay: var(--d, 0s); }
+  .cf-rise { animation: cfRise 0.6s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  .cf-pop { animation: cfPop 0.4s cubic-bezier(.3,1.6,.5,1) both; animation-delay: var(--d, 0s); }
+  .cf-stamp { animation: cfStamp 0.5s cubic-bezier(.3,1.5,.5,1) both; animation-delay: var(--d, 0s); }
+  .cf-fill { animation: cfFill 0.8s ease-out both; animation-delay: var(--d, 0s); }
+  .cf-tap { animation: cfTap 0.7s ease-out both; animation-delay: var(--d, 0s); }
+  .cf-drop { animation: cfDrop 0.55s cubic-bezier(.3,1.4,.5,1) both; animation-delay: var(--d, 0s); }
+  .cf-ping { animation: cfPing 1.6s ease-out infinite; animation-delay: var(--d, 0s); }
+  .cf-drive { animation: cfDrive 2s cubic-bezier(.25,.8,.3,1) both; animation-delay: var(--d, 0s); }
+  .cf-blink { animation: cfBlink 0.6s steps(1) infinite; }
+  .cf-ring-pulse { animation: cfRing 1.2s ease-in-out infinite; }
+  .cf-progress { animation: cfProgress linear both; }
+}
+@keyframes cfIn { from { opacity: 0; transform: translateY(12px); } }
+@keyframes cfRise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes cfPop { from { opacity: 0; transform: scale(0); } }
+@keyframes cfStamp { from { opacity: 0; transform: scale(2.2) rotate(-12deg); } }
+@keyframes cfFill { from { transform: scaleX(0); } }
+@keyframes cfTap { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(2); } }
+@keyframes cfDrop { from { opacity: 0; transform: translateY(-60px) scale(0.6); } }
+@keyframes cfPing { 0% { opacity: 0.9; transform: scale(0.6); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes cfDrive { from { transform: translateX(-160px); } }
+@keyframes cfBlink { 50% { opacity: 0.25; } }
+@keyframes cfRing { 50% { transform: scale(1.15); } }
+@keyframes cfProgress { from { width: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
