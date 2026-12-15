@@ -206,6 +206,15 @@
   to { transform: translateX(calc(-50% - var(--vs-gap) / 2)); }
 }
 
+/* Hospital companion scene: walking bob, leg swing, burst when a stop is reached */
+.hc-bob { animation: hcBob 0.45s ease-in-out infinite alternate; }
+.hc-step-a { animation: hcStep 0.45s ease-in-out infinite alternate; }
+.hc-step-b { animation: hcStep 0.45s ease-in-out infinite alternate-reverse; }
+.hc-burst { animation: hcBurst 0.9s ease-out both; }
+@keyframes hcBob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+@keyframes hcStep { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes hcBurst { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+
 /* Blood network scene: donors join, a patient asks, the match is routed through Dukhee.
    Base styles = the final picture (no JS / reduced motion). */
 .bn-link, .bn-route { stroke-dasharray: 1; stroke-dashoffset: 0; }

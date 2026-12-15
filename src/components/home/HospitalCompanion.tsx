@@ -1,31 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, Clock, FileText, MessageCircle, Pill, Stethoscope, TestTube, Ticket, Route } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Clock, FileText, MessageCircle, Pill, Route, Stethoscope, Sun, Sunset, TestTube, Ticket } from "lucide-react";
 import Button from "../Button";
 
 /*
  * Hospital companion — for elderly and village people who find hospitals hard.
- * Picture story: our companion walks with the patient through a hospital day
- * (ticket → tests → reports → doctor → medicine & home); each stop turns teal with a
- * tick when they reach it. Uses SVG <animateMotion> (12s loop) so the figures follow the
- * path at any size. With reduced motion the animation is left out and every stop shows done.
+ * Picture story (14s loop, only while on screen): our companion walks hand in hand with an
+ * elderly patient through a hospital day — ticket → tests → reports → doctor → medicine & home.
+ * A teal trail grows behind them, each stop fills with a tick and a little burst when they
+ * arrive, a speech bubble says what is happening, and a chip shows the day passing.
+ * Driven by requestAnimationFrame + getPointAtLength, so it works the same in every browser.
+ * With reduced motion (or before JS) it shows the finished day.
  */
 
-const PATH = "M60 90 H360 C440 90 440 260 360 260 H110";
-const DUR = "12s";
+const PATH = "M60 120 H360 C440 120 440 290 360 290 H110";
+const LOOP = 14000; // ms
 
-// where each stop sits, its share of the path, and the moment the walkers arrive
+// stops: position, label, share of the path, and the bubble text while waiting there
 const stops = [
-  { x: 60, y: 90, label: "Ticket & serial", icon: Ticket, at: 0 },
-  { x: 210, y: 90, label: "Tests", icon: TestTube, at: 0.2 },
-  { x: 360, y: 90, label: "Reports", icon: FileText, at: 0.4 },
-  { x: 330, y: 260, label: "Show the doctor", icon: Stethoscope, at: 0.64 },
-  { x: 110, y: 260, label: "Medicine & home", icon: Pill, at: 0.86 },
+  { x: 60, y: 120, label: "Ticket & serial", icon: Ticket, at: 0, done: "Serial taken", go: "" },
+  { x: 210, y: 120, label: "Tests", icon: TestTube, at: 0.1919, done: "Tests done", go: "Going for tests" },
+  { x: 360, y: 120, label: "Reports", icon: FileText, at: 0.3838, done: "Reports collected", go: "Getting the reports" },
+  { x: 330, y: 290, label: "Show the doctor", icon: Stethoscope, at: 0.7185, done: "Doctor has seen them", go: "Going to the doctor" },
+  { x: 110, y: 290, label: "Medicine & home", icon: Pill, at: 1, done: "Going home, all done", go: "Getting medicines" },
 ];
-// walkers: wait at each stop, then move on (keyPoints = share of path length)
-const KEY_TIMES = "0;0.08;0.2;0.28;0.4;0.48;0.64;0.72;0.86;1";
-const KEY_POINTS = "0;0;0.1919;0.1919;0.3838;0.3838;0.7185;0.7185;1;1";
+// timeline: [time, share of path] — wait at each stop, then walk to the next
+const TIMELINE: [number, number][] = [
+  [0, 0], [0.07, 0], [0.19, 0.1919], [0.27, 0.1919], [0.39, 0.3838], [0.47, 0.3838],
+  [0.63, 0.7185], [0.71, 0.7185], [0.85, 1], [1, 1],
+];
+
+function progressAt(t: number) {
+  for (let i = 1; i < TIMELINE.length; i++) {
+    const [t1, p1] = TIMELINE[i];
+    const [t0, p0] = TIMELINE[i - 1];
+    if (t <= t1) return p0 + ((p1 - p0) * (t - t0)) / (t1 - t0 || 1);
+  }
+  return 1;
+}
 
 const help = [
   { icon: Ticket, text: "Get the ticket and serial" },
@@ -77,88 +90,151 @@ export default function HospitalCompanion() {
   );
 }
 
+type Frame = { p: number; x: number; y: number; flip: boolean; walking: boolean; reached: number; t: number };
+const FINAL: Frame = { p: 1, x: 110, y: 290, flip: true, walking: false, reached: stops.length - 1, t: 1 };
+
 function HospitalDay() {
-  const [motion, setMotion] = useState(false);
+  const pathRef = useRef<SVGPathElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [f, setF] = useState<Frame>(FINAL);
+
   useEffect(() => {
-    setMotion(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const path = pathRef.current;
+    const box = boxRef.current;
+    if (!path || !box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const L = path.getTotalLength();
+    let raf = 0;
+    let start = 0;
+    let running = false;
+
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const t = ((now - start) % LOOP) / LOOP;
+      const p = progressAt(t);
+      const pt = path.getPointAtLength(p * L);
+      const ahead = path.getPointAtLength(Math.min(p + 0.01, 1) * L);
+      const prevX = path.getPointAtLength(Math.max(p - 0.01, 0) * L).x;
+      const reached = stops.reduce((r, s, i) => (p >= s.at - 0.002 ? i : r), 0);
+      const walking = TIMELINE.some(([t1, p1], i) => i > 0 && t < t1 && t > TIMELINE[i - 1][0] && p1 !== TIMELINE[i - 1][1]);
+      setF({ p, x: pt.x, y: pt.y, flip: ahead.x < prevX - 0.01 || (p > 0.55 && !walking), walking, reached, t });
+      raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) {
+        running = true;
+        start = 0;
+        raf = requestAnimationFrame(tick);
+      } else if (!e.isIntersecting && running) {
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+    }, { threshold: 0.2 });
+    io.observe(box);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, []);
 
+  const fade = f.t > 0.95 ? Math.max(0, 1 - (f.t - 0.95) / 0.05) : f.t < 0.02 ? f.t / 0.02 : 1;
+  const current = stops[f.reached];
+  const next = stops[Math.min(f.reached + 1, stops.length - 1)];
+  const bubble = f.walking ? next.go : current.done;
+  const day = f.t < 0.4 ? "Morning" : f.t < 0.75 ? "Afternoon" : "Evening";
+
   return (
-    <svg
-      viewBox="0 0 470 330"
-      className="h-auto w-full"
-      role="img"
-      aria-label="A Dukhee companion walks with an elderly patient from the ticket counter to tests, reports, the doctor, and home"
-    >
-      {/* the route through the hospital */}
-      <path d={PATH} fill="none" className="stroke-border" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={PATH} fill="none" className="stroke-surface" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
+    <div ref={boxRef} className="relative">
+      <svg viewBox="0 0 470 360" className="h-auto w-full" role="img"
+        aria-label="A Dukhee companion walks with an elderly patient from the ticket counter to tests, reports, the doctor, and home">
+        {/* route + teal trail that grows behind the walkers */}
+        <path ref={pathRef} d={PATH} fill="none" className="stroke-border" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={PATH} fill="none" className="stroke-primary" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"
+          pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - f.p} opacity={0.35 + 0.65 * fade} />
+        <path d={PATH} fill="none" className="stroke-surface" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
 
-      {stops.map(({ x, y, label, icon: Icon, at }, i) => (
-        <g key={label}>
-          <circle cx={x} cy={y} r="27" className="fill-surface stroke-border" strokeWidth="3" />
-          <Icon x={x - 12} y={y - 12} width={24} height={24} className="text-primary-ink" aria-hidden />
-          {/* "done" layer: teal disc + tick, fades in when the walkers arrive */}
-          <g opacity={motion ? 0 : 1}>
-            <circle cx={x} cy={y} r="27" className="fill-primary" />
-            <path d={`M${x - 9} ${y}l6 6 12-13`} fill="none" className="stroke-surface" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-            {motion && (
-              <animate
-                attributeName="opacity"
-                dur={DUR}
-                repeatCount="indefinite"
-                keyTimes={`0;${Math.max(at + 0.03, 0.03)};${at + 0.06};0.97;1`}
-                values="0;0;1;1;0"
-              />
-            )}
+        {stops.map(({ x, y, label, icon: Icon }, i) => {
+          const done = i <= f.reached;
+          const justNow = i === f.reached && !f.walking;
+          return (
+            <g key={label}>
+              {justNow && <circle cx={x} cy={y} r="30" className="hc-burst fill-none stroke-primary" strokeWidth="3" style={{ transformOrigin: `${x}px ${y}px` }} />}
+              <circle cx={x} cy={y} r="28" className={`transition-colors duration-500 ${done ? "fill-primary stroke-primary" : "fill-surface stroke-border"}`} strokeWidth="3" />
+              {done ? (
+                <path d={`M${x - 10} ${y}l7 7 13-14`} fill="none" className="stroke-surface" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+              ) : (
+                <Icon x={x - 12} y={y - 12} width={24} height={24} className="text-primary-ink" aria-hidden />
+              )}
+              <text x={x} y={y + 52} textAnchor="middle"
+                className={`font-heading text-[15px] font-bold transition-colors ${done ? "fill-primary-ink" : "fill-text"}`}>{label}</text>
+            </g>
+          );
+        })}
+
+        {/* the two walkers */}
+        <g transform={`translate(${f.x} ${f.y - 20})`} opacity={fade}>
+          <g className={f.walking ? "hc-bob" : undefined}>
+            <g transform={`scale(${f.flip ? -1.5 : 1.5} 1.5)`}>
+              <Walkers walking={f.walking} />
+            </g>
           </g>
-          <text x={x} y={y + (i < 3 ? -40 : 48)} textAnchor="middle" className="fill-text font-heading text-[15px] font-bold">
-            {label}
-          </text>
         </g>
-      ))}
+      </svg>
 
-      {/* companion + elderly patient, walking hand in hand along the route */}
-      <g>
-        <g transform="translate(0 -18) scale(1.35)">
-          <Walkers />
-        </g>
-        {motion ? (
-          <animateMotion dur={DUR} repeatCount="indefinite" path={PATH} keyTimes={KEY_TIMES} keyPoints={KEY_POINTS} calcMode="linear" />
-        ) : (
-          <animateMotion dur="0.01s" fill="freeze" path={PATH} keyTimes="0;1" keyPoints="1;1" calcMode="linear" />
-        )}
-      </g>
-    </svg>
+      {/* speech bubble that travels with them */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-full transition-opacity duration-300"
+        style={{ left: `${Math.min(Math.max((f.x / 470) * 100, 18), 82)}%`, top: `${((f.y - 90) / 360) * 100}%`, opacity: fade }}
+      >
+        <span className="relative block whitespace-nowrap rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-text shadow-lift sm:text-sm">
+          {bubble}
+          <span className="absolute left-1/2 top-full -ml-1.5 h-0 w-0 border-x-[6px] border-t-[7px] border-x-transparent border-t-surface" />
+        </span>
+      </div>
+
+      {/* the day passes */}
+      <span className="absolute left-1/2 top-[57%] inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-muted shadow-soft sm:text-sm">
+        {day === "Evening" ? <Sunset className="h-4 w-4 text-primary-ink" aria-hidden /> : <Sun className="h-4 w-4 text-primary-ink" aria-hidden />}
+        {day}
+      </span>
+    </div>
   );
 }
 
-// Two small figures drawn around (0,0) = the point on the path; they stand on it
-function Walkers() {
+// Two small figures around (0,0) = the point on the path; drawn facing right
+function Walkers({ walking }: { walking: boolean }) {
   return (
     <g>
-      {/* soft shadow */}
-      <ellipse cx="0" cy="14" rx="26" ry="4" className="fill-text/10" />
-      {/* elderly patient (left): grey hair, cane */}
+      <ellipse cx="0" cy="14" rx="24" ry="3.5" className="fill-text/10" />
+      {/* elderly patient (behind, left): grey hair, cane */}
       <g transform="translate(-11 0)">
-        <path d="M-16 -6 L-19 13" className="stroke-text" strokeWidth="2.5" strokeLinecap="round" />
-        <rect x="-5" y="-4" width="4" height="17" rx="2" className="fill-text" />
-        <rect x="1" y="-4" width="4" height="17" rx="2" className="fill-text" />
+        <path d="M-15 -6 L-18 13" className="stroke-text" strokeWidth="2.2" strokeLinecap="round" />
+        <g className={walking ? "hc-step-a" : undefined} style={{ transformOrigin: "-3px -4px" }}>
+          <rect x="-5" y="-4" width="4" height="17" rx="2" className="fill-text" />
+        </g>
+        <g className={walking ? "hc-step-b" : undefined} style={{ transformOrigin: "3px -4px" }}>
+          <rect x="1" y="-4" width="4" height="17" rx="2" className="fill-text" />
+        </g>
         <rect x="-8" y="-27" width="16" height="25" rx="6" className="fill-border" />
-        <path d="M-7 -20 L-16 -7" className="stroke-border" strokeWidth="5" strokeLinecap="round" />
+        <path d="M-7 -20 L-15 -7" className="stroke-border" strokeWidth="5" strokeLinecap="round" />
         <circle cx="0" cy="-34" r="7.5" style={{ fill: "var(--avatar-skin-2)" }} />
         <path d="M-7.5 -36c0-5 3.5-8 7.5-8s7.5 3 7.5 8c-2-2.5-4.5-3.5-7.5-3.5s-5.5 1-7.5 3.5z" className="fill-muted/60" />
+        <circle cx="3.5" cy="-34.5" r="1.1" style={{ fill: "var(--avatar-hair)" }} />
       </g>
       {/* hands joined */}
-      <path d="M-4 -18 L4 -16" className="stroke-primary" strokeWidth="4" strokeLinecap="round" />
-      {/* companion (right): teal uniform with ID badge */}
+      <path d="M-4 -18 Q0 -14 4 -17" fill="none" className="stroke-primary" strokeWidth="4" strokeLinecap="round" />
+      {/* companion (front, right): teal uniform, ID badge, file of reports */}
       <g transform="translate(12 0)">
-        <rect x="-5" y="-4" width="4" height="17" rx="2" className="fill-text" />
-        <rect x="1" y="-4" width="4" height="17" rx="2" className="fill-text" />
+        <g className={walking ? "hc-step-b" : undefined} style={{ transformOrigin: "-3px -4px" }}>
+          <rect x="-5" y="-4" width="4" height="17" rx="2" className="fill-text" />
+        </g>
+        <g className={walking ? "hc-step-a" : undefined} style={{ transformOrigin: "3px -4px" }}>
+          <rect x="1" y="-4" width="4" height="17" rx="2" className="fill-text" />
+        </g>
         <rect x="-8" y="-29" width="16" height="27" rx="6" className="fill-primary" />
-        <rect x="1" y="-24" width="5" height="6" rx="1" className="fill-surface" />
+        <rect x="6" y="-22" width="9" height="12" rx="1.5" className="fill-surface stroke-primary-ink" strokeWidth="1.2" />
+        <path d="M8 -18.5h5M8 -15.5h5" className="stroke-primary-ink" strokeWidth="1" />
+        <rect x="-4" y="-24" width="5" height="6" rx="1" className="fill-surface" />
         <circle cx="0" cy="-36" r="7.5" style={{ fill: "var(--avatar-skin-1)" }} />
         <path d="M-7.5 -37c0-5 3.5-8.5 7.5-8.5s7.5 3.5 7.5 8.5c-2-2.5-4.5-3.5-7.5-3.5s-5.5 1-7.5 3.5z" style={{ fill: "var(--avatar-hair)" }} />
+        <circle cx="3.5" cy="-36" r="1.1" style={{ fill: "var(--avatar-hair)" }} />
       </g>
     </g>
   );
