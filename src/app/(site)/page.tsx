@@ -11,6 +11,7 @@ import FounderWords from "@/components/home/FounderWords";
 import VideoSection from "@/components/home/VideoSection";
 import NursingCare from "@/components/home/NursingCare";
 import BloodNetwork from "@/components/home/BloodNetwork";
+import HospitalCompanion from "@/components/home/HospitalCompanion";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
       <VideoSection />
       <AppShowcase />
       <NursingCare />
+      <HospitalCompanion />
       <HealthCardSection />
       <BloodNetwork />
       <BloodCta />

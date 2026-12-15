@@ -18,6 +18,7 @@ const services: { icon: HealthIconName; label: string; text: string; tone: Tone;
   { icon: "bloodDrop", label: "Blood Donors", text: "Find donors by group", tone: "emergency", href: "/blood" },
   { icon: "ambulance", label: "Ambulance", text: "Emergency transport", tone: "emergency", href: "/ambulance" },
   { icon: "nurse", label: "Nurses", text: "Nursing and home care", tone: "primary", href: "/nurses" },
+  { icon: "elderly", label: "Hospital Help", text: "A companion all day", tone: "primary", href: "/hospital-companion" },
   { icon: "healthCard", label: "Health Card", text: "Your records in one card", tone: "primary", href: "/health-card" },
   { icon: "clinic", label: "Appointments", text: "Book a visit online", tone: "primary" },
   { icon: "video", label: "Online Consult", text: "Talk to a doctor online", tone: "primary" },
