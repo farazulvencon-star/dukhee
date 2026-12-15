@@ -58,7 +58,7 @@ export default function Specialties() {
             <li key={name} className={cn(!all && i >= 6 && "hidden sm:block")}>
               <Link
                 href={`/doctors?q=${encodeURIComponent(name)}`}
-                className="group flex h-full flex-col items-center rounded-2xl px-2 py-4 text-center transition hover:bg-background sm:px-3 sm:py-5"
+                className="group flex h-full flex-col items-center rounded-2xl border border-transparent px-2 py-4 text-center transition hover:border-primary hover:bg-background hover:shadow-soft focus-visible:border-primary sm:px-3 sm:py-5"
               >
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary-ink ring-4 ring-primary-soft/40 transition duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-surface">
                   <HealthIcon name={icon} className="h-10 w-10" />

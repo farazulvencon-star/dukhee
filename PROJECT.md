@@ -391,6 +391,9 @@
 ### ২০২৬-১২-১৫ — সার্ভিসে আরও ৪টি কার্ড (মোট ১৫ = ডেস্কটপে ৫×৩, কোনো কার্ড একা নয়)
 - নতুন: Health Tips (চালু পাতা /health-tips, তাই Health Card-এর পরে "Explore"), Lab Tests ("Tests and home sample"; নতুন Health Icon `microscope`), Mother & Child ("Pregnancy and baby care"), Physiotherapy ("Therapy at home") — শেষ তিনটি "Coming soon"।
 
+### ২০২৬-১২-১৫ — স্পেশালিটি আইটেমে হোভার করলে টিল বর্ডার
+- Specialties-এর প্রতিটি আইটেমে আগে থেকে স্বচ্ছ বর্ডার (তাই নড়ে না); হোভার/কীবোর্ড ফোকাসে `border-primary` + হালকা ছায়া।
+
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে। কিন্তু **সাইটের লেখা ইংরেজিতে**।
 - এক ধাপ শেষ করে অনুমোদনের জন্য থামা।
