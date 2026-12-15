@@ -206,6 +206,77 @@
   to { transform: translateX(calc(-50% - var(--vs-gap) / 2)); }
 }
 
+/* Blood network scene: donors join, a patient asks, the match is routed through Dukhee.
+   Base styles = the final picture (no JS / reduced motion). */
+.bn-link, .bn-route { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.bn-chip { opacity: 0; }
+.bn-chip-3 { opacity: 1; }
+.bn-ring, .bn-patient-ring, .bn-hub-ring { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .bn-link { animation: bnDraw 0.6s ease-out var(--d, 0s) both; }
+  .is-visible .bn-node { animation: bnPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s) both; }
+  .is-visible .bn-route { animation: bnRoute 10s linear infinite; }
+  .is-visible .bn-match { animation: bnMatch 10s ease infinite; }
+  .is-visible .bn-match-text { animation: bnMatchText 10s ease infinite; }
+  .is-visible .bn-ring { animation: bnRing 10s ease-out infinite; }
+  .is-visible .bn-patient-ring { animation: bnPatient 10s ease-out infinite; }
+  .is-visible .bn-hub-ring { animation: bnHub 10s ease-out infinite; }
+  .is-visible .bn-chip-1 { animation: bnChip1 10s ease infinite; }
+  .is-visible .bn-chip-2 { animation: bnChip2 10s ease infinite; }
+  .is-visible .bn-chip-3 { animation: bnChip3 10s ease infinite; }
+}
+@keyframes bnDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bnPop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+@keyframes bnRoute {
+  0%, 44% { stroke-dashoffset: 1; }
+  66%, 95% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+@keyframes bnMatch {
+  0%, 40% { fill: var(--color-surface); }
+  44%, 95% { fill: var(--color-emergency); }
+  100% { fill: var(--color-surface); }
+}
+@keyframes bnMatchText {
+  0%, 40% { fill: var(--color-emergency); }
+  44%, 95% { fill: var(--color-surface); }
+  100% { fill: var(--color-emergency); }
+}
+@keyframes bnRing {
+  0%, 40% { opacity: 0; transform: scale(1); }
+  42% { opacity: 0.9; transform: scale(1); }
+  52% { opacity: 0; transform: scale(1.9); }
+  54% { opacity: 0.9; transform: scale(1); }
+  64%, 100% { opacity: 0; transform: scale(1.9); }
+}
+@keyframes bnPatient {
+  0%, 18% { opacity: 0; transform: scale(1); }
+  20% { opacity: 0.9; transform: scale(1); }
+  29% { opacity: 0; transform: scale(1.7); }
+  31% { opacity: 0.9; transform: scale(1); }
+  40%, 100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes bnHub {
+  0%, 52% { opacity: 0; transform: scale(1); }
+  54% { opacity: 0.9; transform: scale(1); }
+  64%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes bnChip1 {
+  0%, 18% { opacity: 0; transform: translateY(8px); }
+  22%, 40% { opacity: 1; transform: none; }
+  44%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes bnChip2 {
+  0%, 44% { opacity: 0; transform: translateY(8px); }
+  48%, 66% { opacity: 1; transform: none; }
+  70%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes bnChip3 {
+  0%, 68% { opacity: 0; transform: translateY(8px) scale(0.95); }
+  72%, 95% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
 /* Nursing scene: a nurse walks to the house, door glows, heartbeat, "done".
    Base styles = the final picture (used without JS or with reduced motion). */
 .nc-door { opacity: 0.25; }
