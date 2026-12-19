@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { House, Stethoscope, Droplet, Ambulance, UserRound } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isActive } from "@/lib/nav";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 const items = [
   { href: "/", label: { en: "Home", bn: "হোম" }, icon: House },
@@ -26,7 +26,7 @@ export default function BottomNav({ lang = "en" }: { lang?: Lang }) {
           return (
             <li key={href}>
               <Link
-                href={lp(lang, href)}
+                href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8rem] font-medium leading-tight",

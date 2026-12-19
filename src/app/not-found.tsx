@@ -1,20 +1,22 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import BottomNav from "@/components/BottomNav";
+import SiteShell from "@/components/SiteShell";
 import EmptyState from "@/components/EmptyState";
 import Button from "@/components/Button";
+import { getLang } from "@/lib/lang";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const lang = await getLang();
+  const bn = lang === "bn";
   return (
-    <div className="flex min-h-screen flex-col pb-14 md:pb-0">
-      <Header />
-      <main id="main" className="mx-auto flex w-full max-w-xl flex-1 items-center px-4 py-16">
+    <SiteShell lang={lang}>
+      <div className="mx-auto flex w-full max-w-xl flex-1 items-center px-4 py-16">
         <div className="w-full">
-          <EmptyState title="Page not found" text="The link may be wrong, or the page has moved." action={<Button href="/">Back to home</Button>} />
+          <EmptyState
+            title={bn ? "পাতাটি পাওয়া যায়নি" : "Page not found"}
+            text={bn ? "লিংকটি ভুল হতে পারে, বা পাতাটি সরিয়ে নেওয়া হয়েছে।" : "The link may be wrong, or the page has moved."}
+            action={<Button href="/">{bn ? "হোমে ফিরে যান" : "Back to home"}</Button>}
+          />
         </div>
-      </main>
-      <Footer />
-      <BottomNav />
-    </div>
+      </div>
+    </SiteShell>
   );
 }

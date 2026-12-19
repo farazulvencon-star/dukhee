@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { mainNav, moreNav, topLinks, isActive, soonLabel } from "@/lib/nav";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 // ক্যাটাগরি মেনু: ডেস্কটপে মাঝখানে, মোবাইলে আড়াআড়ি স্ক্রল; সক্রিয় পাতার নিচে দাগ
@@ -32,7 +32,7 @@ export default function CategoryNav({ lang }: { lang: Lang }) {
           return (
             <li key={n.href} className="shrink-0">
               <Link
-                href={lp(lang, n.href)}
+                href={n.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative flex min-h-11 items-center whitespace-nowrap px-3 text-[0.95rem] font-medium transition-colors",
@@ -60,7 +60,7 @@ export default function CategoryNav({ lang }: { lang: Lang }) {
             <ul id="more-menu" className="absolute right-0 top-full z-50 w-72 animate-fade-up rounded-card border border-border bg-surface p-2 shadow-lift">
               {topLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={lp(lang, l.href)} className="flex min-h-11 items-center rounded-btn px-3 font-medium text-text hover:bg-primary-soft hover:text-primary-ink">{l.label[lang]}</Link>
+                  <Link href={l.href} className="flex min-h-11 items-center rounded-btn px-3 font-medium text-text hover:bg-primary-soft hover:text-primary-ink">{l.label[lang]}</Link>
                 </li>
               ))}
               <li aria-hidden className="my-1 border-t border-border" />

@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, Check, Clock, MapPin } from "lucide-react";
 import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import Button from "../Button";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 /*
  * Nursing & home care — an animated picture story for people who read little:
@@ -79,7 +79,7 @@ export default function NursingCare({ lang }: { lang: Lang }) {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button href={lp(lang, "/nurses")} size="lg" className="rounded-full" icon={<ArrowRight />}>
+            <Button href="/nurses" size="lg" className="rounded-full" icon={<ArrowRight />}>
               {t.cta}
             </Button>
             <span className="inline-flex items-center gap-1.5 text-muted">

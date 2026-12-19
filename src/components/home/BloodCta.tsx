@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Droplet, ShieldCheck } from "lucide-react";
 import Button from "../Button";
 import { bloodGroups } from "@/lib/blood";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
@@ -31,14 +31,14 @@ export default function BloodCta({ lang }: { lang: Lang }) {
           <p className="mt-4 flex items-center gap-2 font-medium">
             <ShieldCheck className="h-5 w-5 shrink-0 text-green-strong" aria-hidden /> {t.consent}
           </p>
-          <Button href={lp(lang, "/blood")} variant="emergency" size="lg" className="mt-7 rounded-full" icon={<Droplet />}>{t.cta}</Button>
+          <Button href="/blood" variant="emergency" size="lg" className="mt-7 rounded-full" icon={<Droplet />}>{t.cta}</Button>
         </div>
         <div className="rounded-[20px] bg-surface p-5 shadow-soft sm:p-6">
           <p className="mb-4 font-semibold">{t.need}</p>
           <ul className="grid grid-cols-4 gap-2 sm:gap-3">
             {bloodGroups.map((g) => (
               <li key={g}>
-                <Link href={lp(lang, `/blood?group=${encodeURIComponent(g)}`)} aria-label={t.find(g)} className="grid aspect-square min-h-14 place-items-center rounded-card border border-emergency/20 font-heading text-xl font-bold text-emergency transition hover:border-emergency hover:bg-emergency hover:text-surface">
+                <Link href={`/blood?group=${encodeURIComponent(g)}`} aria-label={t.find(g)} className="grid aspect-square min-h-14 place-items-center rounded-card border border-emergency/20 font-heading text-xl font-bold text-emergency transition hover:border-emergency hover:bg-emergency hover:text-surface">
                   {g}
                 </Link>
               </li>

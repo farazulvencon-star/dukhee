@@ -3,7 +3,7 @@ import { Phone } from "lucide-react";
 import Logo from "./Logo";
 import { SocialIcons } from "./SocialRail";
 import { mainNav, topLinks, EMERGENCY_TEL } from "@/lib/nav";
-import { lp, num, type Lang } from "@/lib/i18n";
+import { num, type Lang } from "@/lib/i18n";
 
 const linkCls = "inline-flex min-h-10 items-center text-muted hover:text-primary-ink";
 
@@ -34,18 +34,18 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
           <h2 className="mb-2 text-base font-bold">{t.services}</h2>
           <ul>
             {mainNav.filter((n) => n.href !== "/").slice(0, 5).map((n) => (
-              <li key={n.href}><Link href={lp(lang, n.href)} className={linkCls}>{n.label[lang]}</Link></li>
+              <li key={n.href}><Link href={n.href} className={linkCls}>{n.label[lang]}</Link></li>
             ))}
           </ul>
         </div>
         <div>
           <h2 className="mb-2 text-base font-bold">{t.dukhee}</h2>
           <ul>
-            <li><Link href={lp(lang, "/health-card")} className={linkCls}>{t.card}</Link></li>
+            <li><Link href="/health-card" className={linkCls}>{t.card}</Link></li>
             {topLinks.map((n) => (
-              <li key={n.href}><Link href={lp(lang, n.href)} className={linkCls}>{n.label[lang]}</Link></li>
+              <li key={n.href}><Link href={n.href} className={linkCls}>{n.label[lang]}</Link></li>
             ))}
-            <li><Link href={lp(lang, "/#faq")} className={linkCls}>{t.faq}</Link></li>
+            <li><Link href="/#faq" className={linkCls}>{t.faq}</Link></li>
           </ul>
         </div>
         <div>

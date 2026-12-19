@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Clock, FileText, MessageCircle, Pill, Route, Stethoscope, Sun, Sunset, TestTube, Ticket } from "lucide-react";
 import Button from "../Button";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 /*
  * Hospital companion — for elderly and village people who find hospitals hard.
@@ -95,7 +95,7 @@ export default function HospitalCompanion({ lang }: { lang: Lang }) {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button href={lp(lang, "/hospital-companion")} size="lg" className="rounded-full" icon={<ArrowRight />}>
+            <Button href="/hospital-companion" size="lg" className="rounded-full" icon={<ArrowRight />}>
               {t.cta}
             </Button>
             <span className="inline-flex items-center gap-1.5 text-muted">

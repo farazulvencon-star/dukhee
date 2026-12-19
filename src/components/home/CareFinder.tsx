@@ -6,7 +6,7 @@ import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import Button from "../Button";
 import { EMERGENCY_TEL } from "@/lib/nav";
 import { cn } from "@/lib/cn";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 /*
  * Doctors · Hospitals · Ambulance — one section that explains what Dukhee does in each.
@@ -236,7 +236,7 @@ export default function CareFinder({ lang }: { lang: Lang }) {
                   {tx.call}
                 </Button>
               )}
-              <Button href={lp(lang, o.href)} variant={o.emergency ? "outline" : "primary"} size="lg" className="rounded-full" icon={<ArrowRight />}>
+              <Button href={o.href} variant={o.emergency ? "outline" : "primary"} size="lg" className="rounded-full" icon={<ArrowRight />}>
                 {o.cta}
               </Button>
             </div>

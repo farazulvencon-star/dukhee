@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: { eyebrow: "All in one place", title: "Our services", sub: "We are launching services step by step.", go: "Explore", soon: "Coming soon" },
@@ -66,7 +66,7 @@ export default function Services({ lang }: { lang: Lang }) {
           return (
             <li key={en}>
               {href ? (
-                <Link href={lp(lang, href)} className={cn(base, "shadow-soft transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift")}>{inner}</Link>
+                <Link href={href} className={cn(base, "shadow-soft transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift")}>{inner}</Link>
               ) : (
                 <div className={base}>{inner}</div>
               )}

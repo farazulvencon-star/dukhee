@@ -1,30 +1,11 @@
-// Two languages, each written on its own (not machine-translated).
-// English lives at "/", Bengali at "/bn" (same paths underneath: /doctors ↔ /bn/doctors),
-// so search engines can index both and people can share a Bengali link.
+// Two languages on the same addresses: the page is shown in the visitor's chosen
+// language (cookie "lang", set by the header switch). English is the default.
+// Each language is written on its own (not machine-translated): components keep
+// their text in a `T = { en, bn }` object and take a `lang` prop.
 
 export type Lang = "en" | "bn";
-export const LANGS: Lang[] = ["en", "bn"];
-
-// "/doctors" → "/bn/doctors" for Bengali; keeps query and hash ("/#faq" → "/bn#faq")
-export function lp(lang: Lang, href: string): string {
-  if (lang === "en" || !href.startsWith("/")) return href;
-  if (href === "/") return "/bn";
-  if (href.startsWith("/#") || href.startsWith("/?")) return "/bn" + href.slice(1);
-  return "/bn" + href;
-}
-
-export const langOf = (pathname: string): Lang => (pathname === "/bn" || pathname.startsWith("/bn/") ? "bn" : "en");
-
-// the path without the /bn prefix
-export function basePath(pathname: string): string {
-  if (langOf(pathname) === "en") return pathname;
-  const rest = pathname.slice(3);
-  return rest === "" ? "/" : rest;
-}
-
-// same page in the other language
-export const otherLangPath = (pathname: string): string =>
-  langOf(pathname) === "bn" ? basePath(pathname) : lp("bn", pathname);
+export const LANG_COOKIE = "lang";
+export const toLang = (v: string | undefined | null): Lang => (v === "bn" ? "bn" : "en");
 
 // Bengali digits for numbers shown in Bengali text
 const BN_DIGITS = "০১২৩৪৫৬৭৮৯";

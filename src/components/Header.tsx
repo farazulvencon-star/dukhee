@@ -5,7 +5,7 @@ import MobileMenu from "./MobileMenu";
 import CategoryNav from "./CategoryNav";
 import LangSwitch from "./LangSwitch";
 import { EMERGENCY_TEL } from "@/lib/nav";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: { search: "Search doctors, hospitals or services", placeholder: "Search doctors or hospitals", go: "Search", skip: "Skip to content", login: "Log In", signup: "Sign up", hotlineLabel: "Emergency hotline — call 999", hotline: "Hotline: ", num: "999" },
@@ -21,7 +21,7 @@ const T = {
 function SearchForm({ id, className, lang }: { id: string; className?: string; lang: Lang }) {
   const t = T[lang];
   return (
-    <form action={lp(lang, "/doctors")} method="get" role="search" className={className}>
+    <form action="/doctors" method="get" role="search" className={className}>
       <label htmlFor={id} className="sr-only">{t.search}</label>
       <div className="flex items-center gap-2 rounded-full border border-border bg-background pl-4 transition-colors focus-within:border-primary focus-within:bg-surface">
         <Search className="h-5 w-5 shrink-0 text-primary-ink" aria-hidden />
@@ -45,11 +45,11 @@ export default function Header({ lang = "en" }: { lang?: Lang }) {
         <Logo lang={lang} />
         <SearchForm lang={lang} id="header-q" className="hidden max-w-xl flex-1 md:block" />
         <div className="flex items-center gap-2 md:gap-3">
-          <LangSwitch />
+          <LangSwitch lang={lang} />
           {/* Log In | Sign up — joined button pair (sm+) */}
           <div className="hidden overflow-hidden rounded-btn border border-border sm:flex">
-            <Link href={lp(lang, "/login")} className="flex min-h-11 items-center whitespace-nowrap px-4 text-[0.95rem] font-semibold text-text hover:bg-background">{t.login}</Link>
-            <Link href={lp(lang, "/register")} className="flex min-h-11 items-center whitespace-nowrap bg-primary px-4 text-[0.95rem] font-semibold text-surface hover:bg-primary-hover">{t.signup}</Link>
+            <Link href="/login" className="flex min-h-11 items-center whitespace-nowrap px-4 text-[0.95rem] font-semibold text-text hover:bg-background">{t.login}</Link>
+            <Link href="/register" className="flex min-h-11 items-center whitespace-nowrap bg-primary px-4 text-[0.95rem] font-semibold text-surface hover:bg-primary-hover">{t.signup}</Link>
           </div>
           {/* Hotline — national emergency service 999 */}
           <a

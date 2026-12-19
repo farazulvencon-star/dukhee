@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, LogIn } from "lucide-react";
 import { mainNav, moreNav, topLinks, isActive, soonLabel } from "@/lib/nav";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: { open: "Open menu", close: "Close menu", menu: "Menu", nav: "Mobile menu", login: "Login" },
@@ -53,7 +53,7 @@ export default function MobileMenu({ lang }: { lang: Lang }) {
               {[...mainNav, ...topLinks].map((n) => (
                 <li key={n.href}>
                   <Link
-                    href={lp(lang, n.href)}
+                    href={n.href}
                     aria-current={isActive(pathname, n.href) ? "page" : undefined}
                     className={cn("flex min-h-12 items-center rounded-btn px-3 text-lg font-medium", isActive(pathname, n.href) ? "bg-primary-soft text-primary-ink" : "text-text hover:bg-background")}
                   >
@@ -67,7 +67,7 @@ export default function MobileMenu({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-            <Link href={lp(lang, "/login")} className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-btn bg-primary font-semibold text-surface hover:bg-primary-hover">
+            <Link href="/login" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-btn bg-primary font-semibold text-surface hover:bg-primary-hover">
               <LogIn className="h-5 w-5" aria-hidden /> {t.login}
             </Link>
           </nav>

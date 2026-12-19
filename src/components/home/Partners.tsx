@@ -1,7 +1,7 @@
 import { ArrowRight, Handshake } from "lucide-react";
 import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import Button from "../Button";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 /*
  * "Brands that work with us" — columns of tiles that scroll up and down on their own
@@ -85,7 +85,7 @@ export default function Partners({ lang }: { lang: Lang }) {
             )}
           </div>
           <div className="mt-7">
-            <Button href={lp(lang, "/join")} size="lg" className="rounded-full" icon={<ArrowRight />}>
+            <Button href="/join" size="lg" className="rounded-full" icon={<ArrowRight />}>
               {t.cta}
             </Button>
           </div>

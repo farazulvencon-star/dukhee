@@ -1,5 +1,5 @@
 import { soonPage } from "@/content/pages";
 
-const p = soonPage("account", "en");
-export const metadata = p.metadata;
+const p = soonPage("account");
+export const generateMetadata = p.generateMetadata;
 export default p.Page;

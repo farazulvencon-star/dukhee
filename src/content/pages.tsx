@@ -4,10 +4,11 @@ import { Ambulance, BookOpen, Droplet, HandHeart, HeartHandshake, Hospital, IdCa
 import ComingSoon from "@/components/ComingSoon";
 import Button from "@/components/Button";
 import { EMERGENCY_TEL } from "@/lib/nav";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 
-// The "coming soon" pages, written in both languages. Each route file is one line:
-//   const p = soonPage("doctors", "en"); export const metadata = p.metadata; export default p.Page;
+// The "coming soon" pages, written in both languages; shown in the visitor's language. Each route file:
+//   const p = soonPage("doctors"); export const generateMetadata = p.generateMetadata; export default p.Page;
 type Copy = { title: string; heading?: string; text: string };
 type Def = { path: string; icon: ReactNode; en: Copy; bn: Copy; extra?: (lang: Lang) => ReactNode };
 
@@ -82,18 +83,16 @@ const defs = {
 
 export type SoonKey = keyof typeof defs;
 
-// hreflang links between the two languages of one page
-export const alternates = (path: string, lang: Lang): Metadata["alternates"] => ({
-  canonical: lp(lang, path),
-  languages: { en: path, bn: lp("bn", path), "x-default": path },
-});
-
-export function soonPage(key: SoonKey, lang: Lang) {
+export function soonPage(key: SoonKey) {
   const d: Def = defs[key];
-  const c = d[lang];
-  const metadata: Metadata = { title: c.title, description: c.text, alternates: alternates(d.path, lang) };
-  function Page() {
+  async function generateMetadata(): Promise<Metadata> {
+    const c = d[await getLang()];
+    return { title: c.title, description: c.text, alternates: { canonical: d.path } };
+  }
+  async function Page() {
+    const lang = await getLang();
+    const c = d[lang];
     return <ComingSoon lang={lang} title={c.heading ?? c.title} text={c.text} icon={d.icon} extra={d.extra?.(lang)} />;
   }
-  return { metadata, Page };
+  return { generateMetadata, Page };
 }

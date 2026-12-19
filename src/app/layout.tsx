@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
+import { getLang } from "@/lib/lang";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${inter.variable} ${hind.variable}`}>
+    <html lang={await getLang()} className={`${jakarta.variable} ${inter.variable} ${hind.variable}`}>
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );

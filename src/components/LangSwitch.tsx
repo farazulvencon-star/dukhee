@@ -1,29 +1,35 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Languages } from "lucide-react";
-import { langOf, otherLangPath } from "@/lib/i18n";
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import { LANG_COOKIE, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
-// English ↔ বাংলা: the same page in the other language (/doctors ↔ /bn/doctors).
-// The label is always written in the language it switches to, so people can find their own.
-export default function LangSwitch({ className }: { className?: string }) {
-  const pathname = usePathname() || "/";
-  const toBn = langOf(pathname) === "en";
+// English ↔ বাংলা on the same page and address: saves the choice in a cookie (1 year)
+// and re-renders the page. The label is written in the language it switches to.
+export default function LangSwitch({ lang, className }: { lang: Lang; className?: string }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const next: Lang = lang === "en" ? "bn" : "en";
+
+  const change = () => {
+    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    start(() => router.refresh());
+  };
+
   return (
-    <Link
-      href={otherLangPath(pathname)}
-      hrefLang={toBn ? "bn" : "en"}
-      lang={toBn ? "bn" : "en"}
-      aria-label={toBn ? "বাংলায় দেখুন" : "View in English"}
+    <button
+      type="button"
+      onClick={change}
+      disabled={pending}
+      lang={next}
+      aria-label={next === "bn" ? "বাংলায় দেখুন" : "View in English"}
       className={cn(
-        "flex min-h-11 items-center gap-1.5 rounded-btn border border-border bg-surface px-2.5 text-[0.95rem] sm:px-3 font-semibold text-primary-ink transition-colors hover:border-primary hover:bg-primary-soft",
+        "flex min-h-11 items-center rounded-btn border border-border bg-surface px-3 text-[0.95rem] font-semibold text-primary-ink transition-colors hover:border-primary hover:bg-primary-soft disabled:opacity-60",
         className,
       )}
     >
-      <Languages className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden />
-      {toBn ? (
+      {next === "bn" ? (
         <span className="font-bn">বাংলা</span>
       ) : (
         <>
@@ -32,6 +38,6 @@ export default function LangSwitch({ className }: { className?: string }) {
           <span className="hidden sm:inline">English</span>
         </>
       )}
-    </Link>
+    </button>
   );
 }

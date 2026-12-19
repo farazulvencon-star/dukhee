@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
-import { lp, num, type Lang } from "@/lib/i18n";
+import { num, type Lang } from "@/lib/i18n";
 
 const T = {
   en: { eyebrow: "Specialties", title: "Find a doctor by specialty", sub: "Pick a specialty or a symptom you have.", all: "View all doctors", less: "Show less", more: (n: number) => `Show all ${n} specialties` },
@@ -53,7 +53,7 @@ export default function Specialties({ lang }: { lang: Lang }) {
     <section className="mx-auto max-w-6xl px-4 pt-16 sm:pt-20">
       <div className="flex items-end justify-between gap-4">
         <SectionTitle align="left" eyebrow={t.eyebrow} title={t.title} subtitle={t.sub} className="mb-6 sm:mb-8" />
-        <Link href={lp(lang, "/doctors")} className="mb-7 hidden shrink-0 items-center gap-1 font-semibold text-primary-ink hover:underline sm:inline-flex">
+        <Link href="/doctors" className="mb-7 hidden shrink-0 items-center gap-1 font-semibold text-primary-ink hover:underline sm:inline-flex">
           {t.all} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
@@ -64,7 +64,7 @@ export default function Specialties({ lang }: { lang: Lang }) {
           {shown.map(({ name, text, bn, icon }, i) => (
             <li key={name} className={cn(!all && i >= 6 && "hidden sm:block")}>
               <Link
-                href={lp(lang, `/doctors?q=${encodeURIComponent(name)}`)}
+                href={`/doctors?q=${encodeURIComponent(name)}`}
                 className="group flex h-full flex-col items-center rounded-2xl border border-transparent px-2 py-4 text-center transition hover:border-primary hover:bg-background hover:shadow-soft focus-visible:border-primary sm:px-3 sm:py-5"
               >
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary-ink ring-4 ring-primary-soft/40 transition duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-surface">

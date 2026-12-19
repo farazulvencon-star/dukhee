@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { BadgeCheck, Search, ShieldCheck } from "lucide-react";
 import Button from "../Button";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
@@ -59,7 +59,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           <p className="mt-4 max-w-md text-lg text-text/80">
             {t.lead}
           </p>
-          <Button href={lp(lang, "/doctors")} size="lg" className="mt-7 rounded-full px-7" icon={<Search />}>
+          <Button href="/doctors" size="lg" className="mt-7 rounded-full px-7" icon={<Search />}>
             {t.cta}
           </Button>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] font-medium text-text/80">

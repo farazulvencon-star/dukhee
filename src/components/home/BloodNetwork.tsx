@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Droplet, HeartHandshake, PhoneCall, ShieldCheck, UserPlus } from "lucide-react";
 import Button from "../Button";
-import { lp, num, type Lang } from "@/lib/i18n";
+import { num, type Lang } from "@/lib/i18n";
 
 /*
  * Blood donor network — how it works, told with an animated picture:
@@ -106,10 +106,10 @@ export default function BloodNetwork({ lang }: { lang: Lang }) {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href={lp(lang, "/blood")} variant="emergency" size="lg" className="rounded-full" icon={<Droplet />}>
+              <Button href="/blood" variant="emergency" size="lg" className="rounded-full" icon={<Droplet />}>
                 {t.donor}
               </Button>
-              <Button href={lp(lang, "/blood")} variant="outline" size="lg" className="rounded-full">
+              <Button href="/blood" variant="outline" size="lg" className="rounded-full">
                 {t.request}
               </Button>
             </div>

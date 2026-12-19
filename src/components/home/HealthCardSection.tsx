@@ -2,7 +2,7 @@ import { Check, HeartPulse } from "lucide-react";
 import Badge from "../Badge";
 import Button from "../Button";
 import SectionTitle from "../SectionTitle";
-import { lp, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
@@ -35,7 +35,7 @@ export default function HealthCardSection({ lang }: { lang: Lang }) {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href={lp(lang, "/health-card")} variant="outline">{t.more}</Button>
+            <Button href="/health-card" variant="outline">{t.more}</Button>
             <Badge variant="soon">{t.soon}</Badge>
           </div>
         </div>

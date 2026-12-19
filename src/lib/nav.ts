@@ -1,6 +1,5 @@
-// All site navigation in one place. Labels in both languages; links are written without the
-// /bn prefix — wrap them in lp(lang, href) from lib/i18n.
-import { basePath, type Lang } from "./i18n";
+// All site navigation in one place. Labels in both languages (same links for both).
+import type { Lang } from "./i18n";
 
 type L = Record<Lang, string>;
 
@@ -31,11 +30,7 @@ export const topLinks = [
 
 export const EMERGENCY_TEL = "tel:999"; // Bangladesh national emergency service
 
-// href without the /bn prefix; works for both languages
-export const isActive = (pathname: string, href: string) => {
-  const p = basePath(pathname);
-  return href === "/" ? p === "/" : p.startsWith(href);
-};
+export const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
 // Social media links (vertical rail on the right + footer).
 // href "" = account not ready yet → shown faded, not clickable (no broken links). Fill in when the user gives the URLs.
