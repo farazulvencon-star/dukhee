@@ -3,11 +3,26 @@
 import { useState } from "react";
 import { BadgeCheck, Search, ShieldCheck } from "lucide-react";
 import Button from "../Button";
+import { lp, type Lang } from "@/lib/i18n";
+
+const T = {
+  en: {
+    badge: "Trusted care for Bangladesh", h1a: "Healthcare for", h1b: "everyone",
+    lead: "Verified doctors, honest reviews and affordable care — all in one place.",
+    cta: "Find a Doctor", c1: "BMDC verified", c2: "Approved reviews only", f1: "Verified doctors", f2: "BMDC checked",
+  },
+  bn: {
+    badge: "বাংলাদেশের জন্য বিশ্বস্ত চিকিৎসাসেবা", h1a: "সবার জন্য", h1b: "চিকিৎসাসেবা",
+    lead: "যাচাই করা ডাক্তার, সত্যিকারের রোগীর রিভিউ আর কম খরচে চিকিৎসা — গ্রাম থেকে শহর, সব এক জায়গায়।",
+    cta: "ডাক্তার খুঁজুন", c1: "BMDC দিয়ে যাচাই করা", c2: "শুধু অনুমোদিত রিভিউ", f1: "যাচাই করা ডাক্তার", f2: "BMDC দিয়ে যাচাই",
+  },
+};
 
 // Full-width hero: the video covers the whole section, with a light overlay so the
 // theme stays light and the text stays readable.
 // Video: Mixkit #28149 (free licence) — public/hero.mp4 + hero.webm; animated gradient if both fail.
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+  const t = T[lang];
   const [videoOk, setVideoOk] = useState(true);
 
   return (
@@ -36,20 +51,20 @@ export default function Hero() {
       <div className="mx-auto flex min-h-[560px] max-w-6xl items-end px-4 pb-12 pt-48 sm:min-h-[580px] md:items-center md:py-20">
         <div className="max-w-xl animate-fade-up">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-primary-ink shadow-soft">
-            <BadgeCheck className="h-4 w-4" aria-hidden /> Trusted care for Bangladesh
+            <BadgeCheck className="h-4 w-4" aria-hidden /> {t.badge}
           </span>
           <h1 className="mt-4 text-[2.4rem] font-extrabold leading-[1.08] text-primary-ink sm:text-5xl lg:text-6xl">
-            Healthcare for<br /> everyone
+            {t.h1a}<br /> {t.h1b}
           </h1>
           <p className="mt-4 max-w-md text-lg text-text/80">
-            Verified doctors, honest reviews and affordable care — all in one place.
+            {t.lead}
           </p>
-          <Button href="/doctors" size="lg" className="mt-7 rounded-full px-7" icon={<Search />}>
-            Find a Doctor
+          <Button href={lp(lang, "/doctors")} size="lg" className="mt-7 rounded-full px-7" icon={<Search />}>
+            {t.cta}
           </Button>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] font-medium text-text/80">
-            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> BMDC verified</li>
-            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> Approved reviews only</li>
+            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> {t.c1}</li>
+            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> {t.c2}</li>
           </ul>
         </div>
       </div>
@@ -59,8 +74,8 @@ export default function Hero() {
           <BadgeCheck className="h-5 w-5" />
         </span>
         <span className="leading-tight">
-          <span className="block font-semibold">Verified doctors</span>
-          <span className="block text-sm text-muted">BMDC checked</span>
+          <span className="block font-semibold">{t.f1}</span>
+          <span className="block text-sm text-muted">{t.f2}</span>
         </span>
       </div>
     </section>

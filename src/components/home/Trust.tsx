@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import SectionTitle from "../SectionTitle";
 import HealthIcon from "../icons/HealthIcon";
+import { num, type Lang } from "@/lib/i18n";
 
 /*
  * Why trust Dukhee — explained with pictures (for people in rural Bangladesh), very little text.
@@ -151,24 +152,41 @@ function ScenePrivacy() {
   );
 }
 
-const promises: { scene: ReactNode; title: string; text: string }[] = [
-  { scene: <SceneVerified />, title: "Real doctors", text: "Every doctor's BMDC registration is checked." },
-  { scene: <SceneReviews />, title: "Honest reviews", text: "Only real patients review. We check each one." },
-  { scene: <SceneCosts />, title: "Clear costs", text: "See the fee before you go. No surprises." },
-  { scene: <ScenePrivacy />, title: "Your number is safe", text: "We never show your phone number without permission." },
-];
+const scenes: ReactNode[] = [<SceneVerified key="v" />, <SceneReviews key="r" />, <SceneCosts key="c" />, <ScenePrivacy key="p" />];
 
-export default function Trust() {
+const T = {
+  en: {
+    eyebrow: "Why Dukhee", title: "Why you can trust Dukhee", sub: "Four promises we keep — easy to see.",
+    items: [
+      { title: "Real doctors", text: "Every doctor's BMDC registration is checked." },
+      { title: "Honest reviews", text: "Only real patients review. We check each one." },
+      { title: "Clear costs", text: "See the fee before you go. No surprises." },
+      { title: "Your number is safe", text: "We never show your phone number without permission." },
+    ],
+  },
+  bn: {
+    eyebrow: "কেন দূঃখি", title: "কেন দূঃখির ওপর ভরসা করবেন", sub: "আমাদের চারটি কথা — যা আমরা সবসময় রাখি।",
+    items: [
+      { title: "আসল ডাক্তার", text: "প্রত্যেক ডাক্তারের BMDC নিবন্ধন আমরা যাচাই করি।" },
+      { title: "সৎ রিভিউ", text: "শুধু সত্যিকারের রোগীরাই রিভিউ দেন। প্রতিটি আমরা দেখে নিই।" },
+      { title: "খরচ আগেই জানুন", text: "যাওয়ার আগেই ফি দেখে নিন। পরে কোনো চমক নেই।" },
+      { title: "আপনার নম্বর নিরাপদ", text: "অনুমতি ছাড়া আপনার ফোন নম্বর কখনো দেখানো হয় না।" },
+    ],
+  },
+};
+
+export default function Trust({ lang }: { lang: Lang }) {
+  const t = T[lang];
   return (
     <section className="mx-auto max-w-6xl px-4 pt-16 sm:pt-24">
-      <SectionTitle eyebrow="Why Dukhee" title="Why you can trust Dukhee" subtitle="Four promises we keep — easy to see." className="mb-8 sm:mb-10" />
+      <SectionTitle eyebrow={t.eyebrow} title={t.title} subtitle={t.sub} className="mb-8 sm:mb-10" />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {promises.map(({ scene, title, text }, i) => (
-          <li key={title} className="group">
+        {t.items.map(({ title, text }, i) => (
+          <li key={i} className="group">
             <div className="h-full rounded-[24px] border border-border bg-surface p-3 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-background">
-                <span className="absolute left-3 top-3 z-10 grid h-7 w-7 place-items-center rounded-full bg-surface text-sm font-bold text-primary-ink shadow-soft">{i + 1}</span>
-                <div className="transition-transform duration-500 group-hover:scale-105">{scene}</div>
+                <span className="absolute left-3 top-3 z-10 grid h-7 w-7 place-items-center rounded-full bg-surface text-sm font-bold text-primary-ink shadow-soft">{num(lang, i + 1)}</span>
+                <div className="transition-transform duration-500 group-hover:scale-105">{scenes[i]}</div>
               </div>
               <div className="px-2 pb-2 pt-4 text-center">
                 <h3 className="text-lg font-bold">{title}</h3>

@@ -2,17 +2,30 @@ import { Check, HeartPulse } from "lucide-react";
 import Badge from "../Badge";
 import Button from "../Button";
 import SectionTitle from "../SectionTitle";
+import { lp, type Lang } from "@/lib/i18n";
 
-const perks = ["Discounts at doctors and diagnostics", "Some services free of charge", "Priority at medical camps"];
+const T = {
+  en: {
+    eyebrow: "For underserved people", title: "Dukhee Health Card", sub: "One card to lower the cost of care.",
+    perks: ["Discounts at doctors and diagnostics", "Some services free of charge", "Priority at medical camps"],
+    more: "Learn more", soon: "Applications open soon", card: "Health Card", sample: "Sample design",
+  },
+  bn: {
+    eyebrow: "অসহায় ও সুবিধাবঞ্চিত মানুষের জন্য", title: "দূঃখি হেলথ কার্ড", sub: "একটি কার্ডেই চিকিৎসার খরচ কমবে।",
+    perks: ["ডাক্তার দেখানো আর টেস্টে ছাড়", "কিছু সেবা একদম বিনামূল্যে", "মেডিকেল ক্যাম্পে আগে সুযোগ"],
+    more: "বিস্তারিত জানুন", soon: "আবেদন শীঘ্রই শুরু হবে", card: "হেলথ কার্ড", sample: "নমুনা ডিজাইন",
+  },
+};
 
-export default function HealthCardSection() {
+export default function HealthCardSection({ lang }: { lang: Lang }) {
+  const t = T[lang];
   return (
     <section id="health-card" className="mx-auto max-w-6xl scroll-mt-40 px-4">
       <div className="grid items-center gap-12 overflow-hidden rounded-[24px] bg-gradient-to-br from-primary-soft via-surface to-background p-6 sm:p-12 md:grid-cols-2 md:gap-16">
         <div>
-          <SectionTitle align="left" eyebrow="For underserved people" title="Dukhee Health Card" subtitle="One card to lower the cost of care." className="mb-6" />
+          <SectionTitle align="left" eyebrow={t.eyebrow} title={t.title} subtitle={t.sub} className="mb-6" />
           <ul className="space-y-3">
-            {perks.map((p) => (
+            {t.perks.map((p) => (
               <li key={p} className="flex items-center gap-3 text-lg">
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary text-surface">
                   <Check className="h-4 w-4" aria-hidden />
@@ -22,8 +35,8 @@ export default function HealthCardSection() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href="/health-card" variant="outline">Learn more</Button>
-            <Badge variant="soon">Applications open soon</Badge>
+            <Button href={lp(lang, "/health-card")} variant="outline">{t.more}</Button>
+            <Badge variant="soon">{t.soon}</Badge>
           </div>
         </div>
 
@@ -35,12 +48,12 @@ export default function HealthCardSection() {
             <div className="relative flex h-full flex-col justify-between">
               <div className="flex items-start justify-between">
                 <span className="flex items-center gap-2 font-heading text-xl font-extrabold"><HeartPulse className="h-6 w-6" /> Dukhee</span>
-                <span className="rounded-full bg-surface/20 px-3 py-0.5 text-sm font-semibold">Health Card</span>
+                <span className="rounded-full bg-surface/20 px-3 py-0.5 text-sm font-semibold">{t.card}</span>
               </div>
               <span className="h-8 w-11 rounded-md bg-surface/40" />
               <div>
                 <p className="font-mono text-lg tracking-[0.18em]">DK •••• ••••</p>
-                <p className="text-sm text-surface/80">Sample design</p>
+                <p className="text-sm text-surface/80">{t.sample}</p>
               </div>
             </div>
           </div>

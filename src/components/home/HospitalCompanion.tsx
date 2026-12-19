@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Clock, FileText, MessageCircle, Pill, Route, Stethoscope, Sun, Sunset, TestTube, Ticket } from "lucide-react";
 import Button from "../Button";
+import { lp, type Lang } from "@/lib/i18n";
 
 /*
  * Hospital companion — for elderly and village people who find hospitals hard.
@@ -19,11 +20,16 @@ const LOOP = 14000; // ms
 
 // stops: position, label, share of the path, and the bubble text while waiting there
 const stops = [
-  { x: 60, y: 120, label: "Ticket & serial", icon: Ticket, at: 0, done: "Serial taken", go: "" },
-  { x: 210, y: 120, label: "Tests", icon: TestTube, at: 0.1919, done: "Tests done", go: "Going for tests" },
-  { x: 360, y: 120, label: "Reports", icon: FileText, at: 0.3838, done: "Reports collected", go: "Getting the reports" },
-  { x: 330, y: 290, label: "Show the doctor", icon: Stethoscope, at: 0.7185, done: "Doctor has seen them", go: "Going to the doctor" },
-  { x: 110, y: 290, label: "Medicine & home", icon: Pill, at: 1, done: "Going home, all done", go: "Getting medicines" },
+  { x: 60, y: 120, label: "Ticket & serial", icon: Ticket, at: 0, done: "Serial taken", go: "",
+    bn: { label: "টিকিট ও সিরিয়াল", done: "সিরিয়াল নেওয়া হলো", go: "" } },
+  { x: 210, y: 120, label: "Tests", icon: TestTube, at: 0.1919, done: "Tests done", go: "Going for tests",
+    bn: { label: "টেস্ট", done: "টেস্ট হয়ে গেছে", go: "টেস্ট করাতে যাচ্ছি" } },
+  { x: 360, y: 120, label: "Reports", icon: FileText, at: 0.3838, done: "Reports collected", go: "Getting the reports",
+    bn: { label: "রিপোর্ট", done: "রিপোর্ট হাতে পেলাম", go: "রিপোর্ট আনতে যাচ্ছি" } },
+  { x: 330, y: 290, label: "Show the doctor", icon: Stethoscope, at: 0.7185, done: "Doctor has seen them", go: "Going to the doctor",
+    bn: { label: "ডাক্তার দেখানো", done: "ডাক্তার দেখে নিলেন", go: "ডাক্তারের কাছে যাচ্ছি" } },
+  { x: 110, y: 290, label: "Medicine & home", icon: Pill, at: 1, done: "Going home, all done", go: "Getting medicines",
+    bn: { label: "ওষুধ ও বাড়ি", done: "সব শেষ, বাড়ি ফিরছি", go: "ওষুধ কিনতে যাচ্ছি" } },
 ];
 // timeline: [time, share of path] — wait at each stop, then walk to the next
 const TIMELINE: [number, number][] = [
@@ -40,50 +46,66 @@ function progressAt(t: number) {
   return 1;
 }
 
-const help = [
-  { icon: Ticket, text: "Get the ticket and serial" },
-  { icon: Route, text: "Take you to every test and room" },
-  { icon: FileText, text: "Collect all your reports" },
-  { icon: Stethoscope, text: "Show the reports to the doctor" },
-  { icon: MessageCircle, text: "Explain the doctor's advice simply" },
-  { icon: Pill, text: "Help with medicines and going home" },
-];
+const helpIcons = [Ticket, Route, FileText, Stethoscope, MessageCircle, Pill];
 
-export default function HospitalCompanion() {
+const T = {
+  en: {
+    eyebrow: "Hospital companion", title: "We stay with you at the hospital, all day",
+    lead: "For elderly people and anyone who finds hospitals hard. Our companion goes with you, does all the running around and explains everything in simple words.",
+    help: ["Get the ticket and serial", "Take you to every test and room", "Collect all your reports", "Show the reports to the doctor", "Explain the doctor's advice simply", "Help with medicines and going home"],
+    cta: "Book a companion", soon: "Online booking is coming soon",
+    scene: "A Dukhee companion walks with an elderly patient from the ticket counter to tests, reports, the doctor, and home",
+    morning: "Morning", afternoon: "Afternoon", evening: "Evening",
+  },
+  bn: {
+    eyebrow: "হাসপাতাল সঙ্গী", title: "হাসপাতালে সারাদিন আমরা আপনার পাশে",
+    lead: "বয়স্ক মানুষ আর যাঁদের কাছে হাসপাতালের নিয়মকানুন কঠিন লাগে, তাঁদের জন্য। আমাদের সঙ্গী আপনার সাথে যাবেন, সব দৌড়াদৌড়ি নিজেই করবেন আর সহজ ভাষায় সব বুঝিয়ে দেবেন।",
+    help: ["টিকিট কাটা আর সিরিয়াল নেওয়া", "প্রতিটি টেস্ট আর রুমে সাথে নিয়ে যাওয়া", "সব রিপোর্ট তুলে আনা", "ডাক্তারকে রিপোর্ট দেখানো", "ডাক্তারের পরামর্শ সহজ করে বুঝিয়ে বলা", "ওষুধ কেনা আর বাড়ি ফেরায় সাহায্য"],
+    cta: "সঙ্গী বুক করুন", soon: "অনলাইনে বুকিং শীঘ্রই চালু হবে",
+    scene: "দূঃখির সঙ্গী একজন বয়স্ক রোগীকে নিয়ে টিকিট কাউন্টার থেকে টেস্ট, রিপোর্ট, ডাক্তার হয়ে বাড়ি পর্যন্ত যান",
+    morning: "সকাল", afternoon: "দুপুর", evening: "সন্ধ্যা",
+  },
+};
+type Tx = (typeof T)["en"];
+
+export default function HospitalCompanion({ lang }: { lang: Lang }) {
+  const t = T[lang];
   return (
     <section id="hospital-companion" className="scroll-mt-40 bg-surface py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <div>
-          <p className="text-sm font-semibold text-primary-ink">Hospital companion</p>
-          <h2 className="mt-2 text-[1.75rem] font-bold leading-tight sm:text-4xl">We stay with you at the hospital, all day</h2>
+          <p className="text-sm font-semibold text-primary-ink">{t.eyebrow}</p>
+          <h2 className="mt-2 text-[1.75rem] font-bold leading-tight sm:text-4xl">{t.title}</h2>
           <p className="mt-3 max-w-xl text-lg text-muted">
-            For elderly people and anyone who finds hospitals hard. Our companion goes with you, does all the running around and
-            explains everything in simple words.
+            {t.lead}
           </p>
 
           <ul className="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            {help.map(({ icon: Icon, text }) => (
+            {t.help.map((text, i) => {
+              const Icon = helpIcons[i];
+              return (
               <li key={text} className="flex items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-ink">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <span className="font-medium leading-snug">{text}</span>
               </li>
-            ))}
+              );
+            })}
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button href="/hospital-companion" size="lg" className="rounded-full" icon={<ArrowRight />}>
-              Book a companion
+            <Button href={lp(lang, "/hospital-companion")} size="lg" className="rounded-full" icon={<ArrowRight />}>
+              {t.cta}
             </Button>
             <span className="inline-flex items-center gap-1.5 text-muted">
-              <Clock className="h-4 w-4" aria-hidden /> Online booking is coming soon
+              <Clock className="h-4 w-4" aria-hidden /> {t.soon}
             </span>
           </div>
         </div>
 
         <div className="mx-auto w-full max-w-[560px] rounded-[24px] border border-border bg-background p-3 sm:p-5">
-          <HospitalDay />
+          <HospitalDay t={t} lang={lang} />
         </div>
       </div>
     </section>
@@ -93,7 +115,7 @@ export default function HospitalCompanion() {
 type Frame = { p: number; x: number; y: number; flip: boolean; walking: boolean; reached: number; t: number };
 const FINAL: Frame = { p: 1, x: 110, y: 290, flip: true, walking: false, reached: stops.length - 1, t: 1 };
 
-function HospitalDay() {
+function HospitalDay({ t: tx, lang }: { t: Tx; lang: Lang }) {
   const pathRef = useRef<SVGPathElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [f, setF] = useState<Frame>(FINAL);
@@ -136,24 +158,27 @@ function HospitalDay() {
   const fade = f.t > 0.95 ? Math.max(0, 1 - (f.t - 0.95) / 0.05) : f.t < 0.02 ? f.t / 0.02 : 1;
   const current = stops[f.reached];
   const next = stops[Math.min(f.reached + 1, stops.length - 1)];
-  const bubble = f.walking ? next.go : current.done;
-  const day = f.t < 0.4 ? "Morning" : f.t < 0.75 ? "Afternoon" : "Evening";
+  const bn = lang === "bn";
+  const bubble = f.walking ? (bn ? next.bn.go : next.go) : bn ? current.bn.done : current.done;
+  const phase = f.t < 0.4 ? "morning" : f.t < 0.75 ? "afternoon" : "evening";
+  const day = tx[phase];
 
   return (
     <div ref={boxRef} className="relative">
       <svg viewBox="0 0 470 360" className="h-auto w-full" role="img"
-        aria-label="A Dukhee companion walks with an elderly patient from the ticket counter to tests, reports, the doctor, and home">
+        aria-label={tx.scene}>
         {/* route + teal trail that grows behind the walkers */}
         <path ref={pathRef} d={PATH} fill="none" className="stroke-border" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
         <path d={PATH} fill="none" className="stroke-primary" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"
           pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - f.p} opacity={0.35 + 0.65 * fade} />
         <path d={PATH} fill="none" className="stroke-surface" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
 
-        {stops.map(({ x, y, label, icon: Icon }, i) => {
+        {stops.map(({ x, y, label: en, bn: b, icon: Icon }, i) => {
+          const label = lang === "bn" ? b.label : en;
           const done = i <= f.reached;
           const justNow = i === f.reached && !f.walking;
           return (
-            <g key={label}>
+            <g key={en}>
               {justNow && <circle cx={x} cy={y} r="30" className="hc-burst fill-none stroke-primary" strokeWidth="3" style={{ transformOrigin: `${x}px ${y}px` }} />}
               <circle cx={x} cy={y} r="28" className={`transition-colors duration-500 ${done ? "fill-primary stroke-primary" : "fill-surface stroke-border"}`} strokeWidth="3" />
               {done ? (
@@ -191,7 +216,7 @@ function HospitalDay() {
 
       {/* the day passes */}
       <span className="absolute left-1/2 top-[57%] inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-muted shadow-soft sm:text-sm">
-        {day === "Evening" ? <Sunset className="h-4 w-4 text-primary-ink" aria-hidden /> : <Sun className="h-4 w-4 text-primary-ink" aria-hidden />}
+        {phase === "evening" ? <Sunset className="h-4 w-4 text-primary-ink" aria-hidden /> : <Sun className="h-4 w-4 text-primary-ink" aria-hidden />}
         {day}
       </span>
     </div>

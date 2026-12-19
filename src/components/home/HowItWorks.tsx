@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Search, BadgeCheck, CalendarCheck, HeartPulse, MapPin, Star, UserRound, ReceiptText, Clock, Check, type LucideIcon } from "lucide-react";
 import SectionTitle from "../SectionTitle";
 import { cn } from "@/lib/cn";
+import { num, type Lang } from "@/lib/i18n";
 
 /*
  * How it works — shown step by step on a phone, so people who rarely use apps can follow.
@@ -15,11 +16,37 @@ import { cn } from "@/lib/cn";
 const STEP_MS = 5200;
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
-const steps: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Search, title: "Search", text: "Type the doctor type or your problem, and choose your district." },
-  { icon: BadgeCheck, title: "Check", text: "See the Verified badge, BMDC number, fee and approved reviews." },
-  { icon: CalendarCheck, title: "Book", text: "Pick a day and time. Your serial is booked — no waiting in line." },
-];
+const icons: LucideIcon[] = [Search, BadgeCheck, CalendarCheck];
+
+const T = {
+  en: {
+    eyebrow: "Three simple steps", title: "How it works", sub: "Watch how easy it is — on your phone.",
+    steps: [
+      { title: "Search", text: "Type the doctor type or your problem, and choose your district." },
+      { title: "Check", text: "See the Verified badge, BMDC number, fee and approved reviews." },
+      { title: "Book", text: "Pick a day and time. Your serial is booked — no waiting in line." },
+    ],
+    query: "Heart doctor", district: "Your district", specialty: "Cardiology", doctor: "Doctor", role: "Cardiologist",
+    name: "Doctor name", verified: "Verified", fee: "Fee", chamber: "Chamber", reviews: "Approved reviews", bookSerial: "Book serial",
+    day: "Choose a day", time: "Choose a time", days: ["Sat", "Sun", "Mon", "Tue", "Wed"], times: ["10:00", "11:30", "4:00", "5:30", "7:00", "8:30"],
+    confirm: "Confirm serial", booked: "Serial booked!", when: "Mon · 5:30 PM",
+    stepOf: (n: number) => `Step ${n} of 3`, sample: "Sample screens — the app is coming soon.",
+  },
+  bn: {
+    eyebrow: "সহজ তিনটি ধাপ", title: "কীভাবে কাজ করে", sub: "দেখুন কত সহজ — আপনার মোবাইলেই।",
+    steps: [
+      { title: "খুঁজুন", text: "কোন ডাক্তার লাগবে বা কী সমস্যা লিখুন, তারপর আপনার জেলা বেছে নিন।" },
+      { title: "যাচাই করুন", text: "যাচাই চিহ্ন, BMDC নম্বর, ফি আর রোগীদের অনুমোদিত রিভিউ দেখে নিন।" },
+      { title: "সিরিয়াল দিন", text: "দিন আর সময় বেছে নিন। সিরিয়াল হয়ে গেল — লাইনে দাঁড়িয়ে থাকতে হবে না।" },
+    ],
+    query: "হার্টের ডাক্তার", district: "আপনার জেলা", specialty: "হৃদরোগ", doctor: "ডাক্তার", role: "হৃদরোগ বিশেষজ্ঞ",
+    name: "ডাক্তারের নাম", verified: "যাচাই করা", fee: "ফি", chamber: "চেম্বার", reviews: "অনুমোদিত রিভিউ", bookSerial: "সিরিয়াল দিন",
+    day: "দিন বেছে নিন", time: "সময় বেছে নিন", days: ["শনি", "রবি", "সোম", "মঙ্গল", "বুধ"], times: ["১০:০০", "১১:৩০", "৪:০০", "৫:৩০", "৭:০০", "৮:৩০"],
+    confirm: "সিরিয়াল নিশ্চিত করুন", booked: "সিরিয়াল হয়ে গেছে!", when: "সোম · বিকেল ৫:৩০",
+    stepOf: (n: number) => `ধাপ ${num("bn", n)}/${num("bn", 3)}`, sample: "নমুনা স্ক্রিন — অ্যাপ শীঘ্রই আসছে।",
+  },
+};
+type Tx = (typeof T)["en"];
 
 function Typing({ text, start = 300 }: { text: string; start?: number }) {
   const [n, setN] = useState(0);
@@ -42,23 +69,23 @@ function Tap({ className, delay }: { className: string; delay: number }) {
   return <span aria-hidden className={cn("hw-tap pointer-events-none absolute h-9 w-9 rounded-full bg-primary/30 ring-2 ring-primary/40", className)} style={d(delay)} />;
 }
 
-function ScreenSearch() {
+function ScreenSearch({ t, lang }: { t: Tx; lang: Lang }) {
   return (
     <div className="relative flex h-full flex-col gap-2.5 p-3">
       <div className="flex items-center gap-2 rounded-full border border-primary bg-surface px-3 py-2 text-[13px] shadow-soft">
         <Search className="h-4 w-4 text-primary-ink" aria-hidden />
-        <Typing text="Heart doctor" />
+        <Typing text={t.query} />
       </div>
       <div className="hw-in flex gap-1.5" style={d(1.5)}>
-        <span className="flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-surface"><MapPin className="h-3 w-3" aria-hidden /> Your district</span>
-        <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] text-muted">Cardiology</span>
+        <span className="flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-surface"><MapPin className="h-3 w-3" aria-hidden /> {t.district}</span>
+        <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] text-muted">{t.specialty}</span>
       </div>
       {[0, 1, 2].map((i) => (
         <div key={i} className={cn("hw-in flex items-center gap-2.5 rounded-xl border bg-surface p-2.5", i === 0 ? "border-primary/50" : "border-border")} style={d(1.9 + i * 0.2)}>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><UserRound className="h-5 w-5" aria-hidden /></span>
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1 text-[12px] font-bold">Doctor {i + 1} <BadgeCheck className="h-3.5 w-3.5 text-primary-ink" aria-hidden /></span>
-            <span className="block text-[11px] text-muted">Cardiologist</span>
+            <span className="flex items-center gap-1 text-[12px] font-bold">{t.doctor} {num(lang, i + 1)} <BadgeCheck className="h-3.5 w-3.5 text-primary-ink" aria-hidden /></span>
+            <span className="block text-[11px] text-muted">{t.role}</span>
           </span>
           <span className="h-2 w-8 rounded-full bg-border" />
         </div>
@@ -68,24 +95,24 @@ function ScreenSearch() {
   );
 }
 
-function ScreenCheck() {
+function ScreenCheck({ t }: { t: Tx; lang: Lang }) {
   return (
     <div className="relative flex h-full flex-col gap-2.5 p-3">
       <div className="hw-in flex flex-col items-center rounded-2xl bg-surface p-3 text-center shadow-soft" style={d(0.1)}>
         <span className="grid h-14 w-14 place-items-center rounded-full bg-primary-soft text-primary-ink"><UserRound className="h-7 w-7" aria-hidden /></span>
-        <span className="mt-1.5 text-[14px] font-bold">Doctor name</span>
+        <span className="mt-1.5 text-[14px] font-bold">{t.name}</span>
         <span className="hw-pop mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-surface" style={d(0.8)}>
-          <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Verified
+          <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> {t.verified}
         </span>
         <span className="mt-1 font-mono text-[10px] text-muted">BMDC: A-•••••</span>
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div className="hw-in rounded-xl bg-surface p-2 shadow-soft" style={d(1.2)}>
-          <span className="flex items-center gap-1 text-[10px] text-muted"><ReceiptText className="h-3 w-3" aria-hidden /> Fee</span>
+          <span className="flex items-center gap-1 text-[10px] text-muted"><ReceiptText className="h-3 w-3" aria-hidden /> {t.fee}</span>
           <span className="mt-1 block text-[13px] font-bold text-primary-ink">৳ ···</span>
         </div>
         <div className="hw-in rounded-xl bg-surface p-2 shadow-soft" style={d(1.4)}>
-          <span className="flex items-center gap-1 text-[10px] text-muted"><Clock className="h-3 w-3" aria-hidden /> Chamber</span>
+          <span className="flex items-center gap-1 text-[10px] text-muted"><Clock className="h-3 w-3" aria-hidden /> {t.chamber}</span>
           <span className="mt-1 block h-2.5 w-14 rounded-full bg-border" />
         </div>
       </div>
@@ -93,42 +120,41 @@ function ScreenCheck() {
         <span className="flex gap-0.5">
           {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="hw-pop h-4 w-4 fill-rating text-rating" style={d(2 + i * 0.12)} aria-hidden />)}
         </span>
-        <span className="mt-1 block text-[10px] text-muted">Approved reviews</span>
+        <span className="mt-1 block text-[10px] text-muted">{t.reviews}</span>
         <span className="mt-1 block h-2 w-full rounded-full bg-border" />
         <span className="mt-1 block h-2 w-3/4 rounded-full bg-border" />
       </div>
-      <span className="hw-in mt-auto rounded-full bg-primary py-2 text-center text-[12px] font-bold text-surface" style={d(2.4)}>Book serial</span>
+      <span className="hw-in mt-auto rounded-full bg-primary py-2 text-center text-[12px] font-bold text-surface" style={d(2.4)}>{t.bookSerial}</span>
       <Tap className="bottom-[2%] left-[42%]" delay={3.6} />
     </div>
   );
 }
 
-function ScreenBook() {
-  const days = ["Sat", "Sun", "Mon", "Tue", "Wed"];
-  const times = ["10:00", "11:30", "4:00", "5:30", "7:00", "8:30"];
+function ScreenBook({ t, lang }: { t: Tx; lang: Lang }) {
+  const { days, times } = t;
   return (
     <div className="relative flex h-full flex-col gap-2.5 p-3">
-      <span className="text-[12px] font-bold">Choose a day</span>
+      <span className="text-[12px] font-bold">{t.day}</span>
       <div className="flex gap-1.5">
         {days.map((day, i) => (
           <span key={day} className={cn("hw-in flex flex-1 flex-col items-center rounded-xl py-1.5 text-[10px]", i === 2 ? "hw-select bg-primary text-surface" : "bg-surface text-muted shadow-soft")} style={d(0.1 + i * 0.08)}>
-            {day}<span className="text-[13px] font-bold">{i + 6}</span>
+            {day}<span className="text-[13px] font-bold">{num(lang, i + 6)}</span>
           </span>
         ))}
       </div>
-      <span className="text-[12px] font-bold">Choose a time</span>
+      <span className="text-[12px] font-bold">{t.time}</span>
       <div className="grid grid-cols-3 gap-1.5">
-        {times.map((t, i) => (
-          <span key={t} className={cn("hw-in rounded-lg py-1.5 text-center text-[11px] font-semibold", i === 3 ? "hw-select bg-primary text-surface" : "bg-surface text-text shadow-soft")} style={d(0.6 + i * 0.06)}>{t}</span>
+        {times.map((tm, i) => (
+          <span key={tm} className={cn("hw-in rounded-lg py-1.5 text-center text-[11px] font-semibold", i === 3 ? "hw-select bg-primary text-surface" : "bg-surface text-text shadow-soft")} style={d(0.6 + i * 0.06)}>{tm}</span>
         ))}
       </div>
-      <span className="hw-in mt-auto rounded-full bg-primary py-2 text-center text-[12px] font-bold text-surface" style={d(1.2)}>Confirm serial</span>
+      <span className="hw-in mt-auto rounded-full bg-primary py-2 text-center text-[12px] font-bold text-surface" style={d(1.2)}>{t.confirm}</span>
       <Tap className="bottom-[2%] left-[42%]" delay={2} />
       {/* success */}
       <div className="hw-success absolute inset-0 flex flex-col items-center justify-center bg-surface/95 p-4 text-center" style={d(2.5)}>
         <span className="hw-pop grid h-16 w-16 place-items-center rounded-full bg-primary text-surface shadow-lift" style={d(2.7)}><Check className="h-9 w-9" strokeWidth={3} aria-hidden /></span>
-        <span className="mt-3 text-[15px] font-bold">Serial booked!</span>
-        <span className="mt-1 text-[11px] text-muted">Mon · 5:30 PM</span>
+        <span className="mt-3 text-[15px] font-bold">{t.booked}</span>
+        <span className="mt-1 text-[11px] text-muted">{t.when}</span>
       </div>
     </div>
   );
@@ -136,7 +162,8 @@ function ScreenBook() {
 
 const screens = [ScreenSearch, ScreenCheck, ScreenBook];
 
-export default function HowItWorks() {
+export default function HowItWorks({ lang }: { lang: Lang }) {
+  const t = T[lang];
   const [step, setStep] = useState(0);
   const [running, setRunning] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -152,22 +179,24 @@ export default function HowItWorks() {
 
   useEffect(() => {
     if (!running) return;
-    const t = setTimeout(() => setStep((s) => (s + 1) % steps.length), STEP_MS);
-    return () => clearTimeout(t);
-  }, [step, running]);
+    const n = t.steps.length;
+    const tm = setTimeout(() => setStep((s) => (s + 1) % n), STEP_MS);
+    return () => clearTimeout(tm);
+  }, [step, running, t.steps.length]);
 
   const Screen = screens[step];
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-      <SectionTitle eyebrow="Three simple steps" title="How it works" subtitle="Watch how easy it is — on your phone." />
+      <SectionTitle eyebrow={t.eyebrow} title={t.title} subtitle={t.sub} />
       <div
         ref={ref}
         className="grid items-center gap-8 md:grid-cols-[minmax(0,30rem)_auto] md:justify-center md:gap-12 lg:gap-20"
       >
         {/* steps */}
         <ol className="order-2 grid gap-3 md:order-1">
-          {steps.map(({ icon: Icon, title, text }, i) => {
+          {t.steps.map(({ title, text }, i) => {
+            const Icon = icons[i];
             const active = i === step;
             return (
               <li key={title}>
@@ -181,7 +210,7 @@ export default function HowItWorks() {
                   )}
                 >
                   <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-extrabold transition-colors duration-300", active ? "bg-primary text-surface" : "bg-primary-soft text-primary-ink")}>
-                    {i + 1}
+                    {num(lang, i + 1)}
                   </span>
                   <span className="min-w-0">
                     <span className="flex items-center gap-2 text-lg font-bold"><Icon className="h-5 w-5 text-primary-ink" aria-hidden /> {title}</span>
@@ -208,14 +237,14 @@ export default function HowItWorks() {
                   <span className="grid h-5 w-5 place-items-center rounded-md bg-primary text-surface"><HeartPulse className="h-3 w-3" aria-hidden /></span>
                   Dukhee
                 </span>
-                <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary-ink">Step {step + 1} of 3</span>
+                <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary-ink">{t.stepOf(step + 1)}</span>
               </div>
               <div key={step} className="hw-screen h-[calc(100%-52px)]">
-                <Screen />
+                <Screen t={t} lang={lang} />
               </div>
             </div>
           </div>
-          <p className="mt-3 text-sm text-muted">Sample screens — the app is coming soon.</p>
+          <p className="mt-3 text-sm text-muted">{t.sample}</p>
         </div>
       </div>
     </section>

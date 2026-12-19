@@ -1,6 +1,7 @@
 import { ArrowRight, BadgeCheck, Check, Clock, MapPin } from "lucide-react";
 import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import Button from "../Button";
+import { lp, type Lang } from "@/lib/i18n";
 
 /*
  * Nursing & home care — an animated picture story for people who read little:
@@ -10,36 +11,64 @@ import Button from "../Button";
  * The service is not live yet, so the button goes to the "Coming soon" page.
  */
 
-const services: { icon: HealthIconName; title: string; text: string }[] = [
-  { icon: "nurse", title: "Nurse visit at home", text: "Check-ups and care at your door" },
-  { icon: "family", title: "Elderly & bed-rest care", text: "Daily help for older patients" },
-  { icon: "stitches", title: "Dressing after surgery", text: "Wound care and stitches" },
-  { icon: "pills", title: "Injections & saline", text: "As your doctor prescribed" },
-  { icon: "baby", title: "Mother & newborn care", text: "Support after delivery" },
-  { icon: "heart", title: "BP & sugar checks", text: "Regular checks at home" },
-];
+const icons: HealthIconName[] = ["nurse", "family", "stitches", "pills", "baby", "heart"];
 
-export default function NursingCare() {
+const T = {
+  en: {
+    eyebrow: "Nurses & home care", title: "A trained nurse, right at your home",
+    lead: "No need to travel when someone is sick. Book a verified nurse to come and care for them at home.",
+    items: [
+      { title: "Nurse visit at home", text: "Check-ups and care at your door" },
+      { title: "Elderly & bed-rest care", text: "Daily help for older patients" },
+      { title: "Dressing after surgery", text: "Wound care and stitches" },
+      { title: "Injections & saline", text: "As your doctor prescribed" },
+      { title: "Mother & newborn care", text: "Support after delivery" },
+      { title: "BP & sugar checks", text: "Regular checks at home" },
+    ],
+    cta: "Explore nursing care", soon: "Booking is coming soon",
+    scene: "A nurse walks to a patient's home and the visit is done",
+    chip1: "Nurse on the way", chip2: "Verified nurse at your door", chip3: "Care done at home",
+  },
+  bn: {
+    eyebrow: "নার্স ও হোম কেয়ার", title: "প্রশিক্ষিত নার্স, আপনার বাড়িতেই",
+    lead: "অসুস্থ মানুষকে নিয়ে দূরে ছোটাছুটির দরকার নেই। যাচাই করা নার্স বাড়িতে এসেই যত্ন নেবেন।",
+    items: [
+      { title: "বাসায় নার্সের সেবা", text: "ঘরে বসেই চেকআপ আর যত্ন" },
+      { title: "বয়স্ক ও শয্যাশায়ী রোগীর যত্ন", text: "প্রতিদিনের দেখাশোনা" },
+      { title: "অপারেশনের পর ড্রেসিং", text: "ক্ষত পরিষ্কার আর সেলাইয়ের যত্ন" },
+      { title: "ইনজেকশন ও স্যালাইন", text: "ডাক্তারের দেওয়া প্রেসক্রিপশন মতো" },
+      { title: "মা ও নবজাতকের যত্ন", text: "প্রসবের পরে পাশে থাকা" },
+      { title: "প্রেশার ও ডায়াবেটিস মাপা", text: "নিয়মিত বাসায় এসে মাপা" },
+    ],
+    cta: "নার্সিং সেবা দেখুন", soon: "বুকিং শীঘ্রই চালু হবে",
+    scene: "একজন নার্স রোগীর বাড়িতে হেঁটে যান, সেবা শেষ হয়",
+    chip1: "নার্স আসছেন", chip2: "যাচাই করা নার্স আপনার দরজায়", chip3: "বাসাতেই সেবা শেষ",
+  },
+};
+type Tx = (typeof T)["en"];
+
+export default function NursingCare({ lang }: { lang: Lang }) {
+  const t = T[lang];
   return (
     <section id="nursing" className="scroll-mt-40 bg-background py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         {/* Animated scene */}
         <div className="relative order-first mx-auto w-full max-w-[520px] lg:order-last">
-          <NurseScene />
+          <NurseScene t={t} />
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-primary-ink">Nurses &amp; home care</p>
-          <h2 className="mt-2 text-[1.75rem] font-bold leading-tight sm:text-4xl">A trained nurse, right at your home</h2>
+          <p className="text-sm font-semibold text-primary-ink">{t.eyebrow}</p>
+          <h2 className="mt-2 text-[1.75rem] font-bold leading-tight sm:text-4xl">{t.title}</h2>
           <p className="mt-3 max-w-xl text-lg text-muted">
-            No need to travel when someone is sick. Book a verified nurse to come and care for them at home.
+            {t.lead}
           </p>
 
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-            {services.map((s) => (
+            {t.items.map((s, i) => (
               <li key={s.title} className="group flex items-center gap-3 rounded-card border border-border bg-surface p-3 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-soft">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary-ink transition group-hover:bg-primary group-hover:text-surface">
-                  <HealthIcon name={s.icon} className="h-7 w-7" />
+                  <HealthIcon name={icons[i]} className="h-7 w-7" />
                 </span>
                 <span className="min-w-0">
                   <span className="block font-semibold leading-snug">{s.title}</span>
@@ -50,11 +79,11 @@ export default function NursingCare() {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button href="/nurses" size="lg" className="rounded-full" icon={<ArrowRight />}>
-              Explore nursing care
+            <Button href={lp(lang, "/nurses")} size="lg" className="rounded-full" icon={<ArrowRight />}>
+              {t.cta}
             </Button>
             <span className="inline-flex items-center gap-1.5 text-muted">
-              <Clock className="h-4 w-4" aria-hidden /> Booking is coming soon
+              <Clock className="h-4 w-4" aria-hidden /> {t.soon}
             </span>
           </div>
         </div>
@@ -63,9 +92,9 @@ export default function NursingCare() {
   );
 }
 
-function NurseScene() {
+function NurseScene({ t }: { t: Tx }) {
   return (
-    <div className="relative" aria-label="A nurse walks to a patient's home and the visit is done" role="img">
+    <div className="relative" aria-label={t.scene} role="img">
       <svg viewBox="0 0 420 340" className="h-auto w-full" aria-hidden>
         {/* soft backdrop + ground */}
         <circle cx="230" cy="175" r="150" className="fill-primary-soft" />
@@ -132,19 +161,19 @@ function NurseScene() {
           <MapPin className="h-3.5 w-3.5" aria-hidden />
           <span className="nc-ping absolute inset-0 rounded-full border-2 border-primary" />
         </span>
-        Nurse on the way
+        {t.chip1}
       </span>
       <span className="nc-chip nc-chip-2 absolute left-0 top-[8%] inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-sm font-semibold shadow-lift">
         <span className="grid h-6 w-6 place-items-center rounded-full bg-primary-soft text-primary-ink">
           <BadgeCheck className="h-4 w-4" aria-hidden />
         </span>
-        Verified nurse at your door
+        {t.chip2}
       </span>
       <span className="nc-chip nc-chip-3 absolute left-0 top-[8%] inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-sm font-semibold shadow-lift">
         <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-surface">
           <Check className="h-4 w-4" aria-hidden />
         </span>
-        Care done at home
+        {t.chip3}
       </span>
     </div>
   );

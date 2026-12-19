@@ -6,6 +6,7 @@ import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import Button from "../Button";
 import { EMERGENCY_TEL } from "@/lib/nav";
 import { cn } from "@/lib/cn";
+import { lp, type Lang } from "@/lib/i18n";
 
 /*
  * Doctors · Hospitals · Ambulance — one section that explains what Dukhee does in each.
@@ -28,7 +29,7 @@ type Option = {
   emergency?: boolean;
 };
 
-const options: Option[] = [
+const optionsEn: Option[] = [
   {
     key: "doctors",
     icon: "stethoscope",
@@ -77,10 +78,62 @@ const options: Option[] = [
   },
 ];
 
+// Bengali: same order, keys, icons and links as above
+const bnText: Pick<Option, "tab" | "short" | "title" | "points" | "cta">[] = [
+  {
+    tab: "ডাক্তার", short: "সঠিক ডাক্তার খুঁজুন", title: "ভরসা করার মতো ডাক্তার খুঁজুন",
+    points: [
+      "বিভাগ, রোগের লক্ষণ, জেলা বা নাম দিয়ে খুঁজুন",
+      "যাচাই চিহ্ন দেওয়ার আগে প্রত্যেক ডাক্তারের BMDC নিবন্ধন দেখা হয়",
+      "যাওয়ার আগেই চেম্বারের সময় আর ফি জেনে নিন",
+      "সত্যিকারের রোগীদের রিভিউ পড়ুন — আমাদের টিম যাচাই করে দেয়",
+    ],
+    cta: "ডাক্তার খুঁজুন",
+  },
+  {
+    tab: "হাসপাতাল ও ল্যাব", short: "হাসপাতাল, ক্লিনিক, টেস্ট", title: "সঠিক হাসপাতাল বা ল্যাব বেছে নিন",
+    points: [
+      "আপনার কাছের হাসপাতাল, ক্লিনিক আর ডায়াগনস্টিক সেন্টার খুঁজুন",
+      "কোন বিভাগ, কোন ডাক্তার আর কী কী সেবা আছে দেখুন",
+      "টাকা দেওয়ার আগেই টেস্টের খরচ তুলনা করুন",
+      "রোগীদের সৎ, যাচাই করা রিভিউ পড়ুন",
+    ],
+    cta: "হাসপাতাল খুঁজুন",
+  },
+  {
+    tab: "অ্যাম্বুলেন্স", short: "জরুরি সময়ের সাহায্য", title: "দ্রুত অ্যাম্বুলেন্স পান",
+    points: [
+      "জরুরি অবস্থায় সাথে সাথে ৯৯৯-এ ফোন করুন — কল ফ্রি",
+      "কাছের অ্যাম্বুলেন্স খুঁজুন: সাধারণ, এসি আর আইসিইউ",
+      "রোগীকে ঠিক হাসপাতালে পৌঁছাতে আমরা সাহায্য করি",
+      "ভাড়া পরিষ্কার — রওনা দেওয়ার আগেই ঠিক হয়ে যায়",
+    ],
+    cta: "অ্যাম্বুলেন্স খুঁজুন",
+  },
+];
+const optionsFor = (lang: Lang): Option[] =>
+  lang === "bn" ? optionsEn.map((o, k) => ({ ...o, ...bnText[k] })) : optionsEn;
+
+const T = {
+  en: {
+    eyebrow: "Doctors · Hospitals · Ambulance", title: "The right care, when you need it",
+    sub: "Pick what you need — here is how Dukhee helps with each.", tabs: "Choose a service", call: "Call 999",
+    sample: "Sample picture — the service is launching step by step.", book: "Book serial", tests: "Tests ৳", phone: "999",
+  },
+  bn: {
+    eyebrow: "ডাক্তার · হাসপাতাল · অ্যাম্বুলেন্স", title: "দরকারের সময় সঠিক চিকিৎসা",
+    sub: "কী লাগবে বেছে নিন — প্রতিটিতে দূঃখি কীভাবে পাশে থাকে দেখুন।", tabs: "সেবা বেছে নিন", call: "৯৯৯-এ কল করুন",
+    sample: "নমুনা ছবি — সেবাগুলো ধাপে ধাপে চালু হচ্ছে।", book: "সিরিয়াল দিন", tests: "টেস্ট ৳", phone: "৯৯৯",
+  },
+};
+type Tx = (typeof T)["en"];
+
 const STEP = 7000;
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
-export default function CareFinder() {
+export default function CareFinder({ lang }: { lang: Lang }) {
+  const tx = T[lang];
+  const options = optionsFor(lang);
   const [i, setI] = useState(0);
   const [inView, setInView] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -95,7 +148,7 @@ export default function CareFinder() {
 
   useEffect(() => {
     if (!inView) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % options.length), STEP);
+    const t = setTimeout(() => setI((n) => (n + 1) % optionsEn.length), STEP);
     return () => clearTimeout(t);
   }, [i, inView]);
 
@@ -105,13 +158,13 @@ export default function CareFinder() {
     <section ref={ref} id="care-finder" className="scroll-mt-40 bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
-          <p className="mb-2 text-sm font-semibold text-primary-ink">Doctors · Hospitals · Ambulance</p>
-          <h2 className="text-[1.75rem] font-bold leading-tight sm:text-4xl">The right care, when you need it</h2>
-          <p className="mt-3 text-lg text-muted">Pick what you need — here is how Dukhee helps with each.</p>
+          <p className="mb-2 text-sm font-semibold text-primary-ink">{tx.eyebrow}</p>
+          <h2 className="text-[1.75rem] font-bold leading-tight sm:text-4xl">{tx.title}</h2>
+          <p className="mt-3 text-lg text-muted">{tx.sub}</p>
         </div>
 
         {/* tabs */}
-        <div role="tablist" aria-label="Choose a service" className="grid grid-cols-3 gap-2 sm:gap-4">
+        <div role="tablist" aria-label={tx.tabs} className="grid grid-cols-3 gap-2 sm:gap-4">
           {options.map((t, k) => {
             const active = k === i;
             return (
@@ -180,20 +233,20 @@ export default function CareFinder() {
             <div className="mt-7 flex flex-wrap gap-3">
               {o.emergency && (
                 <Button href={EMERGENCY_TEL} variant="emergency" size="lg" className="rounded-full" icon={<Phone />}>
-                  Call 999
+                  {tx.call}
                 </Button>
               )}
-              <Button href={o.href} variant={o.emergency ? "outline" : "primary"} size="lg" className="rounded-full" icon={<ArrowRight />}>
+              <Button href={lp(lang, o.href)} variant={o.emergency ? "outline" : "primary"} size="lg" className="rounded-full" icon={<ArrowRight />}>
                 {o.cta}
               </Button>
             </div>
           </div>
 
           <div key={`pic-${o.key}`} className="cf-in mx-auto w-full max-w-[460px]">
-            {o.key === "doctors" && <DoctorPicture />}
-            {o.key === "hospitals" && <HospitalPicture />}
-            {o.key === "ambulance" && <AmbulancePicture />}
-            <p className="mt-2 text-center text-sm text-muted">Sample picture — the service is launching step by step.</p>
+            {o.key === "doctors" && <DoctorPicture t={tx} />}
+            {o.key === "hospitals" && <HospitalPicture t={tx} />}
+            {o.key === "ambulance" && <AmbulancePicture t={tx} />}
+            <p className="mt-2 text-center text-sm text-muted">{tx.sample}</p>
           </div>
         </div>
       </div>
@@ -214,7 +267,7 @@ function star(cx: number, cy: number, r: number) {
 }
 
 // A doctor's profile: card slides up, BMDC badge stamps on, stars fill, "Book serial" gets tapped
-function DoctorPicture() {
+function DoctorPicture({ t }: { t: Tx }) {
   return (
     <svg viewBox="0 0 360 260" className="h-auto w-full" aria-hidden>
       <circle cx="180" cy="130" r="118" className="fill-primary-soft" />
@@ -235,7 +288,7 @@ function DoctorPicture() {
         {/* book serial button */}
         <rect x="66" y="160" width="228" height="40" rx="20" className="fill-primary-soft" />
         <rect x="66" y="160" width="228" height="40" rx="20" className="cf-fill fill-primary" style={{ ...d(1.8), transformOrigin: "66px 180px" }} />
-        <text x="180" y="185" textAnchor="middle" className="fill-surface font-heading text-[15px] font-bold">Book serial</text>
+        <text x="180" y="185" textAnchor="middle" className="fill-surface font-heading text-[15px] font-bold">{t.book}</text>
         <circle cx="236" cy="180" r="14" className="cf-tap fill-surface/70" style={{ ...d(1.6), transformOrigin: "236px 180px" }} />
       </g>
       {/* BMDC stamp */}
@@ -249,7 +302,7 @@ function DoctorPicture() {
 }
 
 // A map: pins drop in (hospital, lab, clinic), one is picked and its info card slides up
-function HospitalPicture() {
+function HospitalPicture({ t }: { t: Tx }) {
   const pins = [
     { x: 92, y: 92, t: 0.3 },
     { x: 250, y: 74, t: 0.5 },
@@ -280,7 +333,7 @@ function HospitalPicture() {
         <rect x="204" y="182" width="78" height="10" rx="5" className="fill-text/80" />
         <rect x="204" y="200" width="56" height="8" rx="4" className="fill-muted/40" />
         <rect x="204" y="214" width="44" height="12" rx="6" className="fill-green-soft" />
-        <text x="226" y="223.5" textAnchor="middle" className="fill-green-strong text-[9px] font-bold">Tests ৳</text>
+        <text x="226" y="223.5" textAnchor="middle" className="fill-green-strong text-[9px] font-bold">{t.tests}</text>
         {[0, 1, 2, 3, 4].map((k) => (
           <polygon key={k} points={star(262 + k * 12, 220, 5)} className="fill-rating" />
         ))}
@@ -290,7 +343,7 @@ function HospitalPicture() {
 }
 
 // A road: phone rings 999, the ambulance drives in with a flashing light and reaches the hospital
-function AmbulancePicture() {
+function AmbulancePicture({ t }: { t: Tx }) {
   return (
     <svg viewBox="0 0 360 260" className="h-auto w-full" aria-hidden>
       <circle cx="180" cy="130" r="118" className="fill-emergency-soft" />
@@ -323,7 +376,7 @@ function AmbulancePicture() {
         <rect x="34" y="34" width="104" height="44" rx="22" className="fill-surface stroke-emergency/30" strokeWidth="2" />
         <circle cx="58" cy="56" r="14" className="cf-ring-pulse fill-emergency" style={{ transformOrigin: "58px 56px" }} />
         <path d="M52 51c1 5 5 9 10 10l3-3 4 2-1 4c-9 0-16-7-16-16l4-1 2 4z" className="fill-surface" />
-        <text x="100" y="62" textAnchor="middle" className="fill-emergency font-heading text-[18px] font-extrabold">999</text>
+        <text x="100" y="62" textAnchor="middle" className="fill-emergency font-heading text-[18px] font-extrabold">{t.phone}</text>
       </g>
       {/* arrived tick */}
       <g className="cf-stamp" style={{ ...d(2.4), transformOrigin: "292px 72px" }}>

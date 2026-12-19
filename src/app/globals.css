@@ -50,6 +50,22 @@
   to { opacity: 1; transform: none; }
 }
 
+/*
+ * বাংলা পাতা (/bn): Hind Siliguri (শুধু বাংলা অক্ষরে; ইংরেজি অক্ষর আগের মতো Inter/Jakarta)।
+ * বাংলা মাত্রা-কার ওপরে-নিচে জায়গা চায় — তাই লাইনের উচ্চতা বেশি, আর ঘন অক্ষর-ফাঁক (tracking) বাদ।
+ * এগুলো @layer-এর বাইরে, যাতে কম্পোনেন্টের leading-tight / tracking-tight ক্লাসকেও ছাপিয়ে যায়।
+ */
+[lang="bn"] {
+  --font-heading: var(--font-hind), var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-hind), var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
+[lang="bn"] :is(h1, h2, h3, h4, .font-heading) { line-height: 1.4; letter-spacing: 0; }
+[lang="bn"] :is(p, li, span, a, button, label, dd, dt) { letter-spacing: 0; }
+[lang="bn"] :is(.leading-tight, .leading-snug, .leading-none) { line-height: 1.4; }
+[lang="en"] [lang="bn"], .font-bn { font-family: var(--font-hind), system-ui, sans-serif; }
+
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body {

@@ -1,9 +1,5 @@
-import type { Metadata } from "next";
-import { UserPlus } from "lucide-react";
-import ComingSoon from "@/components/ComingSoon";
+import { soonPage } from "@/content/pages";
 
-export const metadata: Metadata = { title: "Sign up" };
-
-export default function Page() {
-  return <ComingSoon title="Sign up" text="Registration will open soon." icon={<UserPlus />} />;
-}
+const p = soonPage("register", "en");
+export const metadata = p.metadata;
+export default p.Page;

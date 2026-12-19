@@ -1,9 +1,5 @@
-import type { Metadata } from "next";
-import { BookOpen } from "lucide-react";
-import ComingSoon from "@/components/ComingSoon";
+import { soonPage } from "@/content/pages";
 
-export const metadata: Metadata = { title: "Health Tips" };
-
-export default function Page() {
-  return <ComingSoon title="Health Tips" text="Reliable health information and advice is coming soon." icon={<BookOpen />} />;
-}
+const p = soonPage("health-tips", "en");
+export const metadata = p.metadata;
+export default p.Page;

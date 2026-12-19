@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { socialLinks } from "@/lib/nav";
 import { socialIconPaths } from "./icons/socialIcons";
 import { cn } from "@/lib/cn";
+import type { Lang } from "@/lib/i18n";
 
 /*
  * Social icons in their brand colours (tokens --color-facebook … in globals.css) so they are easy to recognise.
@@ -9,7 +10,8 @@ import { cn } from "@/lib/cn";
  * a soft brand glow appears and a brand-coloured label slides out.
  * Links without a URL yet are buttons whose label says "Coming soon" (no broken links).
  */
-export function SocialIcons({ className, tip = "left" }: { className?: string; tip?: "left" | "top" }) {
+export function SocialIcons({ className, tip = "left", lang = "en" }: { className?: string; tip?: "left" | "top"; lang?: Lang }) {
+  const soon = lang === "bn" ? "শীঘ্রই আসছে" : "Coming soon";
   return (
     <ul className={className}>
       {socialLinks.map(({ key, label, href }, i) => {
@@ -30,7 +32,7 @@ export function SocialIcons({ className, tip = "left" }: { className?: string; t
               )}
             >
               {label}
-              {!href && <span className="font-normal opacity-80"> · Coming soon</span>}
+              {!href && <span className="font-normal opacity-80"> · {soon}</span>}
             </span>
           </>
         );
@@ -40,7 +42,7 @@ export function SocialIcons({ className, tip = "left" }: { className?: string; t
             {href ? (
               <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}>{inner}</a>
             ) : (
-              <button type="button" aria-label={`${label} (coming soon)`} className={cls}>{inner}</button>
+              <button type="button" aria-label={`${label} (${soon})`} className={cls}>{inner}</button>
             )}
           </li>
         );
@@ -50,11 +52,11 @@ export function SocialIcons({ className, tip = "left" }: { className?: string; t
 }
 
 // Floating white bar on the right edge (xl+ only, where it does not cover content). Slides in after load.
-export default function SocialRail() {
+export default function SocialRail({ lang = "en" }: { lang?: Lang }) {
   return (
-    <nav aria-label="Social media" className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+    <nav aria-label={lang === "bn" ? "সোশ্যাল মিডিয়া" : "Social media"} className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
       <div className="rail-in rounded-full border border-border bg-surface px-1 py-2 shadow-lift">
-        <SocialIcons className="flex flex-col items-center gap-0.5" />
+        <SocialIcons lang={lang} className="flex flex-col items-center gap-0.5" />
       </div>
     </nav>
   );
