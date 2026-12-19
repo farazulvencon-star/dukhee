@@ -36,7 +36,7 @@ export default function CategoryNav({ lang }: { lang: Lang }) {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative flex min-h-11 items-center whitespace-nowrap px-3 text-[0.95rem] font-medium transition-colors",
-                  active ? "text-primary-ink" : "text-text hover:text-primary-ink",
+                  active ? "font-semibold text-primary-ink" : "text-text hover:text-primary-ink",
                   "after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-full after:bg-primary after:transition-transform",
                   active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
                 )}

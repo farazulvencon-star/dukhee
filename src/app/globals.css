@@ -443,3 +443,18 @@
   .reveal { opacity: 1; transform: none; }
   .scroll-progress { display: none; }
 }
+
+/* হেডার: স্ক্রল করলে নরম ছায়া (scroll timeline থাকলে; না থাকলে শুধু বর্ডার) */
+@supports (animation-timeline: scroll()) {
+  .hdr { animation: hdrShadow linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
+  @keyframes hdrShadow { from { box-shadow: none; } to { box-shadow: 0 6px 24px rgb(18 51 58 / 0.08); } }
+}
+/* হটলাইনের ফোনের চারপাশে ধীরে লাল ঢেউ */
+@media (prefers-reduced-motion: no-preference) {
+  .hdr-ring::after {
+    content: ""; position: absolute; inset: 0; border-radius: 9999px;
+    border: 2px solid var(--color-emergency);
+    animation: hdrRing 2.4s ease-out infinite;
+  }
+  @keyframes hdrRing { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
+}
