@@ -409,6 +409,7 @@
 - `Partners.tsx` (BloodCta-র পরে, FounderWords-এর আগে, `#partners`): বাঁয়ে "Brands that work with Dukhee" + ব্যাখ্যা + বোতাম "Become a partner" → /join; ডানে টাইলের কলাম (ফোনে ২, sm থেকে ৩) নিজে নিজে উপরে/নিচে সরে (পাশাপাশি কলাম উল্টো দিকে, গতি আলাদা; `.br-col` কিফ্রেম, উপর-নিচে `.br-mask` ঝাপসা; reduced-motion-এ স্থির)। লিস্ট দুবার রাখা, তাই লুপে ফাঁক নেই।
 - **এখনো কোনো পার্টনার নেই**, তাই কারো লোগো বসাইনি (মিথ্যা দাবি হতো)। আপাতত টাইলে পার্টনারের ধরন (Hospitals, Diagnostic labs, Pharmacies, Ambulance services, Blood banks, NGOs…) আর নোট "Our first partners are joining now"।
 - আসল পার্টনার এলে: লোগো `public/partners/`-এ রেখে `Partners.tsx`-এর `partners` লিস্টে `{ name, logo, kind }` যোগ করলেই লোগো টাইল কলামে চলে আসবে, নোটের লেখাও বদলে যাবে।
+- ইউজারের কথায় BloodCta ("Give blood, save lives" + ব্লাড গ্রুপ গ্রিড) এক ধাপ উপরে, BloodNetwork-এর আগে। ক্রম এখন: … HealthCard → CareFinder → BloodCta → BloodNetwork → Partners → FounderWords → Faq।
 
 ## ইউজারের পছন্দ
 - উত্তর সহজ বাংলায়, সংক্ষেপে। কিন্তু **সাইটের লেখা ইংরেজিতে**।

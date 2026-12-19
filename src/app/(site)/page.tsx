@@ -29,8 +29,8 @@ export default function Home() {
       <HospitalCompanion />
       <HealthCardSection />
       <CareFinder />
-      <BloodNetwork />
       <BloodCta />
+      <BloodNetwork />
       <Partners />
       <FounderWords />
       <Faq />
