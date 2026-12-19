@@ -53,14 +53,7 @@ export default function LangSwitch({ lang, className }: { lang: Lang; className?
               active ? "text-surface" : "text-muted hover:text-primary-ink",
             )}
           >
-            {o.lang === "en" ? (
-              <>
-                <span className="lg:hidden">{o.short}</span>
-                <span className="hidden lg:inline">{o.long}</span>
-              </>
-            ) : (
-              o.long
-            )}
+            {o.short}
           </button>
         );
       })}

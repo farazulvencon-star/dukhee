@@ -5,18 +5,18 @@ import MobileMenu from "./MobileMenu";
 import CategoryNav from "./CategoryNav";
 import LangSwitch from "./LangSwitch";
 import SearchToggle from "./SearchToggle";
-import { EMERGENCY_TEL, topLinks } from "@/lib/nav";
+import { EMERGENCY_TEL } from "@/lib/nav";
 import { divisions } from "@/lib/districts";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
-  en: { search: "Search doctors, hospitals or services", placeholder: "Search doctors or hospitals", placeholderShort: "Find a doctor", go: "Search", skip: "Skip to content", login: "Log In", signup: "Sign up", hotlineLabel: "Emergency hotline — call 999", hotline: "Hotline: ", num: "999", area: "Area", areaPick: "Select area", healthCard: "Health Card" },
-  bn: { search: "ডাক্তার, হাসপাতাল বা সেবা খুঁজুন", placeholder: "ডাক্তার বা হাসপাতাল খুঁজুন", placeholderShort: "ডাক্তার খুঁজুন", go: "খুঁজুন", skip: "মূল অংশে যান", login: "লগ ইন", signup: "সাইন আপ", hotlineLabel: "জরুরি হটলাইন — ৯৯৯-এ ফোন করুন", hotline: "হটলাইন: ", num: "৯৯৯", area: "এলাকা", areaPick: "এলাকা বাছুন", healthCard: "হেলথ কার্ড" },
+  en: { search: "Search doctors, hospitals or services", placeholder: "Search doctors or hospitals", placeholderShort: "Find a doctor", go: "Search", skip: "Skip to content", login: "Log In", signup: "Sign up", hotlineLabel: "Emergency hotline — call 999", hotline: "Hotline: ", num: "999", area: "Area", areaPick: "Select area" },
+  bn: { search: "ডাক্তার, হাসপাতাল বা সেবা খুঁজুন", placeholder: "ডাক্তার বা হাসপাতাল খুঁজুন", placeholderShort: "ডাক্তার খুঁজুন", go: "খুঁজুন", skip: "মূল অংশে যান", login: "লগ ইন", signup: "সাইন আপ", hotlineLabel: "জরুরি হটলাইন — ৯৯৯-এ ফোন করুন", hotline: "হটলাইন: ", num: "৯৯৯", area: "এলাকা", areaPick: "এলাকা বাছুন" },
 } satisfies Record<Lang, Record<string, string>>;
 
 /*
  * হেডার (ইউজার: shukhee.com-এর মতো, ২০২৬-১২-১৯):
- * সারি ১ — লোগো · মাঝে লিংক (Become a Provider, Health Tips, Health Card পিল) · ভাষা · [Log In | Sign up] · Hotline: 999
+ * সারি ১ — লোগো · (ডানে) [সার্চ আইকন, স্ক্রল করলে] · ভাষা · [Log In | Sign up] · Hotline: 999 — অল্প জিনিস, ফাঁকা (ইউজার: ঘিজিমিজি লাগছিল)
  * সারি ২ — এলাকা (জেলা) বাছাই · চওড়া সার্চ বার (একই ফর্ম → /doctors?q=&district=)
  * সারি ৩ — ক্যাটাগরি মেনু
  * মোবাইল: লোগো · ভাষা · ☰ / সার্চ + ৯৯৯ / আড়াআড়ি ক্যাটাগরি। ডেস্কটপে উপরে আটকে থাকে।
@@ -92,22 +92,8 @@ export default function Header({ lang = "en" }: { lang?: Lang }) {
 
       {/* সারি ১ */}
       <div className="border-b border-border/60">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:gap-6">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 md:h-16">
           <Logo lang={lang} />
-
-          {/* মাঝের লিংক — lg+ */}
-          <nav aria-label={lang === "bn" ? "দ্রুত লিংক" : "Quick links"} className="hidden flex-1 justify-center lg:flex">
-            <ul className="flex items-center gap-2 xl:gap-3">
-              {topLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="flex h-11 items-center whitespace-nowrap rounded-btn border border-transparent px-4 text-[0.95rem] font-semibold leading-none text-text transition-colors hover:bg-background hover:text-primary-ink">{l.label[lang]}</Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/health-card" className="flex h-11 items-center whitespace-nowrap rounded-btn border border-primary bg-primary-soft px-4 text-[0.95rem] font-semibold leading-none text-primary-ink transition-colors hover:bg-primary hover:text-surface">{t.healthCard}</Link>
-              </li>
-            </ul>
-          </nav>
 
           <div className="flex items-center gap-2 md:gap-3">
             <SearchToggle lang={lang} />
