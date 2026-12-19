@@ -449,3 +449,11 @@
   .hdr { animation: hdrShadow linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
   @keyframes hdrShadow { from { box-shadow: none; } to { box-shadow: 0 6px 24px rgb(18 51 58 / 0.08); } }
 }
+
+/* Header search collapse — স্ক্রল করলে (md+) সার্চের সারি গুটায়, প্রথম সারিতে সার্চ আইকন */
+.hdr-search { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.25s ease, opacity 0.2s ease; }
+@media (min-width: 768px) {
+  .hdr[data-collapsed]:not([data-open]) .hdr-search { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+  .hdr[data-collapsed]:not([data-open]) .hdr-search-btn { display: grid; animation: fadeUp 0.25s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) { .hdr-search { transition: none; } }

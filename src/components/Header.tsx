@@ -4,6 +4,7 @@ import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import CategoryNav from "./CategoryNav";
 import LangSwitch from "./LangSwitch";
+import SearchToggle from "./SearchToggle";
 import { EMERGENCY_TEL, topLinks } from "@/lib/nav";
 import { divisions } from "@/lib/districts";
 import type { Lang } from "@/lib/i18n";
@@ -96,19 +97,20 @@ export default function Header({ lang = "en" }: { lang?: Lang }) {
 
           {/* মাঝের লিংক — lg+ */}
           <nav aria-label={lang === "bn" ? "দ্রুত লিংক" : "Quick links"} className="hidden flex-1 justify-center lg:flex">
-            <ul className="flex items-center gap-1 xl:gap-3">
+            <ul className="flex items-center gap-2 xl:gap-3">
               {topLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="flex min-h-11 items-center whitespace-nowrap rounded-btn px-3 text-[0.95rem] font-medium text-text transition-colors hover:text-primary-ink">{l.label[lang]}</Link>
+                  <Link href={l.href} className="flex h-11 items-center whitespace-nowrap rounded-btn border border-transparent px-4 text-[0.95rem] font-semibold leading-none text-text transition-colors hover:bg-background hover:text-primary-ink">{l.label[lang]}</Link>
                 </li>
               ))}
               <li>
-                <Link href="/health-card" className="ml-1 flex min-h-11 items-center whitespace-nowrap rounded-btn border border-primary bg-primary-soft px-4 text-[0.95rem] font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-surface">{t.healthCard}</Link>
+                <Link href="/health-card" className="flex h-11 items-center whitespace-nowrap rounded-btn border border-primary bg-primary-soft px-4 text-[0.95rem] font-semibold leading-none text-primary-ink transition-colors hover:bg-primary hover:text-surface">{t.healthCard}</Link>
               </li>
             </ul>
           </nav>
 
           <div className="flex items-center gap-2 md:gap-3">
+            <SearchToggle lang={lang} />
             <LangSwitch lang={lang} />
             {/* Log In | Sign up — জোড়া বোতাম (sm+) */}
             <div className="hidden overflow-hidden rounded-btn border border-border sm:flex">
@@ -122,7 +124,12 @@ export default function Header({ lang = "en" }: { lang?: Lang }) {
       </div>
 
       {/* সারি ২: এলাকা + সার্চ */}
-      <SearchRow lang={lang} />
+      {/* স্ক্রল করলে (md+) এই সারি গুটিয়ে যায়, প্রথম সারিতে সার্চ আইকন আসে (SearchToggle) */}
+      <div className="hdr-search">
+        <div className="min-h-0 overflow-hidden">
+          <SearchRow lang={lang} />
+        </div>
+      </div>
 
       {/* সারি ৩: ক্যাটাগরি */}
       <CategoryNav lang={lang} />
