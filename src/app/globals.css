@@ -408,6 +408,14 @@
 @keyframes cfRing { 50% { transform: scale(1.15); } }
 @keyframes cfProgress { from { width: 0; } }
 
+/* Partners — কলামগুলো নিজে নিজে উপরে/নিচে সরে; উপর-নিচ ঝাপসা মাস্ক */
+.br-mask { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .br-col { animation: brUp 30s linear infinite; will-change: transform; }
+  .br-col-down { animation-direction: reverse; }
+}
+@keyframes brUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
