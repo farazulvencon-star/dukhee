@@ -5,39 +5,65 @@ import { useTransition } from "react";
 import { LANG_COOKIE, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
-// English ↔ বাংলা on the same page and address: saves the choice in a cookie (1 year)
-// and re-renders the page. The label is written in the language it switches to.
+// Language toggle: both choices always visible side by side ("EN | বাংলা"), the chosen one
+// filled teal — readable at a glance by everyone, no icon needed. Same page and address:
+// the choice goes in a cookie (1 year) and the page re-renders in that language.
+const options: { lang: Lang; short: string; long: string; aria: string }[] = [
+  { lang: "en", short: "EN", long: "English", aria: "View in English" },
+  { lang: "bn", short: "বাংলা", long: "বাংলা", aria: "বাংলায় দেখুন" },
+];
+
 export default function LangSwitch({ lang, className }: { lang: Lang; className?: string }) {
   const router = useRouter();
   const [pending, start] = useTransition();
-  const next: Lang = lang === "en" ? "bn" : "en";
 
-  const change = () => {
+  const choose = (next: Lang) => {
+    if (next === lang || pending) return;
     document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
     start(() => router.refresh());
   };
 
   return (
-    <button
-      type="button"
-      onClick={change}
-      disabled={pending}
-      lang={next}
-      aria-label={next === "bn" ? "বাংলায় দেখুন" : "View in English"}
-      className={cn(
-        "flex min-h-11 items-center rounded-btn border border-border bg-surface px-3 text-[0.95rem] font-semibold text-primary-ink transition-colors hover:border-primary hover:bg-primary-soft disabled:opacity-60",
-        className,
-      )}
+    <div
+      role="group"
+      aria-label={lang === "bn" ? "ভাষা" : "Language"}
+      className={cn("relative grid shrink-0 grid-cols-2 rounded-full border border-border bg-background p-1", pending && "opacity-70", className)}
     >
-      {next === "bn" ? (
-        <span className="font-bn">বাংলা</span>
-      ) : (
-        <>
-          {/* tight on small phones */}
-          <span className="sm:hidden">EN</span>
-          <span className="hidden sm:inline">English</span>
-        </>
-      )}
-    </button>
+      {/* sliding teal pill behind the chosen language */}
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-primary shadow-soft transition-transform duration-300 ease-out",
+          lang === "bn" && "translate-x-full",
+        )}
+      />
+      {options.map((o) => {
+        const active = o.lang === lang;
+        return (
+          <button
+            key={o.lang}
+            type="button"
+            lang={o.lang}
+            onClick={() => choose(o.lang)}
+            aria-pressed={active}
+            aria-label={o.aria}
+            className={cn(
+              "relative z-10 flex min-h-9 min-w-11 items-center justify-center rounded-full px-3 text-[0.95rem] font-semibold transition-colors duration-300",
+              o.lang === "bn" && "font-bn",
+              active ? "text-surface" : "text-muted hover:text-primary-ink",
+            )}
+          >
+            {o.lang === "en" ? (
+              <>
+                <span className="lg:hidden">{o.short}</span>
+                <span className="hidden lg:inline">{o.long}</span>
+              </>
+            ) : (
+              o.long
+            )}
+          </button>
+        );
+      })}
+    </div>
   );
 }
