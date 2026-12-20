@@ -468,3 +468,8 @@
     70%, 100% { box-shadow: 0 0 0 14px rgb(255 255 255 / 0); }
   }
 }
+
+/* Tailwind v4-এ বোতামে হাতের কার্সর থাকে না — ক্লিকযোগ্য সব কিছুতে ফিরিয়ে আনা */
+@layer base {
+  button:not(:disabled), [role="button"], label:has(> input[type="radio"]), select, summary { cursor: pointer; }
+}

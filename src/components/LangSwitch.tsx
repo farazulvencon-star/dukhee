@@ -17,17 +17,25 @@ export default function LangSwitch({ lang, className }: { lang: Lang; className?
   const router = useRouter();
   const [pending, start] = useTransition();
 
-  const choose = (next: Lang) => {
-    if (next === lang || pending) return;
-    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+  const other: Lang = lang === "bn" ? "en" : "bn";
+  // পুরো বোতামটাই ক্লিকযোগ্য: যেখানেই চাপুন, অন্য ভাষায় চলে যায়
+  const toggle = () => {
+    if (pending) return;
+    document.cookie = `${LANG_COOKIE}=${other}; path=/; max-age=31536000; samesite=lax`;
     start(() => router.refresh());
   };
 
   return (
-    <div
-      role="group"
-      aria-label={lang === "bn" ? "ভাষা" : "Language"}
-      className={cn("relative grid shrink-0 grid-cols-2 rounded-full border border-border bg-background p-1", pending && "opacity-70", className)}
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={options.find((o) => o.lang === other)!.aria}
+      title={options.find((o) => o.lang === other)!.aria}
+      className={cn(
+        "group relative grid shrink-0 cursor-pointer grid-cols-2 rounded-full border border-border bg-background p-1 transition hover:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        pending && "opacity-70",
+        className,
+      )}
     >
       {/* sliding teal pill behind the chosen language */}
       <span
@@ -40,23 +48,20 @@ export default function LangSwitch({ lang, className }: { lang: Lang; className?
       {options.map((o) => {
         const active = o.lang === lang;
         return (
-          <button
+          <span
             key={o.lang}
-            type="button"
             lang={o.lang}
-            onClick={() => choose(o.lang)}
-            aria-pressed={active}
-            aria-label={o.aria}
+            aria-hidden
             className={cn(
               "relative z-10 flex min-h-9 min-w-11 items-center justify-center rounded-full px-3 text-[0.95rem] font-semibold transition-colors duration-300",
               o.lang === "bn" && "font-bn",
-              active ? "text-surface" : "text-muted hover:text-primary-ink",
+              active ? "text-surface" : "text-muted group-hover:text-primary-ink",
             )}
           >
             {o.short}
-          </button>
+          </span>
         );
       })}
-    </div>
+    </button>
   );
 }
