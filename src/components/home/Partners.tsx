@@ -1,63 +1,33 @@
 import { ArrowRight, Handshake } from "lucide-react";
-import HealthIcon, { type HealthIconName } from "../icons/HealthIcon";
 import Button from "../Button";
 import type { Lang } from "@/lib/i18n";
+import { num } from "@/lib/i18n";
+import { partners, type Partner } from "@/content/partners";
 
 /*
- * "Brands that work with us" — columns of tiles that scroll up and down on their own
+ * Partner hospitals — columns of tiles that scroll up and down on their own
  * (keyframes "br-*" in globals.css; still for reduced motion).
- *
- * No partner has signed yet, so we must not show anyone's logo as a partner (that would be
- * a false claim). Until then the tiles show the kinds of partners we are inviting.
- * When a real partner joins, add it to `partners` (logo in public/partners/) — its logo
- * tile then takes the place of a "kind" tile in the columns.
+ * The list is in src/content/partners.ts (later from the admin panel / database).
  */
 
-type Partner = { name: string; logo: string; kind: string };
-export const partners: Partner[] = [
-  // { name: "Example Hospital", logo: "/partners/example.png", kind: "Hospital" },
-];
-
-type Kind = { icon: HealthIconName; label: string; bn: string };
-const kinds: Kind[] = [
-  { icon: "hospital", label: "Hospitals", bn: "হাসপাতাল" },
-  { icon: "microscope", label: "Diagnostic labs", bn: "ডায়াগনস্টিক ল্যাব" },
-  { icon: "clinic", label: "Clinics", bn: "ক্লিনিক" },
-  { icon: "pills", label: "Pharmacies", bn: "ফার্মেসি" },
-  { icon: "ambulance", label: "Ambulance services", bn: "অ্যাম্বুলেন্স সেবা" },
-  { icon: "nurse", label: "Nursing agencies", bn: "নার্সিং এজেন্সি" },
-  { icon: "bloodDrop", label: "Blood banks", bn: "ব্লাড ব্যাংক" },
-  { icon: "mobileClinic", label: "Medical camps", bn: "মেডিকেল ক্যাম্প" },
-  { icon: "family", label: "NGOs & foundations", bn: "এনজিও ও ফাউন্ডেশন" },
-  { icon: "doctor", label: "Doctors' chambers", bn: "ডাক্তারের চেম্বার" },
-  { icon: "healthCard", label: "Health companies", bn: "স্বাস্থ্যসেবা প্রতিষ্ঠান" },
-  { icon: "elderly", label: "Elder care homes", bn: "বৃদ্ধদের যত্নকেন্দ্র" },
-];
-
-type Tile = { type: "partner"; p: Partner } | { type: "kind"; k: Kind };
-
-function columns(n: number): Tile[][] {
-  const tiles: Tile[] = [
-    ...partners.map((p) => ({ type: "partner", p }) as Tile),
-    ...kinds.map((k) => ({ type: "kind", k }) as Tile),
-  ];
-  const cols: Tile[][] = Array.from({ length: n }, () => []);
-  tiles.forEach((t, i) => cols[i % n].push(t));
+function columns(n: number): Partner[][] {
+  const cols: Partner[][] = Array.from({ length: n }, () => []);
+  partners.forEach((p, i) => cols[i % n].push(p));
   return cols;
 }
 
 const T = {
   en: {
-    eyebrow: "Partners", title: "Brands that work with Dukhee",
+    eyebrow: "Partners", title: "Hospitals that work with Dukhee",
     lead: "We are bringing hospitals, labs, pharmacies, ambulance services and health groups together in one place — so patients find trusted care faster.",
-    firstB: "Our first partners are joining now.", first: "Their logos will show here as soon as they sign up. Your brand could be one of them.",
-    real: "Every partner here works with us on real patient care.", cta: "Become a partner", list: "Kinds of partners",
+    count: " partner hospitals", countNote: "in Dhaka, Chattogram, Sylhet and Rangpur — and more are joining.",
+    cta: "Become a partner", list: "Partner hospitals",
   },
   bn: {
-    eyebrow: "সহযোগী প্রতিষ্ঠান", title: "যাঁরা দূঃখির সাথে কাজ করছেন",
+    eyebrow: "সহযোগী প্রতিষ্ঠান", title: "যেসব হাসপাতাল দূঃখির সাথে আছে",
     lead: "হাসপাতাল, ল্যাব, ফার্মেসি, অ্যাম্বুলেন্স সেবা আর স্বাস্থ্য সংগঠনগুলোকে আমরা এক জায়গায় আনছি — যাতে রোগীরা দ্রুত ভরসার চিকিৎসা খুঁজে পান।",
-    firstB: "প্রথম সহযোগীরা এখন যুক্ত হচ্ছেন।", first: "যুক্ত হলেই তাঁদের লোগো এখানে দেখা যাবে। আপনার প্রতিষ্ঠানও হতে পারে তাঁদের একজন।",
-    real: "এখানের প্রত্যেক সহযোগী রোগীসেবায় সত্যিই আমাদের সাথে কাজ করছেন।", cta: "সহযোগী হোন", list: "সহযোগী প্রতিষ্ঠানের ধরন",
+    count: "টি সহযোগী হাসপাতাল", countNote: "ঢাকা, চট্টগ্রাম, সিলেট আর রংপুরে — আরও যুক্ত হচ্ছে।",
+    cta: "সহযোগী হোন", list: "সহযোগী হাসপাতাল",
   },
 };
 
@@ -75,14 +45,9 @@ export default function Partners({ lang }: { lang: Lang }) {
             {t.lead}
           </p>
           <div className="mt-6 rounded-card border border-border bg-background p-4 text-base">
-            {partners.length === 0 ? (
-              <>
-                <span className="font-semibold">{t.firstB}</span>{" "}
-                <span className="text-muted">{t.first}</span>
-              </>
-            ) : (
-              <span className="text-muted">{t.real}</span>
-            )}
+            <span className="font-heading text-2xl font-extrabold text-primary-ink">{num(lang, partners.length)}</span>
+            <span className="font-semibold">{t.count}</span>{" "}
+            <span className="text-muted">{t.countNote}</span>
           </div>
           <div className="mt-7">
             <Button href="/join" size="lg" className="rounded-full" icon={<ArrowRight />}>
@@ -111,7 +76,7 @@ function Columns({ n, className, lang }: { n: number; className: string; lang: L
             {[0, 1].map((copy) => (
               <div key={copy} className="flex flex-col gap-3 pb-3" aria-hidden={copy === 1 || undefined}>
                 {col.map((t) => (
-                  <TileCard key={t.type === "kind" ? t.k.label : t.p.name} t={t} lang={lang} />
+                  <TileCard key={t.name.en} p={t} lang={lang} />
                 ))}
               </div>
             ))}
@@ -122,22 +87,16 @@ function Columns({ n, className, lang }: { n: number; className: string; lang: L
   );
 }
 
-function TileCard({ t, lang }: { t: Tile; lang: Lang }) {
-  if (t.type === "partner") {
-    return (
-      <div role="listitem" className="flex h-32 flex-col items-center justify-center gap-2 rounded-card border border-border bg-surface p-4 text-center shadow-soft">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={t.p.logo} alt={t.p.name} className="max-h-14 max-w-full object-contain" loading="lazy" />
-        <span className="text-sm text-muted">{t.p.kind}</span>
-      </div>
-    );
-  }
+function TileCard({ p, lang }: { p: Partner; lang: Lang }) {
   return (
-    <div role="listitem" className="flex h-32 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-border bg-background p-4 text-center">
-      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary-soft text-primary-ink">
-        <HealthIcon name={t.k.icon} className="h-7 w-7" />
-      </span>
-      <span className="font-heading text-base font-semibold leading-tight">{lang === "bn" ? t.k.bn : t.k.label}</span>
+    <div role="listitem" className="flex h-32 flex-col items-center justify-center gap-2 rounded-card border border-border bg-surface p-4 text-center shadow-soft">
+      {p.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={p.logo} alt={p.name[lang]} className="max-h-14 max-w-full object-contain" loading="lazy" />
+      ) : (
+        <span className="line-clamp-3 font-heading text-base font-bold leading-tight text-text">{p.name[lang]}</span>
+      )}
+      <span className="text-sm text-muted">{p.area[lang]}</span>
     </div>
   );
 }
