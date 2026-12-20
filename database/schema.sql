@@ -18,7 +18,33 @@ CREATE TABLE hospitals (
   address VARCHAR(255),
   phone VARCHAR(20),
   verified BOOLEAN NOT NULL DEFAULT FALSE,
-  INDEX (district, type)
+  -- 005_hospital_profiles (phone কখনো পাবলিক নয়)
+  name_bn VARCHAR(160) NULL,
+  area VARCHAR(80) NULL,
+  photo VARCHAR(255) NULL,
+  about TEXT NULL,
+  about_bn TEXT NULL,
+  open_hours VARCHAR(160) NULL,
+  beds SMALLINT UNSIGNED NULL,
+  emergency_24h BOOLEAN NOT NULL DEFAULT FALSE,
+  services VARCHAR(500) NULL, -- সেবার key, কমা দিয়ে (src/lib/hospitals.ts)
+  published BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (district, type),
+  INDEX idx_hospitals_published (published, district, type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 005: আনুমানিক খরচ
+CREATE TABLE hospital_prices (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  hospital_id INT UNSIGNED NOT NULL,
+  item VARCHAR(160) NOT NULL,
+  item_bn VARCHAR(160) NULL,
+  price DECIMAL(10,2) NOT NULL,
+  note VARCHAR(160) NULL,
+  sort_order SMALLINT NOT NULL DEFAULT 0,
+  INDEX idx_prices_hospital (hospital_id, sort_order),
+  FOREIGN KEY (hospital_id) REFERENCES hospitals(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE doctors (
@@ -56,6 +82,7 @@ CREATE TABLE doctors (
 CREATE TABLE doctor_requests (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   doctor_id INT UNSIGNED NULL,
+  hospital_id INT UNSIGNED NULL, -- 005
   patient_name VARCHAR(120) NOT NULL,
   phone VARCHAR(20) NOT NULL,
   district VARCHAR(60) NULL,
@@ -65,7 +92,8 @@ CREATE TABLE doctor_requests (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_requests_status (status, created_at),
   INDEX idx_requests_phone (phone, created_at),
-  FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE SET NULL
+  FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE SET NULL,
+  CONSTRAINT fk_requests_hospital FOREIGN KEY (hospital_id) REFERENCES hospitals(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE reviews (
@@ -84,6 +112,7 @@ CREATE TABLE reviews (
   FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE,
   FOREIGN KEY (hospital_id) REFERENCES hospitals(id) ON DELETE CASCADE,
   INDEX idx_reviews_doctor_status (doctor_id, status),
+  INDEX idx_reviews_hospital_status (hospital_id, status), -- 005
   INDEX idx_reviews_phone (reviewer_phone, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

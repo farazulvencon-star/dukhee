@@ -32,6 +32,8 @@ export async function requestDoctor(_prev: RequestState, form: FormData): Promis
   const districtRaw = String(form.get("district") ?? "");
   const doctorIdRaw = Number(form.get("doctor_id"));
   const doctorId = Number.isInteger(doctorIdRaw) && doctorIdRaw > 0 ? doctorIdRaw : null;
+  const hospitalIdRaw = Number(form.get("hospital_id"));
+  const hospitalId = !doctorId && Number.isInteger(hospitalIdRaw) && hospitalIdRaw > 0 ? hospitalIdRaw : null;
 
   const values = { name, phone: String(form.get("phone") ?? "").slice(0, 16), problem: problem ?? "", when };
   const fail = (error: NonNullable<RequestState["error"]>): RequestState => ({ status: "error", error, values });
@@ -52,9 +54,13 @@ export async function requestDoctor(_prev: RequestState, form: FormData): Promis
       const [d] = await db.query<RowDataPacket[]>("SELECT id FROM doctors WHERE id = ? AND published = 1", [doctorId]);
       if (!d[0]) return fail("server");
     }
+    if (hospitalId) {
+      const [h] = await db.query<RowDataPacket[]>("SELECT id FROM hospitals WHERE id = ? AND published = 1", [hospitalId]);
+      if (!h[0]) return fail("server");
+    }
     await db.query<ResultSetHeader>(
-      "INSERT INTO doctor_requests (doctor_id, patient_name, phone, district, problem, preferred_time) VALUES (?, ?, ?, ?, ?, ?)",
-      [doctorId, name, phone, isDistrict(districtRaw) ? districtRaw : null, problem, PREFERRED.has(when) ? when : "any"],
+      "INSERT INTO doctor_requests (doctor_id, hospital_id, patient_name, phone, district, problem, preferred_time) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      [doctorId, hospitalId, name, phone, isDistrict(districtRaw) ? districtRaw : null, problem, PREFERRED.has(when) ? when : "any"],
     );
     return { status: "ok" };
   } catch (e) {
@@ -102,7 +108,11 @@ function sniff(b: Buffer): { kind: "image" | "video"; mime: string } | null {
 export async function submitReview(_prev: ReviewState, form: FormData): Promise<ReviewState> {
   const rating = Number(form.get("rating"));
   const comment = String(form.get("comment") ?? "").trim().slice(0, 1000);
-  const doctorId = Number(form.get("doctor_id"));
+  // রিভিউ ডাক্তারের জন্য (doctor_id) অথবা হাসপাতালের জন্য (hospital_id) — একটাই
+  const hospitalId = Number(form.get("hospital_id"));
+  const isHospital = Number.isInteger(hospitalId) && hospitalId > 0;
+  const targetId = isHospital ? hospitalId : Number(form.get("doctor_id"));
+  const col = isHospital ? "hospital_id" : "doctor_id"; // শুধু এই দুটি স্থির নাম, ইউজারের লেখা নয়
   const values = { rating: String(form.get("rating") ?? ""), comment };
   const fail = (error: NonNullable<ReviewState["error"]>): ReviewState => ({ status: "error", error, values });
 
@@ -110,7 +120,7 @@ export async function submitReview(_prev: ReviewState, form: FormData): Promise<
   if (!user) return fail("login");
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return fail("rating");
   if (comment.length > 0 && comment.length < 5) return fail("comment");
-  if (!Number.isInteger(doctorId) || doctorId <= 0) return fail("server");
+  if (!Number.isInteger(targetId) || targetId <= 0) return fail("server");
 
   // প্রমাণ ফাইল যাচাই
   const files = form.getAll("proof").filter((f): f is File => f instanceof File && f.size > 0);
@@ -129,7 +139,7 @@ export async function submitReview(_prev: ReviewState, form: FormData): Promise<
 
   const conn = await db.getConnection();
   try {
-    const [d] = await conn.query<RowDataPacket[]>("SELECT id FROM doctors WHERE id = ? AND published = 1", [doctorId]);
+    const [d] = await conn.query<RowDataPacket[]>(`SELECT id FROM ${isHospital ? "hospitals" : "doctors"} WHERE id = ? AND published = 1`, [targetId]);
     if (!d[0]) return fail("server");
 
     const [recent] = await conn.query<RowDataPacket[]>(
@@ -139,20 +149,20 @@ export async function submitReview(_prev: ReviewState, form: FormData): Promise<
     if (Number(recent[0]?.c ?? 0) >= 3) return fail("busy");
 
     const [dup] = await conn.query<RowDataPacket[]>(
-      "SELECT id FROM reviews WHERE user_id = ? AND doctor_id = ? AND status <> 'rejected' AND created_at > (NOW() - INTERVAL 30 DAY) LIMIT 1",
-      [user.id, doctorId],
+      `SELECT id FROM reviews WHERE user_id = ? AND ${col} = ? AND status <> 'rejected' AND created_at > (NOW() - INTERVAL 30 DAY) LIMIT 1`,
+      [user.id, targetId],
     );
     if (dup[0]) return fail("duplicate");
 
     const [visit] = await conn.query<RowDataPacket[]>(
-      "SELECT id FROM doctor_requests WHERE phone = ? AND doctor_id = ? AND status IN ('booked','closed') LIMIT 1",
-      [user.phone, doctorId],
+      `SELECT id FROM doctor_requests WHERE phone = ? AND ${col} = ? AND status IN ('booked','closed') LIMIT 1`,
+      [user.phone, targetId],
     );
 
     await conn.beginTransaction();
     const [res] = await conn.query<ResultSetHeader>(
-      "INSERT INTO reviews (user_id, reviewer_name, reviewer_phone, doctor_id, rating, comment, visited_via_dukhee, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')",
-      [user.id, user.name, user.phone, doctorId, rating, comment || null, visit[0] ? 1 : 0],
+      `INSERT INTO reviews (user_id, reviewer_name, reviewer_phone, ${col}, rating, comment, visited_via_dukhee, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')`,
+      [user.id, user.name, user.phone, targetId, rating, comment || null, visit[0] ? 1 : 0],
     );
     for (const p of proofs) {
       const [pr] = await conn.query<ResultSetHeader>(

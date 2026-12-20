@@ -153,15 +153,18 @@ export async function getDoctor(id: number): Promise<DoctorFull | null | "error"
 }
 
 // Approved reviews only. The author is shown as first name + initial (privacy).
-export async function getReviews(doctorId: number): Promise<Review[]> {
+export const getReviews = (doctorId: number) => reviewsFor("doctor_id", doctorId);
+export const getHospitalReviews = (hospitalId: number) => reviewsFor("hospital_id", hospitalId);
+
+async function reviewsFor(col: "doctor_id" | "hospital_id", id: number): Promise<Review[]> {
   if (!dbReady()) return [];
   try {
     const [rows] = await db.query<RowDataPacket[]>(
       `SELECT rv.id, rv.rating, rv.comment, rv.created_at, rv.visited_via_dukhee, COALESCE(u.name, rv.reviewer_name) AS name
        FROM reviews rv LEFT JOIN users u ON u.id = rv.user_id
-       WHERE rv.doctor_id = ? AND rv.status = 'approved'
+       WHERE rv.${col} = ? AND rv.status = 'approved'
        ORDER BY rv.created_at DESC LIMIT 50`,
-      [doctorId],
+      [id],
     );
     return rows.map((r) => {
       const parts = String(r.name ?? "").trim().split(/\s+/);
@@ -181,6 +184,20 @@ export async function similarDoctors(d: DoctorCardData, limit = 3): Promise<Doct
       `${SELECT} WHERE d.published = 1 AND d.specialty = ? AND d.id <> ?
        ORDER BY (d.district = ?) DESC, d.verified DESC, d.id DESC LIMIT ?`,
       [d.specialty, d.id, d.district, limit],
+    );
+    return rows.map(toCard);
+  } catch {
+    return [];
+  }
+}
+
+/** এই হাসপাতালে যে ডাক্তাররা বসেন (প্রকাশিত) */
+export async function doctorsAtHospital(hospitalId: number, limit = 6): Promise<DoctorCardData[]> {
+  if (!dbReady()) return [];
+  try {
+    const [rows] = await db.query<RowDataPacket[]>(
+      `${SELECT} WHERE d.published = 1 AND d.hospital_id = ? ORDER BY d.verified DESC, (r.avg_rating IS NULL), r.avg_rating DESC, d.id DESC LIMIT ?`,
+      [hospitalId, limit],
     );
     return rows.map(toCard);
   } catch {

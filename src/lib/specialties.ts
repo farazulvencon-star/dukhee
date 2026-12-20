@@ -101,7 +101,7 @@ export const specialtyLabel = (name: string, lang: "en" | "bn") => {
 const VARIANTS: [RegExp, string][] = [
   [/ব্যাথ/g, "ব্যথ"], [/বেথা/g, "ব্যথা"], [/\b(batha|bytha|byatha|beta)\b/g, "betha"], [/\bpete\b/g, "pet"], [/\bbuk\b/g, "buke"], [/\bmathay?\b/g, "matha"],
 ];
-const norm = (q: string) => {
+export const norm = (q: string) => {
   let s = q.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
   for (const [re, to] of VARIANTS) s = s.replace(re, to);
   return s;

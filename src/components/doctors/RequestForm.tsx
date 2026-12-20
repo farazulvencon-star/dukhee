@@ -8,7 +8,9 @@ import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
-    title: "Get an appointment through Dukhee", titleGeneral: "Tell us what you need",
+    title: "Get an appointment through Dukhee", titleGeneral: "Tell us what you need", titleHospital: "Contact through Dukhee",
+    leadHospital: "Hospital numbers are not shared. Leave your number — our team will call you and arrange the test, admission or doctor’s serial.",
+    problemPhHospital: "For example: need an ultrasound, want to admit my mother", whenHospital: "When do you need it?",
     lead: "Doctors’ numbers are not shared. Leave your number — our team will call you, help you choose and book the serial.",
     leadGeneral: "Not sure which doctor? Write your problem — our team will find the right doctor near you and call you.",
     name: "Your name", phone: "Mobile number", phoneHint: "Our team will call this number", problem: "Your problem (optional)", problemPh: "For example: fever for 3 days, chest pain",
@@ -21,7 +23,9 @@ const T = {
     privacy: "Your number is only used by the Dukhee team for this request.",
   },
   bn: {
-    title: "দূঃখির মাধ্যমে সিরিয়াল নিন", titleGeneral: "আপনার কী দরকার, জানান",
+    title: "দূঃখির মাধ্যমে সিরিয়াল নিন", titleGeneral: "আপনার কী দরকার, জানান", titleHospital: "দূঃখির মাধ্যমে যোগাযোগ করুন",
+    leadHospital: "হাসপাতালের নম্বর দেওয়া হয় না। আপনার নম্বর দিন — আমাদের টিম ফোন করে টেস্ট, ভর্তি বা ডাক্তারের সিরিয়াল ঠিক করে দেবে।",
+    problemPhHospital: "যেমন: আলট্রাসনোগ্রাম করাতে চাই, মাকে ভর্তি করাতে চাই", whenHospital: "কবে দরকার?",
     lead: "ডাক্তারের নম্বর দেওয়া হয় না। আপনার নম্বর দিন — আমাদের টিম আপনাকে ফোন করবে, ডাক্তার বাছতে সাহায্য করবে আর সিরিয়াল করে দেবে।",
     leadGeneral: "কোন ডাক্তার দেখাবেন বুঝতে পারছেন না? সমস্যাটা লিখুন — আমাদের টিম আপনার কাছের ঠিক ডাক্তার খুঁজে আপনাকে ফোন করবে।",
     name: "আপনার নাম", phone: "মোবাইল নম্বর", phoneHint: "এই নম্বরে আমাদের টিম ফোন করবে", problem: "আপনার সমস্যা (না লিখলেও চলবে)", problemPh: "যেমন: ৩ দিন ধরে জ্বর, বুকে ব্যথা",
@@ -37,8 +41,9 @@ const T = {
 
 const initial: RequestState = { status: "idle" };
 
-export default function RequestForm({ lang, doctorId, district, general, className, bare }: { lang: Lang; doctorId?: number; district?: string | null; general?: boolean; className?: string; bare?: boolean }) {
+export default function RequestForm({ lang, doctorId, hospitalId, hospital, district, general, className, bare }: { lang: Lang; doctorId?: number; hospitalId?: number; hospital?: boolean; district?: string | null; general?: boolean; className?: string; bare?: boolean }) {
   const t = T[lang];
+  // hospital = হাসপাতালের পাতা (নমুনা হলে hospitalId থাকে না, শুধু লেখা বদলায়)
   const [state, action, pending] = useActionState(requestDoctor, initial);
   const field = "min-h-12 w-full rounded-btn border border-border bg-surface px-3 text-base outline-none transition placeholder:text-muted focus:border-primary focus:shadow-[0_0_0_3px_var(--color-primary-soft)]";
 
@@ -60,12 +65,13 @@ export default function RequestForm({ lang, doctorId, district, general, classNa
       <div className={cn("flex items-start gap-3", bare && "hidden")}>
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Headset className="h-6 w-6" aria-hidden /></span>
         <div>
-          <h2 className="font-heading text-xl font-bold leading-tight">{general ? t.titleGeneral : t.title}</h2>
-          <p className="mt-1 text-[0.95rem] text-muted">{general ? t.leadGeneral : t.lead}</p>
+          <h2 className="font-heading text-xl font-bold leading-tight">{hospital ? t.titleHospital : general ? t.titleGeneral : t.title}</h2>
+          <p className="mt-1 text-[0.95rem] text-muted">{hospital ? t.leadHospital : general ? t.leadGeneral : t.lead}</p>
         </div>
       </div>
 
       <input type="hidden" name="doctor_id" value={doctorId ?? ""} />
+      <input type="hidden" name="hospital_id" value={hospitalId ?? ""} />
       <input type="hidden" name="district" value={district ?? ""} />
       {/* honeypot */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
@@ -82,10 +88,10 @@ export default function RequestForm({ lang, doctorId, district, general, classNa
         </label>
         <label className="block">
           <span className="mb-1 block font-semibold">{t.problem}</span>
-          <textarea name="problem" defaultValue={state.values?.problem} rows={general ? 3 : 2} maxLength={500} placeholder={t.problemPh} className={cn(field, "py-2.5")} />
+          <textarea name="problem" defaultValue={state.values?.problem} rows={general ? 3 : 2} maxLength={500} placeholder={hospital ? t.problemPhHospital : t.problemPh} className={cn(field, "py-2.5")} />
         </label>
         <fieldset>
-          <legend className="mb-1 font-semibold">{t.when}</legend>
+          <legend className="mb-1 font-semibold">{hospital ? t.whenHospital : t.when}</legend>
           <div className="grid grid-cols-2 gap-2">
             {(["today", "tomorrow", "week", "any"] as const).map((w) => (
               <label key={w} className="relative">

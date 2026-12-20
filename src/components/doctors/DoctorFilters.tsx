@@ -12,16 +12,16 @@ const T = {
   bn: { loc: "আপনার এলাকা", all: "সারা বাংলাদেশ", gender: "ডাক্তার", any: "যেকোনো ডাক্তার", female: "মহিলা ডাক্তার", male: "পুরুষ ডাক্তার", sort: "সাজান", best: "মানানসই আগে", rating: "রেটিং বেশি", exp: "অভিজ্ঞতা বেশি", fee: "ফি কম" },
 };
 
-export type FilterState = { q: string; district: string; specialty: string; gender: string; sort: string };
+export type FilterState = { q: string; district: string; specialty?: string; gender?: string; type?: string; emergency?: string; sort: string };
 
-function usePush(state: FilterState) {
+function usePush(state: FilterState, path = "/doctors") {
   const router = useRouter();
   const [pending, start] = useTransition();
   const push = (patch: Partial<FilterState>) => {
     const next = { ...state, ...patch };
     const sp = new URLSearchParams();
     for (const [k, v] of Object.entries(next)) if (v && !(k === "sort" && v === "best")) sp.set(k, v);
-    start(() => router.push(`/doctors${sp.size ? `?${sp}` : ""}`, { scroll: false }));
+    start(() => router.push(`${path}${sp.size ? `?${sp}` : ""}`, { scroll: false }));
   };
   return { push, pending };
 }
@@ -29,9 +29,9 @@ function usePush(state: FilterState) {
 const selectCls = "min-h-11 w-full cursor-pointer appearance-none rounded-btn border border-border bg-surface py-2 pr-9 text-[0.95rem] font-medium text-text outline-none transition hover:border-primary focus:border-primary";
 
 /* এলাকা বাছাই — কুকিতে মনে রাখে, পরের বার এলে নিজে থেকেই সেই এলাকার ডাক্তার */
-export function LocationPicker({ lang, state }: { lang: Lang; state: FilterState }) {
+export function LocationPicker({ lang, state, path }: { lang: Lang; state: FilterState; path?: string }) {
   const t = T[lang];
-  const { push, pending } = usePush(state);
+  const { push, pending } = usePush(state, path);
   const setLocation = (d: string) => {
     document.cookie = d === "all"
       ? `${LOCATION_COOKIE}=; path=/; max-age=0; samesite=lax`
@@ -56,27 +56,28 @@ export function LocationPicker({ lang, state }: { lang: Lang; state: FilterState
 }
 
 /* ফলাফলের পাশে ছোট দুটি বাছাই: মহিলা/পুরুষ ডাক্তার, সাজানো */
-export function ResultControls({ lang, state }: { lang: Lang; state: FilterState }) {
+// hospital = হাসপাতালের পাতা: লিঙ্গ নেই, সাজানো শুধু "মানানসই" ও "রেটিং"
+export function ResultControls({ lang, state, hospital }: { lang: Lang; state: FilterState; hospital?: boolean }) {
   const t = T[lang];
-  const { push, pending } = usePush(state);
+  const { push, pending } = usePush(state, hospital ? "/hospitals" : "/doctors");
   return (
     <div className={cn("flex gap-2", pending && "opacity-70")}>
-      <label className="relative block">
+      {!hospital && <label className="relative block">
         <span className="sr-only">{t.gender}</span>
-        <select value={state.gender} onChange={(e) => push({ gender: e.target.value })} className={cn(selectCls, "pl-3")}>
+        <select value={state.gender ?? ""} onChange={(e) => push({ gender: e.target.value })} className={cn(selectCls, "pl-3")}>
           <option value="">{t.any}</option>
           <option value="female">{t.female}</option>
           <option value="male">{t.male}</option>
         </select>
         <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
-      </label>
+      </label>}
       <label className="relative block">
         <span className="sr-only">{t.sort}</span>
         <select value={state.sort || "best"} onChange={(e) => push({ sort: e.target.value })} className={cn(selectCls, "pl-3")}>
           <option value="best">{t.best}</option>
           <option value="rating">{t.rating}</option>
-          <option value="experience">{t.exp}</option>
-          <option value="fee">{t.fee}</option>
+          {!hospital && <option value="experience">{t.exp}</option>}
+          {!hospital && <option value="fee">{t.fee}</option>}
         </select>
         <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
       </label>

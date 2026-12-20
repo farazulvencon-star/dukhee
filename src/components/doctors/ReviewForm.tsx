@@ -11,8 +11,8 @@ const T = {
   en: {
     open: "Write a review", title: "Share your experience", lead: "Our team checks every review before it shows.",
     loginTitle: "Log in to write a review", loginText: "So that every review comes from a real patient.", login: "Log in", register: "Create account",
-    rating: "Your rating", stars: ["Very bad", "Bad", "Okay", "Good", "Very good"], comment: "What was your experience? (optional)", commentPh: "For example: listened carefully, explained the medicine well",
-    proof: "Proof of visit (optional)", proofHint: "Photo of prescription, receipt or appointment slip, or a short video. Up to 3 files.",
+    rating: "Your rating", stars: ["Very bad", "Bad", "Okay", "Good", "Very good"], comment: "What was your experience? (optional)", commentPh: "For example: listened carefully, explained the medicine well", commentPhHospital: "For example: clean, staff were helpful, test report came on time",
+    proof: "Proof of visit (optional)", proofHint: "Photo of a prescription, bill, report or serial slip, or a short video. Up to 3 files.",
     add: "Add photo or video", remove: "Remove", private: "Only the Dukhee team sees this. It is never published.",
     send: "Submit review", sending: "Sending…", cancel: "Cancel",
     okTitle: "Thank you!", ok: "Your review will show here after our team checks it.",
@@ -21,15 +21,15 @@ const T = {
       login: "Please log in again.", rating: "Please choose the stars.", comment: "Please write a little more, or leave it empty.",
       fileType: "Only photos (JPG, PNG, WEBP, HEIC) or videos (MP4, MOV, WEBM, 3GP) can be added.",
       fileSize: "File is too big. Photo up to 8 MB, video up to 30 MB, total 40 MB.", fileCount: "You can add up to 3 files.",
-      duplicate: "You already reviewed this doctor recently. Thank you!",
+      duplicate: "You already reviewed this recently. Thank you!",
       busy: "Too many reviews in a short time. Please try later.", server: "Sorry, we couldn’t send it now. Please try again later.",
     },
   },
   bn: {
     open: "রিভিউ লিখুন", title: "আপনার অভিজ্ঞতা জানান", lead: "প্রতিটি রিভিউ আমাদের টিম দেখে তারপর প্রকাশ করে।",
     loginTitle: "রিভিউ দিতে লগ ইন করুন", loginText: "যাতে প্রতিটি রিভিউ আসল রোগীর কাছ থেকে আসে।", login: "লগ ইন", register: "নতুন অ্যাকাউন্ট",
-    rating: "কত তারকা দেবেন", stars: ["খুব খারাপ", "খারাপ", "মোটামুটি", "ভালো", "খুব ভালো"], comment: "আপনার অভিজ্ঞতা কেমন ছিল? (না লিখলেও চলবে)", commentPh: "যেমন: মন দিয়ে কথা শুনেছেন, ওষুধ ভালো করে বুঝিয়ে দিয়েছেন",
-    proof: "ডাক্তার দেখানোর প্রমাণ (না দিলেও চলবে)", proofHint: "প্রেসক্রিপশন, রসিদ বা সিরিয়ালের কাগজের ছবি, অথবা ছোট ভিডিও। সর্বোচ্চ ৩টি।",
+    rating: "কত তারকা দেবেন", stars: ["খুব খারাপ", "খারাপ", "মোটামুটি", "ভালো", "খুব ভালো"], comment: "আপনার অভিজ্ঞতা কেমন ছিল? (না লিখলেও চলবে)", commentPh: "যেমন: মন দিয়ে কথা শুনেছেন, ওষুধ ভালো করে বুঝিয়ে দিয়েছেন", commentPhHospital: "যেমন: পরিষ্কার-পরিচ্ছন্ন, স্টাফরা সাহায্য করেছেন, রিপোর্ট সময়মতো পেয়েছি",
+    proof: "সেবা নেওয়ার প্রমাণ (না দিলেও চলবে)", proofHint: "প্রেসক্রিপশন, বিল, রিপোর্ট বা সিরিয়ালের কাগজের ছবি, অথবা ছোট ভিডিও। সর্বোচ্চ ৩টি।",
     add: "ছবি বা ভিডিও দিন", remove: "সরান", private: "প্রমাণ শুধু দূঃখি টিম দেখবে, কখনো প্রকাশ হবে না।",
     send: "রিভিউ পাঠান", sending: "পাঠানো হচ্ছে…", cancel: "বাতিল",
     okTitle: "ধন্যবাদ!", ok: "আমাদের টিম দেখে নেওয়ার পর আপনার রিভিউ এখানে দেখা যাবে।",
@@ -38,7 +38,7 @@ const T = {
       login: "আবার লগ ইন করুন।", rating: "তারকা বেছে নিন।", comment: "আরেকটু লিখুন, অথবা খালি রাখুন।",
       fileType: "শুধু ছবি (JPG, PNG, WEBP, HEIC) বা ভিডিও (MP4, MOV, WEBM, 3GP) দেওয়া যাবে।",
       fileSize: "ফাইল অনেক বড়। ছবি ৮ MB, ভিডিও ৩০ MB, সব মিলিয়ে ৪০ MB পর্যন্ত।", fileCount: "সর্বোচ্চ ৩টি ফাইল দেওয়া যাবে।",
-      duplicate: "এই ডাক্তারের জন্য সম্প্রতি আপনি রিভিউ দিয়েছেন। ধন্যবাদ!",
+      duplicate: "সম্প্রতি আপনি এখানে রিভিউ দিয়েছেন। ধন্যবাদ!",
       busy: "অল্প সময়ে অনেক রিভিউ এসেছে। পরে আবার চেষ্টা করুন।", server: "দুঃখিত, এখন পাঠানো গেল না। একটু পরে আবার চেষ্টা করুন।",
     },
   },
@@ -50,7 +50,7 @@ const initial: ReviewState = { status: "idle" };
 type Picked = { file: File; url: string | null };
 
 // sample = নমুনা প্রোফাইল: ফর্ম চালানো যায়, কিন্তু সার্ভারে কিছু জমা হয় না
-export default function ReviewForm({ lang, doctorId, sample, loggedIn, back }: { lang: Lang; doctorId: number; sample?: boolean; loggedIn: boolean; back: string }) {
+export default function ReviewForm({ lang, targetId, target = "doctor", sample, loggedIn, back }: { lang: Lang; targetId: number; target?: "doctor" | "hospital"; sample?: boolean; loggedIn: boolean; back: string }) {
   const t = T[lang];
   const [state, action, pending] = useActionState(sample ? sampleAction : submitReview, initial);
   const [open, setOpen] = useState(false);
@@ -133,7 +133,7 @@ export default function ReviewForm({ lang, doctorId, sample, loggedIn, back }: {
     <form action={submit} className="rounded-card border border-border bg-background p-4 sm:p-5" noValidate>
       <h3 className="font-heading text-lg font-semibold">{t.title}</h3>
       <p className="mt-1 text-sm text-muted">{t.lead}</p>
-      <input type="hidden" name="doctor_id" value={doctorId} />
+      <input type="hidden" name={target === "hospital" ? "hospital_id" : "doctor_id"} value={targetId} />
 
       <fieldset className="mt-4">
         <legend className="mb-1 font-medium">{t.rating}</legend>
@@ -153,7 +153,7 @@ export default function ReviewForm({ lang, doctorId, sample, loggedIn, back }: {
 
       <label className="mt-4 block">
         <span className="mb-1 block font-medium">{t.comment}</span>
-        <textarea name="comment" rows={3} maxLength={1000} defaultValue={state.values?.comment} placeholder={t.commentPh} className={cn(field, "py-2")} />
+        <textarea name="comment" rows={3} maxLength={1000} defaultValue={state.values?.comment} placeholder={target === "hospital" ? t.commentPhHospital : t.commentPh} className={cn(field, "py-2")} />
       </label>
 
       <div className="mt-4">
