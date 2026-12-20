@@ -117,3 +117,39 @@ CREATE TABLE health_cards (
   expires_at DATE,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===== 004: লগইন সেশন ও রিভিউয়ের প্রমাণ (বিস্তারিত: migrations/004_auth_and_review_proofs.sql) =====
+CREATE TABLE sessions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  token_hash CHAR(64) NOT NULL UNIQUE,      -- HMAC-SHA256(AUTH_SECRET, কুকির টোকেন)
+  expires_at DATETIME NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE login_attempts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  phone VARCHAR(20) NOT NULL,
+  ok BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE review_proofs (                -- প্রকাশ্য নয়, শুধু অ্যাডমিন
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  review_id INT UNSIGNED NOT NULL,
+  kind ENUM('image','video') NOT NULL,
+  mime VARCHAR(60) NOT NULL,
+  file_name VARCHAR(200) NULL,
+  size_bytes INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE review_proof_chunks (          -- ফাইলের ৫১২KB টুকরো
+  proof_id INT UNSIGNED NOT NULL,
+  seq SMALLINT UNSIGNED NOT NULL,
+  data MEDIUMBLOB NOT NULL,
+  PRIMARY KEY (proof_id, seq),
+  FOREIGN KEY (proof_id) REFERENCES review_proofs(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

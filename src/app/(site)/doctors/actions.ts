@@ -3,6 +3,8 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { db } from "@/lib/db";
 import { isDistrict } from "@/lib/districts";
+import { normalizePhone } from "@/lib/phone";
+import { getCurrentUser } from "@/lib/auth";
 
 /*
  * "Contact through Dukhee": patients never get a doctor's number. They leave a request
@@ -18,12 +20,6 @@ export type RequestState = {
 
 const PREFERRED = new Set(["today", "tomorrow", "week", "any"]);
 
-function normalizePhone(raw: string): string | null {
-  // Bangla digits (০-৯) are fine too
-  const ascii = raw.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
-  const digits = ascii.replace(/[\s\-()]/g, "").replace(/^\+?88/, "");
-  return /^01[3-9]\d{8}$/.test(digits) ? digits : null;
-}
 
 export async function requestDoctor(_prev: RequestState, form: FormData): Promise<RequestState> {
   // honeypot: real people never fill this hidden field
@@ -68,63 +64,112 @@ export async function requestDoctor(_prev: RequestState, form: FormData): Promis
 }
 
 /*
- * রিভিউ জমা: নাম + মোবাইল + তারকা (১–৫) + মতামত। সবসময় 'pending' — টিম অনুমোদন দিলে দেখা যায়।
- * একই নম্বর একই ডাক্তারের জন্য ৩০ দিনে একবার; ১০ মিনিটে সর্বোচ্চ ৩টি রিভিউ।
- * নম্বরটি দিয়ে দূঃখির মাধ্যমে এই ডাক্তারের সিরিয়াল হয়ে থাকলে visited_via_dukhee = 1।
+ * রিভিউ জমা — অবশ্যই লগইন থাকতে হবে (ইউজারের সিদ্ধান্ত)।
+ * তারকা (১–৫) + মতামত + প্রমাণ (ছবি/ভিডিও, ঐচ্ছিক)। সবসময় 'pending' — অ্যাডমিন অনুমোদন দিলে রিভিউ প্রকাশ্য হয়,
+ * কিন্তু প্রমাণ কখনো প্রকাশ্য নয়: review_proofs/chunks-এ থাকে, শুধু অ্যাডমিন দেখবে।
+ * একই অ্যাকাউন্ট একই ডাক্তারে ৩০ দিনে একবার; ১০ মিনিটে ৩টির বেশি নয়।
+ * অ্যাকাউন্টের নম্বরে দূঃখির মাধ্যমে ওই ডাক্তারের সিরিয়াল থাকলে visited_via_dukhee = 1।
  */
 export type ReviewState = {
   status: "idle" | "ok" | "error";
-  error?: "rating" | "name" | "phone" | "comment" | "duplicate" | "busy" | "server";
-  values?: { rating: string; name: string; phone: string; comment: string };
+  error?: "login" | "rating" | "comment" | "fileType" | "fileSize" | "fileCount" | "duplicate" | "busy" | "server";
+  values?: { rating: string; comment: string };
 };
 
-export async function submitReview(_prev: ReviewState, form: FormData): Promise<ReviewState> {
-  if (String(form.get("website") ?? "")) return { status: "ok" };
+const MAX_FILES = 3;
+const MAX_IMAGE = 8 * 1024 * 1024;
+const MAX_VIDEO = 30 * 1024 * 1024;
+const MAX_TOTAL = 40 * 1024 * 1024;
+const CHUNK = 512 * 1024;
 
+// ফাইলের ভেতরের প্রথম বাইট দেখে আসল ধরন চেনা (নাম বা ব্রাউজারের কথায় বিশ্বাস নয়)
+function sniff(b: Buffer): { kind: "image" | "video"; mime: string } | null {
+  if (b.length < 12) return null;
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { kind: "image", mime: "image/jpeg" };
+  if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return { kind: "image", mime: "image/png" };
+  if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") return { kind: "image", mime: "image/webp" };
+  if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return { kind: "video", mime: "video/webm" };
+  if (b.toString("ascii", 4, 8) === "ftyp") {
+    const brand = b.toString("ascii", 8, 12);
+    if (["heic", "heix", "hevc", "heim", "heis", "mif1", "msf1"].includes(brand)) return { kind: "image", mime: "image/heic" };
+    if (brand.startsWith("qt")) return { kind: "video", mime: "video/quicktime" };
+    if (brand.startsWith("3g")) return { kind: "video", mime: "video/3gpp" };
+    return { kind: "video", mime: "video/mp4" };
+  }
+  return null;
+}
+
+export async function submitReview(_prev: ReviewState, form: FormData): Promise<ReviewState> {
   const rating = Number(form.get("rating"));
-  const name = String(form.get("name") ?? "").trim().slice(0, 120);
-  const phone = normalizePhone(String(form.get("phone") ?? ""));
   const comment = String(form.get("comment") ?? "").trim().slice(0, 1000);
   const doctorId = Number(form.get("doctor_id"));
-
-  const values = { rating: String(form.get("rating") ?? ""), name, phone: String(form.get("phone") ?? "").slice(0, 16), comment };
+  const values = { rating: String(form.get("rating") ?? ""), comment };
   const fail = (error: NonNullable<ReviewState["error"]>): ReviewState => ({ status: "error", error, values });
 
+  const user = await getCurrentUser();
+  if (!user) return fail("login");
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return fail("rating");
   if (comment.length > 0 && comment.length < 5) return fail("comment");
-  if (name.length < 2) return fail("name");
-  if (!phone) return fail("phone");
   if (!Number.isInteger(doctorId) || doctorId <= 0) return fail("server");
-  if (!process.env.DB_NAME || !process.env.DB_USER) return fail("server");
 
+  // প্রমাণ ফাইল যাচাই
+  const files = form.getAll("proof").filter((f): f is File => f instanceof File && f.size > 0);
+  if (files.length > MAX_FILES) return fail("fileCount");
+  const proofs: { kind: "image" | "video"; mime: string; name: string; buf: Buffer }[] = [];
+  let total = 0;
+  for (const f of files) {
+    total += f.size;
+    if (total > MAX_TOTAL || f.size > MAX_VIDEO) return fail("fileSize");
+    const buf = Buffer.from(await f.arrayBuffer());
+    const type = sniff(buf);
+    if (!type) return fail("fileType");
+    if (type.kind === "image" && f.size > MAX_IMAGE) return fail("fileSize");
+    proofs.push({ ...type, name: f.name.replace(/[^\p{L}\p{N}._ -]/gu, "").slice(0, 200), buf });
+  }
+
+  const conn = await db.getConnection();
   try {
-    const [d] = await db.query<RowDataPacket[]>("SELECT id FROM doctors WHERE id = ? AND published = 1", [doctorId]);
+    const [d] = await conn.query<RowDataPacket[]>("SELECT id FROM doctors WHERE id = ? AND published = 1", [doctorId]);
     if (!d[0]) return fail("server");
 
-    const [recent] = await db.query<RowDataPacket[]>(
-      "SELECT COUNT(*) AS c FROM reviews WHERE reviewer_phone = ? AND created_at > (NOW() - INTERVAL 10 MINUTE)",
-      [phone],
+    const [recent] = await conn.query<RowDataPacket[]>(
+      "SELECT COUNT(*) AS c FROM reviews WHERE user_id = ? AND created_at > (NOW() - INTERVAL 10 MINUTE)",
+      [user.id],
     );
     if (Number(recent[0]?.c ?? 0) >= 3) return fail("busy");
 
-    const [dup] = await db.query<RowDataPacket[]>(
-      "SELECT id FROM reviews WHERE reviewer_phone = ? AND doctor_id = ? AND status <> 'rejected' AND created_at > (NOW() - INTERVAL 30 DAY) LIMIT 1",
-      [phone, doctorId],
+    const [dup] = await conn.query<RowDataPacket[]>(
+      "SELECT id FROM reviews WHERE user_id = ? AND doctor_id = ? AND status <> 'rejected' AND created_at > (NOW() - INTERVAL 30 DAY) LIMIT 1",
+      [user.id, doctorId],
     );
     if (dup[0]) return fail("duplicate");
 
-    const [visit] = await db.query<RowDataPacket[]>(
+    const [visit] = await conn.query<RowDataPacket[]>(
       "SELECT id FROM doctor_requests WHERE phone = ? AND doctor_id = ? AND status IN ('booked','closed') LIMIT 1",
-      [phone, doctorId],
+      [user.phone, doctorId],
     );
 
-    await db.query<ResultSetHeader>(
-      "INSERT INTO reviews (user_id, reviewer_name, reviewer_phone, doctor_id, rating, comment, visited_via_dukhee, status) VALUES (NULL, ?, ?, ?, ?, ?, ?, 'pending')",
-      [name, phone, doctorId, rating, comment || null, visit[0] ? 1 : 0],
+    await conn.beginTransaction();
+    const [res] = await conn.query<ResultSetHeader>(
+      "INSERT INTO reviews (user_id, reviewer_name, reviewer_phone, doctor_id, rating, comment, visited_via_dukhee, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')",
+      [user.id, user.name, user.phone, doctorId, rating, comment || null, visit[0] ? 1 : 0],
     );
+    for (const p of proofs) {
+      const [pr] = await conn.query<ResultSetHeader>(
+        "INSERT INTO review_proofs (review_id, kind, mime, file_name, size_bytes) VALUES (?, ?, ?, ?, ?)",
+        [res.insertId, p.kind, p.mime, p.name || null, p.buf.length],
+      );
+      for (let i = 0, seq = 0; i < p.buf.length; i += CHUNK, seq++) {
+        await conn.query("INSERT INTO review_proof_chunks (proof_id, seq, data) VALUES (?, ?, ?)", [pr.insertId, seq, p.buf.subarray(i, i + CHUNK)]);
+      }
+    }
+    await conn.commit();
     return { status: "ok" };
   } catch (e) {
+    try { await conn.rollback(); } catch { /* ignore */ }
     console.error("[doctors] review failed:", (e as { code?: string }).code ?? (e as Error).message);
     return fail("server");
+  } finally {
+    conn.release();
   }
 }

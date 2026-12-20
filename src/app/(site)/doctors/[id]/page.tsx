@@ -8,6 +8,7 @@ import RequestForm from "@/components/doctors/RequestForm";
 import ReviewForm from "@/components/doctors/ReviewForm";
 import Stars, { fmtRating } from "@/components/doctors/Stars";
 import { getLang } from "@/lib/lang";
+import { getCurrentUser } from "@/lib/auth";
 import { countPublished, getDoctor, getReviews, similarDoctors, type DoctorFull, type Review } from "@/lib/doctors";
 import { specialtyByName, specialtyLabel } from "@/lib/specialties";
 import { districtLabel } from "@/lib/districts";
@@ -87,6 +88,7 @@ export default async function DoctorPage({ params }: { params: Params }) {
     );
   }
   const { d, sample, reviews, similar } = r;
+  const user = await getCurrentUser();
   const sp = specialtyByName(d.specialty);
   const about = lang === "bn" ? d.about_bn || d.about : d.about || d.about_bn;
   const treats = [...(sp ? (lang === "bn" ? sp.bn[1] : sp.text).split(/,\s*/) : []), ...(d.conditions ? d.conditions.split(/,\s*/) : [])].filter(Boolean);
@@ -165,7 +167,7 @@ export default async function DoctorPage({ params }: { params: Params }) {
             )}
           </section>
 
-          <Reviews lang={lang} reviews={reviews} rating={rating} count={count} doctorId={d.id} sample={sample} />
+          <Reviews lang={lang} reviews={reviews} rating={rating} count={count} doctorId={d.id} sample={sample} loggedIn={!!user} />
         </div>
 
         <aside id="contact" className="space-y-3 lg:sticky lg:top-32 lg:self-start">
@@ -190,7 +192,7 @@ export default async function DoctorPage({ params }: { params: Params }) {
   );
 }
 
-function Reviews({ lang, reviews, rating, count, doctorId, sample }: { lang: Lang; reviews: Review[]; rating: number | null; count: number; doctorId: number; sample: boolean }) {
+function Reviews({ lang, reviews, rating, count, doctorId, sample, loggedIn }: { lang: Lang; reviews: Review[]; rating: number | null; count: number; doctorId: number; sample: boolean; loggedIn: boolean }) {
   const t = T[lang];
   const dist = [5, 4, 3, 2, 1].map((s) => ({ s, n: reviews.filter((r) => r.rating === s).length }));
   const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -246,7 +248,7 @@ function Reviews({ lang, reviews, rating, count, doctorId, sample }: { lang: Lan
       )}
 
       <div className="mt-4">
-        <ReviewForm lang={lang} doctorId={doctorId} sample={sample} />
+        <ReviewForm lang={lang} doctorId={doctorId} sample={sample} loggedIn={loggedIn} back={sample ? `/doctors/sample-${-doctorId}` : `/doctors/${doctorId}`} />
       </div>
     </section>
   );

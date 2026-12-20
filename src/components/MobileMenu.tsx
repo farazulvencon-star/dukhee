@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, LogIn } from "lucide-react";
+import { Menu, X, LogIn, UserRound } from "lucide-react";
 import { mainNav, moreNav, topLinks, isActive, soonLabel } from "@/lib/nav";
 import type { Lang } from "@/lib/i18n";
 
@@ -13,7 +13,7 @@ const T = {
 };
 import { cn } from "@/lib/cn";
 
-export default function MobileMenu({ lang }: { lang: Lang }) {
+export default function MobileMenu({ lang, userName = null }: { lang: Lang; userName?: string | null }) {
   const t = T[lang];
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -67,9 +67,15 @@ export default function MobileMenu({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-            <Link href="/login" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-btn bg-primary font-semibold text-surface hover:bg-primary-hover">
-              <LogIn className="h-5 w-5" aria-hidden /> {t.login}
-            </Link>
+            {userName ? (
+              <Link href="/account" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-btn border border-border font-semibold text-text hover:bg-background">
+                <UserRound className="h-5 w-5 text-primary-ink" aria-hidden /> {userName}
+              </Link>
+            ) : (
+              <Link href="/login" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-btn bg-primary font-semibold text-surface hover:bg-primary-hover">
+                <LogIn className="h-5 w-5" aria-hidden /> {t.login}
+              </Link>
+            )}
           </nav>
         </>
       )}

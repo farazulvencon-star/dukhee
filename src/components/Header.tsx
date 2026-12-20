@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown, MapPin, Phone, Search } from "lucide-react";
+import { ChevronDown, MapPin, Phone, Search, UserRound } from "lucide-react";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import CategoryNav from "./CategoryNav";
@@ -8,6 +8,7 @@ import SearchToggle from "./SearchToggle";
 import { EMERGENCY_TEL } from "@/lib/nav";
 import { divisions } from "@/lib/districts";
 import type { Lang } from "@/lib/i18n";
+import { getCurrentUser } from "@/lib/auth";
 
 const T = {
   en: { search: "Search doctors, hospitals or services", placeholder: "Search doctors or hospitals", placeholderShort: "Find a doctor", go: "Search", skip: "Skip to content", login: "Log In", signup: "Sign up", hotlineLabel: "Emergency hotline — call 999", hotline: "Hotline: ", num: "999", area: "Area", areaPick: "Select area" },
@@ -82,7 +83,8 @@ function Hotline({ lang, className }: { lang: Lang; className?: string }) {
   );
 }
 
-export default function Header({ lang = "en" }: { lang?: Lang }) {
+export default async function Header({ lang = "en" }: { lang?: Lang }) {
+  const user = await getCurrentUser();
   const t = T[lang];
   return (
     <header className="hdr relative z-50 border-b border-border bg-surface md:sticky md:top-0">
@@ -99,12 +101,19 @@ export default function Header({ lang = "en" }: { lang?: Lang }) {
             <SearchToggle lang={lang} />
             <LangSwitch lang={lang} />
             {/* Log In | Sign up — জোড়া বোতাম (sm+) */}
-            <div className="hidden overflow-hidden rounded-btn border border-border sm:flex">
-              <Link href="/login" className="flex min-h-11 items-center whitespace-nowrap px-4 text-[0.95rem] font-semibold text-text hover:bg-background">{t.login}</Link>
-              <Link href="/register" className="flex min-h-11 items-center whitespace-nowrap bg-primary px-4 text-[0.95rem] font-semibold text-surface hover:bg-primary-hover">{t.signup}</Link>
-            </div>
+            {user ? (
+              <Link href="/account" className="hidden min-h-11 max-w-[11rem] items-center gap-2 rounded-btn border border-border px-3 text-[0.95rem] font-semibold text-text hover:bg-background sm:flex">
+                <UserRound className="h-5 w-5 shrink-0 text-primary-ink" aria-hidden />
+                <span className="truncate">{user.name.split(/\s+/)[0]}</span>
+              </Link>
+            ) : (
+              <div className="hidden overflow-hidden rounded-btn border border-border sm:flex">
+                <Link href="/login" className="flex min-h-11 items-center whitespace-nowrap px-4 text-[0.95rem] font-semibold text-text hover:bg-background">{t.login}</Link>
+                <Link href="/register" className="flex min-h-11 items-center whitespace-nowrap bg-primary px-4 text-[0.95rem] font-semibold text-surface hover:bg-primary-hover">{t.signup}</Link>
+              </div>
+            )}
             <Hotline lang={lang} className="hidden sm:flex" />
-            <MobileMenu lang={lang} />
+            <MobileMenu lang={lang} userName={user?.name.split(/\s+/)[0] ?? null} />
           </div>
         </div>
       </div>
