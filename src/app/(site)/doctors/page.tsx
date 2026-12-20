@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { BadgeCheck, CheckCircle2, Headset, MessageSquareHeart, PhoneCall, Search, SearchX, ShieldCheck, Stethoscope, UserRound, WifiOff } from "lucide-react";
+import { Headset, SearchX, WifiOff } from "lucide-react";
 import DoctorSearch from "@/components/doctors/DoctorSearch";
-import DoctorFilters, { type FilterState } from "@/components/doctors/DoctorFilters";
+import { LocationPicker, ResultControls, type FilterState } from "@/components/doctors/DoctorFilters";
 import DoctorCard from "@/components/doctors/DoctorCard";
 import RequestForm from "@/components/doctors/RequestForm";
 import HealthIcon from "@/components/icons/HealthIcon";
@@ -17,44 +17,24 @@ import { num, type Lang } from "@/lib/i18n";
 const T = {
   en: {
     metaTitle: "Find a Doctor", metaDesc: "Find verified specialist doctors near you in Bangladesh. Search by your problem, see qualifications and patient reviews, and book through the Dukhee team.",
-    eyebrow: "Doctors", title: "Find the right doctor", sub: "Write your problem or a specialty. See each doctor’s qualifications and real patient reviews — then our team books the serial for you.",
-    popular: "Common problems",
-    trust: [["BMDC-verified doctors", "We check every doctor’s registration."], ["Approved reviews only", "Reviews are checked before they show."], ["Booking through our team", "Doctors’ numbers stay private — we arrange it for you."]],
-    found: (n: string) => `${n} doctor${n === "1" ? "" : "s"}`, inArea: (d: string) => `in ${d}`, allBd: "across Bangladesh",
-    matched: "Matched to your problem:", widened: (d: string) => `No doctor in ${d} yet for this — showing doctors from other districts.`,
-    noneTitle: "No doctor matches this yet", noneText: "Try another word, clear the filters, or tell our team — we will find a doctor for you.", clear: "Show all doctors",
-    emptyTitle: "Verified doctors are being added", emptyText: "We are checking each doctor’s BMDC registration before listing them. Meanwhile, tell us your problem — our team will find a doctor and call you.",
+    title: "Find a doctor", allSp: "All",
+    found: (n: string) => `${n} doctor${n === "1" ? "" : "s"}`, inArea: (d: string) => `in ${d}`, allBd: "in Bangladesh",
+    matched: "For your problem:", widened: (d: string) => `No doctor in ${d} yet — showing other districts.`,
+    noneTitle: "No doctor found", noneText: "Try another word, or let our team find one for you.", clear: "Show all doctors",
+    sampleNote: "Real doctors are being verified. These are sample cards — not real doctors.",
     errTitle: "The doctor list could not load", errText: "Please try again in a little while. For an emergency, call 999.",
-    how: "How booking works", steps: ["Choose a doctor and press “Get appointment”.", "Leave your name and mobile number.", "Our team calls you and books the serial."],
-    bySpecialty: "Browse by specialty", swipe: "Swipe to see more →",
-    step: (n: string) => `Step ${n}`, private: "Doctors’ numbers stay private — our team books for you",
-    sampleNote: "Meanwhile, the cards below are samples that show how doctors will appear — they are not real doctors.",
-    helpTitle: "Can’t find the right doctor?", helpText: "Write your problem. Our team will find a suitable doctor near you and call you back.",
-    helpPoints: ["A person from the Dukhee team helps you", "We suggest the right specialist for your problem", "Serial booked at a time that suits you"],
+    helpTitle: "Not sure which doctor to see?", helpText: "Tell us your problem — our team will call you.", helpBtn: "Ask our team",
   },
   bn: {
     metaTitle: "ডাক্তার খুঁজুন — বিশেষজ্ঞ ডাক্তারের সিরিয়াল", metaDesc: "আপনার এলাকার যাচাই করা বিশেষজ্ঞ ডাক্তার খুঁজুন। রোগের কথা লিখে খুঁজুন, ডাক্তারের যোগ্যতা ও রোগীদের রিভিউ দেখুন, দূঃখি টিমের মাধ্যমে সিরিয়াল নিন।",
-    eyebrow: "ডাক্তার", title: "ঠিক ডাক্তার খুঁজুন", sub: "আপনার সমস্যা বা ডাক্তারের বিভাগ লিখুন। প্রত্যেক ডাক্তারের যোগ্যতা আর রোগীদের সত্যিকারের রিভিউ দেখুন — তারপর আমাদের টিম আপনার সিরিয়াল করে দেবে।",
-    popular: "যেসব সমস্যা বেশি হয়",
-    trust: [["BMDC যাচাই করা ডাক্তার", "প্রত্যেক ডাক্তারের নিবন্ধন আমরা দেখে নিই।"], ["শুধু অনুমোদিত রিভিউ", "রিভিউ দেখে তারপর প্রকাশ করা হয়।"], ["সিরিয়াল আমাদের টিমের মাধ্যমে", "ডাক্তারের নম্বর গোপন থাকে — আমরা ব্যবস্থা করে দিই।"]],
-    found: (n: string) => `${n} জন ডাক্তার`, inArea: (d: string) => `${d}-এ`, allBd: "সারা বাংলাদেশে",
-    matched: "আপনার সমস্যার সাথে মিলেছে:", widened: (d: string) => `${d}-এ এই সমস্যার ডাক্তার এখনো নেই — অন্য জেলার ডাক্তার দেখানো হচ্ছে।`,
-    noneTitle: "এর সাথে মেলে এমন ডাক্তার এখনো নেই", noneText: "অন্য শব্দ লিখে দেখুন, ফিল্টার মুছে দিন, অথবা আমাদের টিমকে জানান — আমরা ডাক্তার খুঁজে দেব।", clear: "সব ডাক্তার দেখুন",
-    emptyTitle: "যাচাই করা ডাক্তার যুক্ত হচ্ছেন", emptyText: "তালিকায় তোলার আগে প্রত্যেক ডাক্তারের BMDC নিবন্ধন আমরা যাচাই করছি। এর মধ্যে আপনার সমস্যাটা জানান — আমাদের টিম ডাক্তার খুঁজে আপনাকে ফোন করবে।",
+    title: "ডাক্তার খুঁজুন", allSp: "সব",
+    found: (n: string) => `${n} জন ডাক্তার`, inArea: (d: string) => `${d}-এ`, allBd: "সারা দেশে",
+    matched: "আপনার সমস্যার জন্য:", widened: (d: string) => `${d}-এ এখনো ডাক্তার নেই — অন্য জেলার ডাক্তার দেখানো হচ্ছে।`,
+    noneTitle: "কোনো ডাক্তার পাওয়া যায়নি", noneText: "অন্য শব্দ লিখে দেখুন, অথবা আমাদের টিমকে বলুন — আমরা খুঁজে দেব।", clear: "সব ডাক্তার দেখুন",
+    sampleNote: "আসল ডাক্তারদের যাচাই চলছে। এগুলো নমুনা কার্ড — আসল ডাক্তার নন।",
     errTitle: "ডাক্তারের তালিকা আনা গেল না", errText: "একটু পরে আবার চেষ্টা করুন। জরুরি হলে ৯৯৯-এ ফোন করুন।",
-    how: "সিরিয়াল যেভাবে হয়", steps: ["ডাক্তার বেছে “সিরিয়াল নিন” চাপুন।", "আপনার নাম আর মোবাইল নম্বর দিন।", "আমাদের টিম ফোন করে সিরিয়াল করে দেবে।"],
-    bySpecialty: "বিভাগ দেখে খুঁজুন", swipe: "আরও দেখতে পাশে টানুন →",
-    step: (n: string) => `ধাপ ${n}`, private: "ডাক্তারের নম্বর গোপন থাকে — সিরিয়াল করে দেয় আমাদের টিম",
-    sampleNote: "ততদিন নিচের কার্ডগুলো নমুনা — ডাক্তার কেমন দেখাবে তা বোঝানোর জন্য। এরা আসল ডাক্তার নন।",
-    helpTitle: "ঠিক ডাক্তার খুঁজে পাচ্ছেন না?", helpText: "আপনার সমস্যাটা লিখুন। আমাদের টিম আপনার কাছের মানানসই ডাক্তার খুঁজে আপনাকে ফোন করবে।",
-    helpPoints: ["দূঃখি টিমের একজন মানুষ আপনাকে সাহায্য করবে", "সমস্যা শুনে ঠিক বিশেষজ্ঞ বলে দিই", "আপনার সুবিধার সময়ে সিরিয়াল"],
+    helpTitle: "কোন ডাক্তার দেখাবেন বুঝতে পারছেন না?", helpText: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করবে।", helpBtn: "টিমকে জানান",
   },
-};
-
-// common problems → smart search (the words people type)
-const POPULAR: Record<Lang, string[]> = {
-  en: ["Fever", "Chest pain", "Child fever", "Pregnancy", "Diabetes", "Gastric", "Skin allergy", "Toothache", "Back pain", "Eye problem"],
-  bn: ["জ্বর", "বুকে ব্যথা", "বাচ্চার জ্বর", "গর্ভকালীন", "ডায়াবেটিস", "গ্যাস্ট্রিক", "চুলকানি", "দাঁতে ব্যথা", "কোমর ব্যথা", "চোখের সমস্যা"],
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -93,154 +73,92 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
   const place = district ? districtLabel(district, lang) : null;
 
   const samples = res.ok && res.totalPublished === 0;
-  const searching = Boolean(q || specialty);
+  const pill = (on: boolean) => `inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] font-semibold transition ${on ? "border-primary bg-primary text-surface" : "border-border bg-surface text-text hover:border-primary"}`;
 
   return (
-    <div className="pb-16">
-      {/* Hero: compact so the doctor cards come up quickly */}
-      <section data-no-reveal className="mx-auto max-w-6xl px-4 pt-4 sm:pt-6">
-        <div className="relative overflow-hidden rounded-[20px] bg-primary-soft px-4 py-5 sm:px-8 sm:py-7">
-          <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-surface opacity-50" />
-          <div className="relative">
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
-              <h1 className="text-[1.75rem] font-extrabold leading-tight sm:text-4xl">{t.title}</h1>
-              <p className="hidden items-center gap-1.5 text-sm font-semibold text-primary-ink sm:flex"><ShieldCheck className="h-4 w-4" aria-hidden /> {t.private}</p>
-            </div>
-            {!searching && <p className="mt-2 hidden max-w-2xl text-lg text-muted sm:block">{t.sub}</p>}
-            <div className="mt-4 max-w-3xl">
-              <DoctorSearch key={q} lang={lang} q={q} keep={keep} />
-            </div>
-            <div className="no-scrollbar -mx-4 mt-3 flex items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-              <span className="mr-1 shrink-0 text-sm font-semibold text-muted">{t.popular}:</span>
-              {POPULAR[lang].map((p) => (
-                <Link key={p} href={`/doctors?q=${encodeURIComponent(p)}`} className={`inline-flex min-h-9 shrink-0 items-center rounded-full px-3.5 text-[0.95rem] font-medium shadow-soft transition hover:bg-primary hover:text-surface ${p === q ? "bg-primary text-surface" : "bg-surface text-text"}`}>
-                  {p}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:pt-10">
+      <h1 className="text-[1.75rem] font-extrabold sm:text-4xl">{t.title}</h1>
 
-      {/* Browse by specialty (only before a search) */}
-      {!q && (
-        <section data-no-reveal className="mx-auto mt-5 max-w-6xl px-4">
-          <h2 className="sr-only">{t.bySpecialty}</h2>
-          <ul className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-            {specialties.map((s) => {
-              const active = specialty === s.name;
-              return (
-                <li key={s.name} className="snap-start">
-                  <Link
-                    href={active ? "/doctors" : `/doctors?specialty=${encodeURIComponent(s.name)}`}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border py-1 pl-1 pr-4 text-[0.95rem] font-semibold transition ${active ? "border-primary bg-primary text-surface" : "border-border bg-surface hover:border-primary"}`}
-                  >
-                    <span className={`grid h-9 w-9 place-items-center rounded-full ${active ? "bg-surface text-primary-ink" : "bg-primary-soft text-primary-ink"}`}>
-                      <HealthIcon name={s.icon} className="h-5 w-5" />
-                    </span>
-                    {lang === "bn" ? s.bn[0] : s.name}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
-      <div className="mx-auto mt-4 max-w-6xl px-4">
-        <DoctorFilters lang={lang} state={state} />
+      {/* search + area */}
+      <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_15rem]">
+        <DoctorSearch key={q} lang={lang} q={q} keep={keep} />
+        <LocationPicker lang={lang} state={state} />
       </div>
 
-      {/* Results */}
-      <section data-no-reveal aria-live="polite" className="mx-auto mt-5 max-w-6xl px-4">
+      {/* specialty pills */}
+      <nav aria-label={lang === "bn" ? "বিভাগ" : "Specialty"} className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <Link href="/doctors" className={pill(!specialty && !q)}>{t.allSp}</Link>
+        {specialties.map((s) => {
+          const on = specialty === s.name;
+          return (
+            <Link key={s.name} href={on ? "/doctors" : `/doctors?specialty=${encodeURIComponent(s.name)}`} aria-current={on ? "page" : undefined} className={pill(on)}>
+              <HealthIcon name={s.icon} className={`h-5 w-5 ${on ? "" : "text-primary-ink"}`} />
+              {lang === "bn" ? s.bn[0] : s.name}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* results */}
+      <section data-no-reveal aria-live="polite" className="mt-6">
         {!res.ok ? (
-          <StateBox icon={<WifiOff className="h-8 w-8" aria-hidden />} title={t.errTitle} text={t.errText} />
-        ) : samples ? (
-          <>
-            <p className="mb-4 flex items-start gap-2 rounded-card border border-dashed border-primary bg-surface px-4 py-3 text-[0.95rem]">
-              <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-primary-ink" aria-hidden />
-              <span><span className="font-semibold">{t.emptyTitle}.</span> <span className="text-muted">{t.sampleNote}</span></span>
-            </p>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {sampleDoctors.map((d) => (
-                <li key={d.id} className="flex"><DoctorCard d={d} lang={lang} sample={d} /></li>
-              ))}
-            </ul>
-          </>
+          <StateBox icon={<WifiOff className="h-7 w-7" aria-hidden />} title={t.errTitle} text={t.errText} />
         ) : (
           <>
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-heading text-xl font-bold sm:text-2xl">
-                {t.found(num(lang, res.doctors.length))} <span className="font-normal text-muted">{widened || !place ? t.allBd : t.inArea(place)}</span>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-heading text-lg font-bold">
+                {samples ? t.found(num(lang, sampleDoctors.length)) : t.found(num(lang, res.doctors.length))}{" "}
+                <span className="font-normal text-muted">{widened || !place ? t.allBd : t.inArea(place)}</span>
               </h2>
+              <ResultControls lang={lang} state={state} />
             </div>
-            {res.matched.length > 0 && !specialty && (
-              <p className="mb-4 flex flex-wrap items-center gap-2 rounded-card bg-primary-soft px-4 py-3 text-[0.95rem]">
-                <span className="font-semibold text-primary-ink">{t.matched}</span>
+
+            {samples && <p className="mb-3 text-sm text-muted">{t.sampleNote}</p>}
+            {!samples && res.matched.length > 0 && !specialty && (
+              <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem]">
+                <span className="text-muted">{t.matched}</span>
                 {res.matched.map((m) => (
-                  <Link key={m.name} href={`/doctors?specialty=${encodeURIComponent(m.name)}`} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface px-3 font-semibold text-text hover:text-primary-ink">
-                    <HealthIcon name={m.icon} className="h-5 w-5 text-primary-ink" /> {lang === "bn" ? m.title.bn : m.title.en}
+                  <Link key={m.name} href={`/doctors?specialty=${encodeURIComponent(m.name)}`} className="font-semibold text-primary-ink underline-offset-4 hover:underline">
+                    {lang === "bn" ? m.title.bn : m.title.en}
                   </Link>
                 ))}
               </p>
             )}
-            {widened && place && <p className="mb-4 rounded-card border border-border bg-surface px-4 py-3 text-[0.95rem] text-muted">{t.widened(place)}</p>}
-            {res.doctors.length === 0 ? (
-              <StateBox icon={<SearchX className="h-8 w-8" aria-hidden />} title={t.noneTitle} text={t.noneText}>
-                <Link href="/doctors?district=all" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary-soft px-5 font-semibold text-primary-ink hover:bg-primary hover:text-surface">{t.clear}</Link>
+            {widened && place && <p className="mb-3 text-sm text-muted">{t.widened(place)}</p>}
+
+            {samples ? (
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {sampleDoctors.map((d) => <li key={d.id} className="flex min-w-0"><DoctorCard d={d} lang={lang} sample={d} /></li>)}
+              </ul>
+            ) : res.doctors.length === 0 ? (
+              <StateBox icon={<SearchX className="h-7 w-7" aria-hidden />} title={t.noneTitle} text={t.noneText}>
+                <Link href="/doctors?district=all" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-border px-5 font-semibold text-primary-ink hover:border-primary">{t.clear}</Link>
               </StateBox>
             ) : (
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {res.doctors.map((d) => (
-                  <li key={d.id} className="flex"><DoctorCard d={d} lang={lang} near={district} /></li>
-                ))}
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {res.doctors.map((d) => <li key={d.id} className="flex min-w-0"><DoctorCard d={d} lang={lang} near={district} /></li>)}
               </ul>
             )}
           </>
         )}
       </section>
 
-      {/* Help band: tell our team */}
+      {/* help: one quiet line, form opens on tap */}
       {res.ok && (
-        <section data-no-reveal className="mx-auto mt-10 max-w-6xl px-4">
-          <div className="grid gap-6 rounded-[20px] bg-primary-soft p-4 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-            <div>
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-surface text-primary-ink"><Headset className="h-7 w-7" aria-hidden /></span>
-              <h2 className="mt-4 font-heading text-2xl font-bold sm:text-3xl">{t.helpTitle}</h2>
-              <p className="mt-2 max-w-md text-lg text-muted">{t.helpText}</p>
-              <h3 className="mt-6 font-heading text-lg font-bold">{t.how}</h3>
-              <ol className="mt-3 space-y-3">
-                {t.steps.map((st, i) => {
-                  const Icon = [Search, UserRound, PhoneCall][i];
-                  return (
-                    <li key={st} className="flex items-start gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-surface"><Icon className="h-5 w-5" aria-hidden /></span>
-                      <span className="pt-0.5">
-                        <span className="block text-xs font-bold uppercase tracking-wide text-primary-ink">{t.step(num(lang, i + 1))}</span>
-                        <span className="block font-medium">{st}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-            <RequestForm lang={lang} general district={district} />
+        <details className="group mt-8 rounded-card border border-border bg-surface">
+          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Headset className="h-5 w-5" aria-hidden /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{t.helpTitle}</span>
+              <span className="block text-sm text-muted">{t.helpText}</span>
+            </span>
+            <span className="inline-flex min-h-11 items-center rounded-full border border-primary px-5 font-semibold text-primary-ink group-open:hidden">{t.helpBtn}</span>
+          </summary>
+          <div className="border-t border-border p-4 sm:p-5">
+            <RequestForm lang={lang} general bare district={district} className="max-w-xl" />
           </div>
-        </section>
+        </details>
       )}
-
-      <ul className="mx-auto mt-6 grid max-w-6xl gap-3 px-4 sm:grid-cols-3">
-        {t.trust.map(([h, d], i) => {
-          const Icon = [BadgeCheck, MessageSquareHeart, Headset][i];
-          return (
-            <li key={h} className="flex items-center gap-3 rounded-card border border-border bg-surface px-4 py-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Icon className="h-5 w-5" aria-hidden /></span>
-              <span><span className="block font-semibold leading-tight">{h}</span><span className="block text-sm text-muted">{d}</span></span>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }

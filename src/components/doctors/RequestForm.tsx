@@ -37,7 +37,7 @@ const T = {
 
 const initial: RequestState = { status: "idle" };
 
-export default function RequestForm({ lang, doctorId, district, general, className }: { lang: Lang; doctorId?: number; district?: string | null; general?: boolean; className?: string }) {
+export default function RequestForm({ lang, doctorId, district, general, className, bare }: { lang: Lang; doctorId?: number; district?: string | null; general?: boolean; className?: string; bare?: boolean }) {
   const t = T[lang];
   const [state, action, pending] = useActionState(requestDoctor, initial);
   const field = "min-h-12 w-full rounded-btn border border-border bg-surface px-3 text-base outline-none transition placeholder:text-muted focus:border-primary focus:shadow-[0_0_0_3px_var(--color-primary-soft)]";
@@ -56,8 +56,8 @@ export default function RequestForm({ lang, doctorId, district, general, classNa
   const err = state.status === "error" ? { name: t.errName, phone: t.errPhone, busy: t.errBusy, server: t.errServer }[state.error ?? "server"] : null;
 
   return (
-    <form action={action} className={cn("rounded-card border border-border bg-surface p-5 shadow-soft sm:p-6", className)} noValidate>
-      <div className="flex items-start gap-3">
+    <form action={action} className={cn(!bare && "rounded-card border border-border bg-surface p-5 shadow-soft sm:p-6", className)} noValidate>
+      <div className={cn("flex items-start gap-3", bare && "hidden")}>
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Headset className="h-6 w-6" aria-hidden /></span>
         <div>
           <h2 className="font-heading text-xl font-bold leading-tight">{general ? t.titleGeneral : t.title}</h2>

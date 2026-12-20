@@ -2,15 +2,15 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import HealthIcon from "../icons/HealthIcon";
 import { matchSpecialties } from "@/lib/specialties";
 import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
-  en: { label: "Search doctor, specialty or your problem", ph: "Try “chest pain”, “child fever” or a doctor’s name", go: "Search", for: "Doctors for", all: (q: string) => `Search everything for “${q}”`, hint: "You can write your problem in English or Bangla." },
-  bn: { label: "ডাক্তার, বিভাগ বা আপনার সমস্যা লিখুন", ph: "যেমন “বুকে ব্যথা”, “বাচ্চার জ্বর” বা ডাক্তারের নাম", go: "খুঁজুন", for: "যাঁদের দেখাবেন", all: (q: string) => `“${q}” — সব ফলাফল দেখুন`, hint: "সমস্যার কথা বাংলা বা ইংরেজি যেকোনোভাবে লিখতে পারেন।" },
+  en: { label: "Search doctor, specialty or your problem", ph: "Your problem, specialty or doctor’s name", go: "Search", for: "Doctors for", all: (q: string) => `Search everything for “${q}”`, hint: "You can write your problem in English or Bangla." },
+  bn: { label: "ডাক্তার, বিভাগ বা আপনার সমস্যা লিখুন", ph: "রোগের কথা, বিভাগ বা ডাক্তারের নাম", go: "খুঁজুন", for: "যাঁদের দেখাবেন", all: (q: string) => `“${q}” — সব ফলাফল দেখুন`, hint: "সমস্যার কথা বাংলা বা ইংরেজি যেকোনোভাবে লিখতে পারেন।" },
 };
 
 /*
@@ -48,7 +48,7 @@ export default function DoctorSearch({ lang, q = "", keep }: { lang: Lang; q?: s
       className="relative"
     >
       <label htmlFor="doctor-q" className="sr-only">{t.label}</label>
-      <div className="flex items-center gap-2 rounded-card border-2 border-border bg-surface pl-4 shadow-soft transition focus-within:border-primary focus-within:shadow-[0_0_0_4px_var(--color-primary-soft)]">
+      <div className="flex items-center gap-2 rounded-card border border-border bg-surface pl-4 shadow-soft transition focus-within:border-primary focus-within:shadow-[0_0_0_4px_var(--color-primary-soft)]">
         <Search className="h-5 w-5 shrink-0 text-primary-ink" aria-hidden />
         <input
           ref={inputRef}
@@ -108,7 +108,6 @@ export default function DoctorSearch({ lang, q = "", keep }: { lang: Lang; q?: s
           ))}
         </ul>
       )}
-      <p className="mt-2 flex items-center gap-1.5 text-sm text-muted"><Sparkles className="h-4 w-4 text-primary-ink" aria-hidden /> {t.hint}</p>
     </form>
   );
 }
