@@ -70,16 +70,21 @@ CREATE TABLE doctor_requests (
 
 CREATE TABLE reviews (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  user_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NULL,                 -- 003: লগইন ছাড়া রিভিউয়ে NULL
+  reviewer_name VARCHAR(120) NULL,           -- 003
+  reviewer_phone VARCHAR(20) NULL,           -- 003: কখনো দেখানো হয় না
   doctor_id INT UNSIGNED,
   hospital_id INT UNSIGNED,
   rating TINYINT UNSIGNED NOT NULL CHECK (rating BETWEEN 1 AND 5),
   comment TEXT,
+  visited_via_dukhee BOOLEAN NOT NULL DEFAULT FALSE, -- 003
   status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE,
-  FOREIGN KEY (hospital_id) REFERENCES hospitals(id) ON DELETE CASCADE
+  FOREIGN KEY (hospital_id) REFERENCES hospitals(id) ON DELETE CASCADE,
+  INDEX idx_reviews_doctor_status (doctor_id, status),
+  INDEX idx_reviews_phone (reviewer_phone, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE appointments (

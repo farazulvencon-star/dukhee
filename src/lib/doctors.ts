@@ -36,7 +36,7 @@ export type DoctorFull = DoctorCardData & {
   conditions: string | null;
 };
 
-export type Review = { id: number; rating: number; comment: string | null; created_at: string; author: string };
+export type Review = { id: number; rating: number; comment: string | null; created_at: string; author: string; visited: boolean };
 
 export type SearchInput = {
   q?: string;
@@ -157,8 +157,8 @@ export async function getReviews(doctorId: number): Promise<Review[]> {
   if (!dbReady()) return [];
   try {
     const [rows] = await db.query<RowDataPacket[]>(
-      `SELECT rv.id, rv.rating, rv.comment, rv.created_at, u.name
-       FROM reviews rv JOIN users u ON u.id = rv.user_id
+      `SELECT rv.id, rv.rating, rv.comment, rv.created_at, rv.visited_via_dukhee, COALESCE(u.name, rv.reviewer_name) AS name
+       FROM reviews rv LEFT JOIN users u ON u.id = rv.user_id
        WHERE rv.doctor_id = ? AND rv.status = 'approved'
        ORDER BY rv.created_at DESC LIMIT 50`,
       [doctorId],
@@ -166,7 +166,7 @@ export async function getReviews(doctorId: number): Promise<Review[]> {
     return rows.map((r) => {
       const parts = String(r.name ?? "").trim().split(/\s+/);
       const author = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0] || "Patient";
-      return { id: Number(r.id), rating: Number(r.rating), comment: r.comment ?? null, created_at: new Date(r.created_at).toISOString(), author };
+      return { id: Number(r.id), rating: Number(r.rating), comment: r.comment ?? null, created_at: new Date(r.created_at).toISOString(), author, visited: Boolean(r.visited_via_dukhee) };
     });
   } catch {
     return [];
@@ -185,5 +185,16 @@ export async function similarDoctors(d: DoctorCardData, limit = 3): Promise<Doct
     return rows.map(toCard);
   } catch {
     return [];
+  }
+}
+
+/** প্রকাশিত ডাক্তারের সংখ্যা (নমুনা প্রোফাইল শুধু তখনই খোলে যখন এটা ০) */
+export async function countPublished(): Promise<number | null> {
+  if (!dbReady()) return null;
+  try {
+    const [r] = await db.query<RowDataPacket[]>("SELECT COUNT(*) AS c FROM doctors WHERE published = 1");
+    return Number(r[0]?.c ?? 0);
+  } catch {
+    return null;
   }
 }

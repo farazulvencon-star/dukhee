@@ -21,27 +21,27 @@ export type SampleExtras = { designation_bn: string; hospital_bn: string; area_b
 
 /*
  * সহজ ডাক্তার কার্ড: ছবি, নাম, বিভাগ, ডিগ্রি; এক লাইনে রেটিং · অভিজ্ঞতা; এলাকা; নিচে ফি আর "সিরিয়াল নিন"।
- * পুরো কার্ডে চাপলে প্রোফাইল। কোনো ফোন নম্বর নয়। sample = নমুনা কার্ড: "নমুনা" ব্যাজ, কোনো লিংক নেই।
+ * পুরো কার্ডে চাপলে প্রোফাইল। কোনো ফোন নম্বর নয়। sample = নমুনা কার্ড: "নমুনা" ব্যাজ, লিংক যায় নমুনা প্রোফাইলে।
  */
 export default function DoctorCard({ d, lang, near, sample }: { d: DoctorCardData; lang: Lang; near?: string | null; sample?: SampleExtras }) {
   const t = DT[lang];
   const bn = lang === "bn";
   const sp = specialtyByName(d.specialty);
-  const href = `/doctors/${d.id}`;
+  const href = sample ? `/doctors/sample-${-d.id}` : `/doctors/${d.id}`;
   const hospital = sample && bn ? sample.hospital_bn : d.hospital;
   const area = sample && bn ? sample.area_bn : d.area;
   const place = [area, districtLabel(d.district, lang)].filter(Boolean).join(", ");
   const name = doctorName(d, lang);
 
   return (
-    <article className={cn("group relative flex w-full min-w-0 flex-col rounded-card border border-border bg-surface p-4 transition", !sample && "hover:border-primary hover:shadow-lift")}>
+    <article className={cn("group relative flex w-full min-w-0 flex-col rounded-card border border-border bg-surface p-4 transition hover:border-primary hover:shadow-lift")}>
       {sample && <span className="absolute right-3 top-3 rounded-full bg-background px-2 py-0.5 text-xs font-semibold text-muted">{t.sample}</span>}
 
       <div className="flex gap-3.5">
         <DoctorAvatar name={d.name} photo={d.photo} size="sm" />
         <div className={cn("min-w-0 flex-1", sample && "pr-12")}>
           <h3 className="flex items-center gap-1 font-heading text-[1.05rem] font-semibold leading-tight">
-            {sample ? <span className="truncate">{name}</span> : <Link href={href} className="truncate after:absolute after:inset-0 after:rounded-card group-hover:text-primary-ink">{name}</Link>}
+            <Link href={href} className="truncate after:absolute after:inset-0 after:rounded-card group-hover:text-primary-ink">{name}</Link>
             {d.verified && <BadgeCheck className="h-4 w-4 shrink-0 text-primary-ink" aria-label={t.verified} />}
           </h3>
           <p className="mt-0.5 font-medium text-primary-ink">{sp ? (bn ? sp.title.bn : sp.title.en) : specialtyLabel(d.specialty, lang)}</p>
@@ -65,11 +65,7 @@ export default function DoctorCard({ d, lang, near, sample }: { d: DoctorCardDat
 
       <div className="mt-4 flex items-center justify-between gap-3">
         <p className="text-sm text-muted">{t.fee} <span className="font-heading text-base font-semibold text-text">{d.fee != null ? taka(lang, d.fee) : t.feeAsk}</span></p>
-        {sample ? (
-          <span className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-medium text-surface">{t.book}</span>
-        ) : (
-          <Link href={`${href}#contact`} className="relative z-10 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-medium text-surface transition hover:bg-primary-hover">{t.book}</Link>
-        )}
+        <Link href={`${href}#contact`} className="relative z-10 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-medium text-surface transition hover:bg-primary-hover">{t.book}</Link>
       </div>
     </article>
   );

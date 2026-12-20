@@ -46,3 +46,34 @@ export function filterSamples(opts: { q: string; matched: string[]; specialty: s
   else if (opts.matched.length) list = [...list].sort((a, b) => opts.matched.indexOf(a.specialty) - opts.matched.indexOf(b.specialty));
   return { list, widened };
 }
+
+/* ---------- নমুনা প্রোফাইল (/doctors/sample-1 …) ---------- */
+
+export const sampleSlug = (d: { id: number }) => `sample-${-d.id}`;
+export const sampleBySlug = (slug: string) => {
+  const m = /^sample-(\d{1,2})$/.exec(slug);
+  return m ? sampleDoctors.find((d) => d.id === -Number(m[1])) ?? null : null;
+};
+
+export const sampleProfile = {
+  visiting: { en: "Sat–Thu, 5 pm – 9 pm", bn: "শনি–বৃহস্পতি, বিকাল ৫টা – রাত ৯টা" },
+  about: {
+    en: "This is a sample profile. It shows how a real doctor’s page will look — qualifications, chamber, visiting time and patient reviews.",
+    bn: "এটা একটা নমুনা প্রোফাইল। আসল ডাক্তারের পাতা কেমন হবে — যোগ্যতা, চেম্বার, রোগী দেখার সময় আর রোগীদের রিভিউ — তা বোঝানোর জন্য।",
+  },
+};
+
+// নমুনা রিভিউ — স্পষ্ট "নমুনা" লেখা থাকে, কোনো আসল রোগীর নয়
+const SAMPLE_REVIEWS = [
+  { rating: 5, en: "Listened to me carefully and explained everything simply. The Dukhee team booked the serial on the same day.", bn: "মন দিয়ে কথা শুনেছেন, সব সহজ করে বুঝিয়ে দিয়েছেন। দূঃখি টিম সেদিনই সিরিয়াল করে দিয়েছে।" },
+  { rating: 4, en: "Good doctor. I had to wait a little at the chamber, but the treatment helped.", bn: "ভালো ডাক্তার। চেম্বারে একটু অপেক্ষা করতে হয়েছে, তবে চিকিৎসায় উপকার পেয়েছি।" },
+  { rating: 5, en: "Wrote only the medicines I needed and told me what to eat. Very kind.", bn: "যতটুকু দরকার ততটুকুই ওষুধ দিয়েছেন, কী খেতে হবে বলে দিয়েছেন। খুব ভালো ব্যবহার।" },
+];
+export function sampleReviews(lang: "en" | "bn") {
+  return SAMPLE_REVIEWS.map((r, i) => ({
+    id: -(i + 1), rating: r.rating, comment: r[lang], author: lang === "bn" ? "নমুনা রোগী" : "Sample patient", visited: i === 0,
+    created_at: new Date(Date.UTC(2026, 10, 20 - i * 9)).toISOString(),
+  }));
+}
+// নমুনা কার্ডের রেটিং নমুনা রিভিউ থেকেই (৩টি, গড় ৪.৭) — কার্ড আর প্রোফাইলে একই সংখ্যা
+for (const d of sampleDoctors) { d.reviews = SAMPLE_REVIEWS.length; d.rating = SAMPLE_REVIEWS.reduce((a, r) => a + r.rating, 0) / SAMPLE_REVIEWS.length; }
