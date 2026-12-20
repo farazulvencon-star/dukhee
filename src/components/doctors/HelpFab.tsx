@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Headset, X } from "lucide-react";
+import { Headset, PhoneCall, X } from "lucide-react";
 import RequestForm from "./RequestForm";
 import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
-  en: { btn: "Ask our team", title: "Not sure which doctor to see?", text: "Tell us your problem — our team will call you.", close: "Close" },
-  bn: { btn: "টিমকে জানান", title: "কোন ডাক্তার দেখাবেন বুঝতে পারছেন না?", text: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করবে।", close: "বন্ধ করুন" },
+  en: { kicker: "Not sure which doctor?", main: "We’ll call you", short: "Help by phone", tip: "Tell us your problem — our team will call you and find the right doctor.", tipClose: "Hide", btn: "Ask our team", title: "Not sure which doctor to see?", text: "Tell us your problem — our team will call you.", close: "Close" },
+  bn: { kicker: "কোন ডাক্তার দেখাবেন?", main: "আমরা ফোন করব", short: "ফোনে সাহায্য", tip: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করে ঠিক ডাক্তার খুঁজে দেবে।", tipClose: "লুকান", btn: "টিমকে জানান", title: "কোন ডাক্তার দেখাবেন বুঝতে পারছেন না?", text: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করবে।", close: "বন্ধ করুন" },
 };
 
 /*
@@ -22,6 +22,16 @@ export default function HelpFab({ lang, district }: { lang: Lang; district?: str
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // একবার (প্রতি সেশনে) ছোট বুদবুদে বলে দেয় বোতামটা কী করে — ৪ সেকেন্ড পরে আসে, ৯ সেকেন্ডে চলে যায়
+  const [tip, setTip] = useState(false);
+  useEffect(() => {
+    if (sessionStorage.getItem("dk-help-tip")) return;
+    const a = setTimeout(() => { setTip(true); sessionStorage.setItem("dk-help-tip", "1"); }, 4000);
+    const b = setTimeout(() => setTip(false), 13000);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, []);
+  useEffect(() => { if (open) setTip(false); }, [open]);
+
   // মোবাইলে নিচে স্ক্রল করার সময় লুকায় (কার্ডের বোতাম ঢাকে না), উপরে স্ক্রল করলে বা থামলে আবার দেখায়
   const [tucked, setTucked] = useState(false);
   useEffect(() => {
@@ -76,21 +86,41 @@ export default function HelpFab({ lang, district }: { lang: Lang; district?: str
         {open && <RequestForm lang={lang} general bare district={district} className="mt-1" />}
       </div>
 
+      {/* tip bubble */}
+      {tip && !open && !tucked && (
+        <div role="status" className="fixed right-3 z-40 w-[15.5rem] animate-fade-up rounded-card border border-border bg-surface p-3 pr-9 text-[0.95rem] shadow-lift bottom-[calc(9rem+env(safe-area-inset-bottom))] md:bottom-[5.75rem] md:right-6">
+          {t.tip}
+          <button type="button" onClick={() => setTip(false)} aria-label={t.tipClose} className="absolute right-0 top-0 grid h-11 w-11 place-items-center rounded-full text-muted hover:text-text"><X className="h-4 w-4" aria-hidden /></button>
+          <span aria-hidden className="absolute -bottom-1.5 right-8 h-3 w-3 rotate-45 border-b border-r border-border bg-surface" />
+        </div>
+      )}
+
       <button
         ref={btnRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="dialog"
+        aria-label={open ? t.close : `${t.kicker} ${t.main}`}
         className={cn(
-          "fixed right-3 z-40 grid h-14 w-14 place-items-center rounded-full bg-primary font-medium text-surface shadow-lift ring-4 ring-surface transition hover:bg-primary-hover md:inline-flex md:h-auto md:min-h-12 md:w-auto md:items-center md:gap-2 md:pl-3 md:pr-5 md:ring-0",
-          "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6 md:right-6",
+          "help-fab group fixed right-3 z-40 inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 pr-4 text-left text-surface shadow-lift ring-4 ring-surface transition hover:bg-primary-hover md:right-6 md:gap-3 md:py-2 md:pl-2 md:pr-6",
+          "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6",
           open && "max-md:hidden",
           tucked && !open && "max-md:pointer-events-none max-md:translate-y-24 max-md:opacity-0",
         )}
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full md:bg-surface/20">{open ? <X className="h-6 w-6 md:h-5 md:w-5" aria-hidden /> : <Headset className="h-6 w-6 md:h-5 md:w-5" aria-hidden />}</span>
-        <span className="sr-only md:not-sr-only">{open ? t.close : t.btn}</span>
+        <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-primary-ink md:h-11 md:w-11">
+          {!open && <span aria-hidden className="help-fab-ping absolute inset-0 rounded-full" />}
+          {open ? <X className="h-5 w-5" aria-hidden /> : <PhoneCall className="h-5 w-5 transition group-hover:rotate-12" aria-hidden />}
+        </span>
+        {open ? (
+          <span className="font-medium">{t.close}</span>
+        ) : (
+          <span className="leading-tight">
+            <span className="hidden text-sm opacity-90 md:block">{t.kicker}</span>
+            <span className="block font-semibold md:text-[1.05rem]"><span className="md:hidden">{t.short}</span><span className="hidden md:inline">{t.main}</span></span>
+          </span>
+        )}
       </button>
     </>
   );

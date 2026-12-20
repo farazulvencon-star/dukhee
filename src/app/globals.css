@@ -457,3 +457,12 @@
   .hdr[data-collapsed]:not([data-open]) .hdr-search-btn { display: grid; animation: fadeUp 0.25s ease-out both; }
 }
 @media (prefers-reduced-motion: reduce) { .hdr-search { transition: none; } }
+
+/* ===== ভাসমান "আমরা ফোন করব" বোতাম: চোখে পড়ার মতো হালকা ঢেউ (চলাচল কমাতে বললে বন্ধ) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .help-fab-ping { box-shadow: 0 0 0 0 var(--color-surface); animation: helpPing 2.6s ease-out infinite; }
+  @keyframes helpPing {
+    0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.85); }
+    70%, 100% { box-shadow: 0 0 0 14px rgb(255 255 255 / 0); }
+  }
+}
