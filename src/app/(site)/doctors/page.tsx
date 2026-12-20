@@ -27,8 +27,8 @@ const T = {
     errTitle: "The doctor list could not load", errText: "Please try again in a little while. For an emergency, call 999.",
     how: "How booking works", steps: ["Choose a doctor and press “Get appointment”.", "Leave your name and mobile number.", "Our team calls you and books the serial."],
     bySpecialty: "Browse by specialty", swipe: "Swipe to see more →",
-    step: (n: string) => `Step ${n}`, private: "Doctors’ phone numbers are never shown. Our team talks to the doctor for you.",
-    sampleNote: "The cards below are samples to show how doctors will appear — they are not real doctors.",
+    step: (n: string) => `Step ${n}`, private: "Doctors’ numbers stay private — our team books for you",
+    sampleNote: "Meanwhile, the cards below are samples that show how doctors will appear — they are not real doctors.",
     helpTitle: "Can’t find the right doctor?", helpText: "Write your problem. Our team will find a suitable doctor near you and call you back.",
     helpPoints: ["A person from the Dukhee team helps you", "We suggest the right specialist for your problem", "Serial booked at a time that suits you"],
   },
@@ -44,8 +44,8 @@ const T = {
     errTitle: "ডাক্তারের তালিকা আনা গেল না", errText: "একটু পরে আবার চেষ্টা করুন। জরুরি হলে ৯৯৯-এ ফোন করুন।",
     how: "সিরিয়াল যেভাবে হয়", steps: ["ডাক্তার বেছে “সিরিয়াল নিন” চাপুন।", "আপনার নাম আর মোবাইল নম্বর দিন।", "আমাদের টিম ফোন করে সিরিয়াল করে দেবে।"],
     bySpecialty: "বিভাগ দেখে খুঁজুন", swipe: "আরও দেখতে পাশে টানুন →",
-    step: (n: string) => `ধাপ ${n}`, private: "ডাক্তারের ফোন নম্বর কখনো দেখানো হয় না। আপনার হয়ে আমাদের টিম ডাক্তারের সাথে কথা বলে।",
-    sampleNote: "নিচের কার্ডগুলো নমুনা — ডাক্তার কেমন দেখাবে তা বোঝানোর জন্য। এরা আসল ডাক্তার নন।",
+    step: (n: string) => `ধাপ ${n}`, private: "ডাক্তারের নম্বর গোপন থাকে — সিরিয়াল করে দেয় আমাদের টিম",
+    sampleNote: "ততদিন নিচের কার্ডগুলো নমুনা — ডাক্তার কেমন দেখাবে তা বোঝানোর জন্য। এরা আসল ডাক্তার নন।",
     helpTitle: "ঠিক ডাক্তার খুঁজে পাচ্ছেন না?", helpText: "আপনার সমস্যাটা লিখুন। আমাদের টিম আপনার কাছের মানানসই ডাক্তার খুঁজে আপনাকে ফোন করবে।",
     helpPoints: ["দূঃখি টিমের একজন মানুষ আপনাকে সাহায্য করবে", "সমস্যা শুনে ঠিক বিশেষজ্ঞ বলে দিই", "আপনার সুবিধার সময়ে সিরিয়াল"],
   },
@@ -93,117 +93,75 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
   const place = district ? districtLabel(district, lang) : null;
 
   const samples = res.ok && res.totalPublished === 0;
+  const searching = Boolean(q || specialty);
 
   return (
     <div className="pb-16">
-      {/* Hero: search + how booking works */}
-      <section data-no-reveal className="mx-auto max-w-6xl px-4 pt-5 sm:pt-8">
-        <div className="relative overflow-hidden rounded-[20px] bg-primary-soft px-5 py-7 sm:px-10 sm:py-10">
-          <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-surface opacity-50" />
-          <span aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-surface opacity-40" />
-          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-primary-ink shadow-soft">
-                <Stethoscope className="h-4 w-4" aria-hidden /> {t.eyebrow}
-              </p>
-              <h1 className="mt-4 text-[2rem] font-extrabold leading-[1.1] sm:text-[2.75rem]">{t.title}</h1>
-              <p className="mt-3 max-w-xl text-lg text-muted">{t.sub}</p>
-              <div className="mt-6">
-                <DoctorSearch key={q} lang={lang} q={q} keep={keep} />
-              </div>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-sm font-semibold text-muted">{t.popular}:</span>
-                {POPULAR[lang].map((p) => (
-                  <Link key={p} href={`/doctors?q=${encodeURIComponent(p)}`} className="inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 text-[0.95rem] font-medium text-text shadow-soft transition hover:bg-primary hover:text-surface">
-                    {p}
-                  </Link>
-                ))}
-              </div>
+      {/* Hero: compact so the doctor cards come up quickly */}
+      <section data-no-reveal className="mx-auto max-w-6xl px-4 pt-4 sm:pt-6">
+        <div className="relative overflow-hidden rounded-[20px] bg-primary-soft px-4 py-5 sm:px-8 sm:py-7">
+          <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-surface opacity-50" />
+          <div className="relative">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+              <h1 className="text-[1.75rem] font-extrabold leading-tight sm:text-4xl">{t.title}</h1>
+              <p className="hidden items-center gap-1.5 text-sm font-semibold text-primary-ink sm:flex"><ShieldCheck className="h-4 w-4" aria-hidden /> {t.private}</p>
             </div>
-
-            <div className="rounded-card bg-surface p-5 shadow-lift sm:p-6">
-              <h2 className="font-heading text-lg font-bold">{t.how}</h2>
-              <ol className="mt-4 space-y-4">
-                {t.steps.map((s, i) => {
-                  const Icon = [Search, UserRound, PhoneCall][i];
-                  return (
-                    <li key={s} className="relative flex items-start gap-3">
-                      {i < 2 && <span aria-hidden className="absolute left-5 top-11 h-[calc(100%-1.75rem)] w-px bg-border" />}
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-surface"><Icon className="h-5 w-5" aria-hidden /></span>
-                      <span className="pt-0.5">
-                        <span className="block text-xs font-bold uppercase tracking-wide text-primary-ink">{t.step(num(lang, i + 1))}</span>
-                        <span className="block font-medium">{s}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="mt-5 flex items-start gap-2 rounded-btn bg-background px-3 py-2.5 text-sm text-muted">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" aria-hidden /> {t.private}
-              </p>
+            {!searching && <p className="mt-2 hidden max-w-2xl text-lg text-muted sm:block">{t.sub}</p>}
+            <div className="mt-4 max-w-3xl">
+              <DoctorSearch key={q} lang={lang} q={q} keep={keep} />
+            </div>
+            <div className="no-scrollbar -mx-4 mt-3 flex items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+              <span className="mr-1 shrink-0 text-sm font-semibold text-muted">{t.popular}:</span>
+              {POPULAR[lang].map((p) => (
+                <Link key={p} href={`/doctors?q=${encodeURIComponent(p)}`} className={`inline-flex min-h-9 shrink-0 items-center rounded-full px-3.5 text-[0.95rem] font-medium shadow-soft transition hover:bg-primary hover:text-surface ${p === q ? "bg-primary text-surface" : "bg-surface text-text"}`}>
+                  {p}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
-
-        {/* trust strip */}
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-          {t.trust.map(([h, d], i) => {
-            const Icon = [BadgeCheck, MessageSquareHeart, Headset][i];
-            return (
-              <li key={h} className="flex items-center gap-3 rounded-card border border-border bg-surface px-4 py-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Icon className="h-5 w-5" aria-hidden /></span>
-                <span><span className="block font-semibold leading-tight">{h}</span><span className="block text-sm text-muted">{d}</span></span>
-              </li>
-            );
-          })}
-        </ul>
       </section>
 
-      {/* Browse by specialty */}
-      <section data-no-reveal className="mx-auto mt-8 max-w-6xl px-4">
-        <div className="flex items-end justify-between gap-3">
-          <h2 className="font-heading text-xl font-bold sm:text-2xl">{t.bySpecialty}</h2>
-          <p className="hidden text-sm text-muted sm:block">{t.swipe}</p>
-        </div>
-        <ul className="no-scrollbar -mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-          {specialties.map((s) => {
-            const active = specialty === s.name;
-            return (
-              <li key={s.name} className="snap-start">
-                <Link
-                  href={active ? "/doctors" : `/doctors?specialty=${encodeURIComponent(s.name)}`}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex h-full w-[7.5rem] flex-col items-center gap-2 rounded-card border px-2 py-3 text-center transition ${active ? "border-primary bg-primary-soft" : "border-border bg-surface hover:border-primary hover:shadow-soft"}`}
-                >
-                  <span className={`grid h-12 w-12 place-items-center rounded-full ${active ? "bg-primary text-surface" : "bg-primary-soft text-primary-ink"}`}>
-                    <HealthIcon name={s.icon} className="h-7 w-7" />
-                  </span>
-                  <span className="text-sm font-semibold leading-tight">{lang === "bn" ? s.bn[0] : s.name}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {/* Browse by specialty (only before a search) */}
+      {!q && (
+        <section data-no-reveal className="mx-auto mt-5 max-w-6xl px-4">
+          <h2 className="sr-only">{t.bySpecialty}</h2>
+          <ul className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+            {specialties.map((s) => {
+              const active = specialty === s.name;
+              return (
+                <li key={s.name} className="snap-start">
+                  <Link
+                    href={active ? "/doctors" : `/doctors?specialty=${encodeURIComponent(s.name)}`}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border py-1 pl-1 pr-4 text-[0.95rem] font-semibold transition ${active ? "border-primary bg-primary text-surface" : "border-border bg-surface hover:border-primary"}`}
+                  >
+                    <span className={`grid h-9 w-9 place-items-center rounded-full ${active ? "bg-surface text-primary-ink" : "bg-primary-soft text-primary-ink"}`}>
+                      <HealthIcon name={s.icon} className="h-5 w-5" />
+                    </span>
+                    {lang === "bn" ? s.bn[0] : s.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
-      <div className="mx-auto mt-6 max-w-6xl px-4">
+      <div className="mx-auto mt-4 max-w-6xl px-4">
         <DoctorFilters lang={lang} state={state} />
       </div>
 
       {/* Results */}
-      <section data-no-reveal aria-live="polite" className="mx-auto mt-6 max-w-6xl px-4">
+      <section data-no-reveal aria-live="polite" className="mx-auto mt-5 max-w-6xl px-4">
         {!res.ok ? (
           <StateBox icon={<WifiOff className="h-8 w-8" aria-hidden />} title={t.errTitle} text={t.errText} />
         ) : samples ? (
           <>
-            <div className="mb-5 flex flex-col gap-3 rounded-card border border-dashed border-primary bg-surface p-4 sm:flex-row sm:items-center sm:p-5">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Stethoscope className="h-6 w-6" aria-hidden /></span>
-              <div>
-                <h2 className="font-heading text-lg font-bold">{t.emptyTitle}</h2>
-                <p className="mt-1 text-muted">{t.emptyText}</p>
-                <p className="mt-2 text-sm font-semibold text-primary-ink">{t.sampleNote}</p>
-              </div>
-            </div>
+            <p className="mb-4 flex items-start gap-2 rounded-card border border-dashed border-primary bg-surface px-4 py-3 text-[0.95rem]">
+              <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-primary-ink" aria-hidden />
+              <span><span className="font-semibold">{t.emptyTitle}.</span> <span className="text-muted">{t.sampleNote}</span></span>
+            </p>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {sampleDoctors.map((d) => (
                 <li key={d.id} className="flex"><DoctorCard d={d} lang={lang} sample={d} /></li>
@@ -251,16 +209,38 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
               <span className="grid h-14 w-14 place-items-center rounded-full bg-surface text-primary-ink"><Headset className="h-7 w-7" aria-hidden /></span>
               <h2 className="mt-4 font-heading text-2xl font-bold sm:text-3xl">{t.helpTitle}</h2>
               <p className="mt-2 max-w-md text-lg text-muted">{t.helpText}</p>
-              <ul className="mt-4 space-y-2">
-                {t.helpPoints.map((h) => (
-                  <li key={h} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-ink" aria-hidden /> {h}</li>
-                ))}
-              </ul>
+              <h3 className="mt-6 font-heading text-lg font-bold">{t.how}</h3>
+              <ol className="mt-3 space-y-3">
+                {t.steps.map((st, i) => {
+                  const Icon = [Search, UserRound, PhoneCall][i];
+                  return (
+                    <li key={st} className="flex items-start gap-3">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-surface"><Icon className="h-5 w-5" aria-hidden /></span>
+                      <span className="pt-0.5">
+                        <span className="block text-xs font-bold uppercase tracking-wide text-primary-ink">{t.step(num(lang, i + 1))}</span>
+                        <span className="block font-medium">{st}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
             <RequestForm lang={lang} general district={district} />
           </div>
         </section>
       )}
+
+      <ul className="mx-auto mt-6 grid max-w-6xl gap-3 px-4 sm:grid-cols-3">
+        {t.trust.map(([h, d], i) => {
+          const Icon = [BadgeCheck, MessageSquareHeart, Headset][i];
+          return (
+            <li key={h} className="flex items-center gap-3 rounded-card border border-border bg-surface px-4 py-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Icon className="h-5 w-5" aria-hidden /></span>
+              <span><span className="block font-semibold leading-tight">{h}</span><span className="block text-sm text-muted">{d}</span></span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

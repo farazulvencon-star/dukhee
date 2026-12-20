@@ -10,7 +10,7 @@ import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: { loc: "Your location", all: "All of Bangladesh", sp: "Specialty", anySp: "All specialties", gender: "Doctor", any: "Any", female: "Female", male: "Male", sort: "Sort by", best: "Best match", rating: "Top rated", exp: "Most experienced", fee: "Lowest fee", clear: "Clear filters", filters: "Filters" },
-  bn: { loc: "আপনার এলাকা", all: "সারা বাংলাদেশ", sp: "বিভাগ", anySp: "সব বিভাগ", gender: "ডাক্তার", any: "যেকোনো", female: "মহিলা", male: "পুরুষ", sort: "সাজান", best: "সবচেয়ে মানানসই", rating: "রেটিং বেশি", exp: "অভিজ্ঞতা বেশি", fee: "ফি কম", clear: "ফিল্টার মুছুন", filters: "ফিল্টার" },
+  bn: { loc: "আপনার এলাকা", all: "সারা বাংলাদেশ", sp: "বিভাগ", anySp: "সব বিভাগ", gender: "ডাক্তার", any: "যেকোনো", female: "মহিলা", male: "পুরুষ", sort: "সাজান", best: "মানানসই আগে", rating: "রেটিং বেশি", exp: "অভিজ্ঞতা বেশি", fee: "ফি কম", clear: "ফিল্টার মুছুন", filters: "ফিল্টার" },
 };
 
 export type FilterState = { q: string; district: string; specialty: string; gender: string; sort: string };
@@ -44,9 +44,9 @@ export default function DoctorFilters({ lang, state }: { lang: Lang; state: Filt
 
   return (
     <div className={cn("rounded-card border border-border bg-surface p-3 shadow-soft transition-opacity sm:p-4", pending && "opacity-70")}>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.2fr_auto_1fr]">
+      <div className="grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-3 lg:grid-cols-[1.2fr_1.2fr_auto_1fr]">
         {/* Location */}
-        <label className="block">
+        <label className="col-span-2 block sm:col-span-1">
           <span className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-muted"><MapPin className="h-4 w-4 text-primary-ink" aria-hidden /> {t.loc}</span>
           <span className="relative block">
             <select value={state.district || "all"} onChange={(e) => setLocation(e.target.value)} className={selectCls}>
@@ -74,7 +74,7 @@ export default function DoctorFilters({ lang, state }: { lang: Lang; state: Filt
         </label>
 
         {/* Gender */}
-        <div>
+        <div className="order-last col-span-2 sm:col-span-1 lg:order-none">
           <span className="mb-1 block text-sm font-semibold text-muted">{t.gender}</span>
           <div role="group" aria-label={t.gender} className="grid grid-cols-3 rounded-btn border border-border bg-background p-1">
             {([["", t.any], ["female", t.female], ["male", t.male]] as const).map(([v, label]) => (
