@@ -10,7 +10,7 @@ import HealthIcon from "@/components/icons/HealthIcon";
 import { getLang } from "@/lib/lang";
 import { searchDoctors, type SearchResult } from "@/lib/doctors";
 import { specialties, specialtyByName } from "@/lib/specialties";
-import { sampleDoctors } from "@/content/sampleDoctors";
+import { filterSamples } from "@/content/sampleDoctors";
 import { districtLabel, isDistrict, LOCATION_COOKIE } from "@/lib/districts";
 import { num, type Lang } from "@/lib/i18n";
 
@@ -73,11 +73,14 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
   const place = district ? districtLabel(district, lang) : null;
 
   const samples = res.ok && res.totalPublished === 0;
-  const pill = (on: boolean) => `inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] font-semibold transition ${on ? "border-primary bg-primary text-surface" : "border-border bg-surface text-text hover:border-primary"}`;
+  const sample = samples ? filterSamples({ q, matched: res.matched.map((m) => m.name), specialty, gender: gender ?? "", district, sort }) : null;
+  if (sample?.widened) widened = true;
+  const shown = sample ? sample.list : res.ok ? res.doctors : [];
+  const pill = (on: boolean) => `inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] font-medium transition ${on ? "border-primary bg-primary text-surface" : "border-border bg-surface text-text hover:border-primary"}`;
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:pt-10">
-      <h1 className="text-[1.75rem] font-extrabold sm:text-4xl">{t.title}</h1>
+      <h1 className="text-[1.75rem] font-semibold sm:text-4xl">{t.title}</h1>
 
       {/* search + area */}
       <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_15rem]">
@@ -106,19 +109,19 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
         ) : (
           <>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-bold">
-                {samples ? t.found(num(lang, sampleDoctors.length)) : t.found(num(lang, res.doctors.length))}{" "}
+              <h2 className="font-heading text-lg font-semibold">
+                {t.found(num(lang, shown.length))}{" "}
                 <span className="font-normal text-muted">{widened || !place ? t.allBd : t.inArea(place)}</span>
               </h2>
               <ResultControls lang={lang} state={state} />
             </div>
 
             {samples && <p className="mb-3 text-sm text-muted">{t.sampleNote}</p>}
-            {!samples && res.matched.length > 0 && !specialty && (
+            {res.matched.length > 0 && !specialty && (
               <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem]">
                 <span className="text-muted">{t.matched}</span>
                 {res.matched.map((m) => (
-                  <Link key={m.name} href={`/doctors?specialty=${encodeURIComponent(m.name)}`} className="font-semibold text-primary-ink underline-offset-4 hover:underline">
+                  <Link key={m.name} href={`/doctors?specialty=${encodeURIComponent(m.name)}`} className="font-medium text-primary-ink underline-offset-4 hover:underline">
                     {lang === "bn" ? m.title.bn : m.title.en}
                   </Link>
                 ))}
@@ -126,17 +129,15 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
             )}
             {widened && place && <p className="mb-3 text-sm text-muted">{t.widened(place)}</p>}
 
-            {samples ? (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {sampleDoctors.map((d) => <li key={d.id} className="flex min-w-0"><DoctorCard d={d} lang={lang} sample={d} /></li>)}
-              </ul>
-            ) : res.doctors.length === 0 ? (
+            {shown.length === 0 ? (
               <StateBox icon={<SearchX className="h-7 w-7" aria-hidden />} title={t.noneTitle} text={t.noneText}>
                 <Link href="/doctors?district=all" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-border px-5 font-semibold text-primary-ink hover:border-primary">{t.clear}</Link>
               </StateBox>
             ) : (
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {res.doctors.map((d) => <li key={d.id} className="flex min-w-0"><DoctorCard d={d} lang={lang} near={district} /></li>)}
+                {sample
+                  ? sample.list.map((d) => <li key={d.id} className="flex min-w-0"><DoctorCard d={d} lang={lang} near={district} sample={d} /></li>)
+                  : res.ok && res.doctors.map((d) => <li key={d.id} className="flex min-w-0"><DoctorCard d={d} lang={lang} near={district} /></li>)}
               </ul>
             )}
           </>
@@ -149,10 +150,10 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
           <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Headset className="h-5 w-5" aria-hidden /></span>
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold">{t.helpTitle}</span>
+              <span className="block font-medium">{t.helpTitle}</span>
               <span className="block text-sm text-muted">{t.helpText}</span>
             </span>
-            <span className="inline-flex min-h-11 items-center rounded-full border border-primary px-5 font-semibold text-primary-ink group-open:hidden">{t.helpBtn}</span>
+            <span className="inline-flex min-h-11 items-center rounded-full border border-primary px-5 font-medium text-primary-ink group-open:hidden">{t.helpBtn}</span>
           </summary>
           <div className="border-t border-border p-4 sm:p-5">
             <RequestForm lang={lang} general bare district={district} className="max-w-xl" />

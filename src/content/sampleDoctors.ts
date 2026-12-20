@@ -16,4 +16,33 @@ export const sampleDoctors: Sample[] = [
   { ...base, id: -4, photo: "/samples/doctor-4.svg", name: "Sample Doctor", specialty: "Dermatology", degrees: "MBBS, DDV, FCPS (Dermatology)", designation: "Consultant", designation_bn: "কনসালট্যান্ট", district: "Sylhet", area: "Zindabazar", area_bn: "জিন্দাবাজার", fee: 700, gender: "female", experience_years: 7, hospital: "Sample Hospital", hospital_bn: "নমুনা হাসপাতাল", rating: 4.7, reviews: 18 },
   { ...base, id: -5, photo: "/samples/doctor-5.svg", name: "Sample Doctor", specialty: "Internal Medicine", degrees: "MBBS, FCPS (Medicine)", designation: "Medicine Specialist", designation_bn: "মেডিসিন বিশেষজ্ঞ", district: "Rajshahi", area: "Laxmipur", area_bn: "লক্ষ্মীপুর", fee: 500, gender: "male", experience_years: 12, hospital: "Sample Hospital", hospital_bn: "নমুনা হাসপাতাল", rating: 4.5, reviews: 44 },
   { ...base, id: -6, photo: "/samples/doctor-6.svg", name: "Sample Doctor", specialty: "Orthopedics", degrees: "MBBS, MS (Orthopaedics)", designation: "Bone & Joint Surgeon", designation_bn: "হাড় ও জোড়া সার্জন", district: "Khulna", area: "Sonadanga", area_bn: "সোনাডাঙ্গা", fee: 900, gender: "male", experience_years: 16, hospital: "Sample Hospital", hospital_bn: "নমুনা হাসপাতাল", rating: 4.8, reviews: 29 },
+  { ...base, id: -7, photo: "/samples/doctor-3.svg", name: "Sample Doctor", specialty: "Gastroenterology", degrees: "MBBS, MD (Gastroenterology)", designation: "Liver & Stomach Specialist", designation_bn: "পেট ও লিভার বিশেষজ্ঞ", district: "Dhaka", area: "Mirpur", area_bn: "মিরপুর", fee: 800, gender: "male", experience_years: 11, hospital: "Sample Hospital", hospital_bn: "নমুনা হাসপাতাল", rating: 4.7, reviews: 33 },
+  { ...base, id: -8, photo: "/samples/doctor-4.svg", name: "Sample Doctor", specialty: "Dentistry", degrees: "BDS, FCPS (Dental Surgery)", designation: "Dental Surgeon", designation_bn: "দাঁতের সার্জন", district: "Cumilla", area: "Kandirpar", area_bn: "কান্দিরপাড়", fee: 500, gender: "female", experience_years: 6, hospital: "Sample Hospital", hospital_bn: "নমুনা হাসপাতাল", rating: 4.6, reviews: 15 },
+  { ...base, id: -9, photo: "/samples/doctor-5.svg", name: "Sample Doctor", specialty: "Neuromedicine", degrees: "MBBS, MD (Neurology)", designation: "Neurologist", designation_bn: "স্নায়ুরোগ বিশেষজ্ঞ", district: "Dhaka", area: "Shyamoli", area_bn: "শ্যামলী", fee: 1000, gender: "male", experience_years: 13, hospital: "Sample Hospital", hospital_bn: "নমুনা হাসপাতাল", rating: 4.8, reviews: 27 },
 ];
+
+/*
+ * নমুনা কার্ডেও আসল সার্চের মতো ছাঁকা — যাতে বোঝা যায় সার্চ/ফিল্টার কীভাবে কাজ করবে।
+ * q: মিলে যাওয়া বিভাগ (matched) বা নাম/ডিগ্রি/বিভাগের লেখা; এলাকায় না থাকলে সারা দেশ (widened)।
+ */
+export function filterSamples(opts: { q: string; matched: string[]; specialty: string; gender: string; district: string | null; sort: string }) {
+  const q = opts.q.toLowerCase();
+  let list = sampleDoctors.filter((d) =>
+    (!opts.specialty || d.specialty === opts.specialty) &&
+    (!opts.gender || d.gender === opts.gender) &&
+    (!q || opts.matched.includes(d.specialty) || [d.specialty, d.degrees ?? "", d.designation ?? "", d.designation_bn].some((x) => x.toLowerCase().includes(q))),
+  );
+  let widened = false;
+  if (opts.district) {
+    const local = list.filter((d) => d.district === opts.district);
+    if (local.length) list = local; else widened = list.length > 0;
+  }
+  const by: Record<string, (a: Sample, b: Sample) => number> = {
+    rating: (a, b) => (b.rating ?? 0) - (a.rating ?? 0),
+    experience: (a, b) => (b.experience_years ?? 0) - (a.experience_years ?? 0),
+    fee: (a, b) => (a.fee ?? 0) - (b.fee ?? 0),
+  };
+  if (by[opts.sort]) list = [...list].sort(by[opts.sort]);
+  else if (opts.matched.length) list = [...list].sort((a, b) => opts.matched.indexOf(a.specialty) - opts.matched.indexOf(b.specialty));
+  return { list, widened };
+}

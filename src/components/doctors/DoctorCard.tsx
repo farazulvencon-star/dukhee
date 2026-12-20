@@ -40,11 +40,11 @@ export default function DoctorCard({ d, lang, near, sample }: { d: DoctorCardDat
       <div className="flex gap-3.5">
         <DoctorAvatar name={d.name} photo={d.photo} size="sm" />
         <div className={cn("min-w-0 flex-1", sample && "pr-12")}>
-          <h3 className="flex items-center gap-1 font-heading text-[1.05rem] font-bold leading-tight">
+          <h3 className="flex items-center gap-1 font-heading text-[1.05rem] font-semibold leading-tight">
             {sample ? <span className="truncate">{name}</span> : <Link href={href} className="truncate after:absolute after:inset-0 after:rounded-card group-hover:text-primary-ink">{name}</Link>}
             {d.verified && <BadgeCheck className="h-4 w-4 shrink-0 text-primary-ink" aria-label={t.verified} />}
           </h3>
-          <p className="mt-0.5 font-semibold text-primary-ink">{sp ? (bn ? sp.title.bn : sp.title.en) : specialtyLabel(d.specialty, lang)}</p>
+          <p className="mt-0.5 font-medium text-primary-ink">{sp ? (bn ? sp.title.bn : sp.title.en) : specialtyLabel(d.specialty, lang)}</p>
           {d.degrees && <p className="mt-0.5 truncate text-sm text-muted">{d.degrees}</p>}
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function DoctorCard({ d, lang, near, sample }: { d: DoctorCardDat
       <div className="mb-auto mt-3 space-y-1 text-[0.95rem] text-muted">
         <p className="flex flex-wrap items-center gap-x-2">
           {d.reviews > 0 && d.rating != null ? (
-            <span className="inline-flex items-center gap-1 font-semibold text-text"><Star className="h-4 w-4 fill-current text-rating" aria-hidden />{fmtRating(lang, d.rating)} <span className="font-normal text-muted">({num(lang, d.reviews)})</span></span>
+            <span className="inline-flex items-center gap-1 font-medium text-text"><Star className="h-4 w-4 fill-current text-rating" aria-hidden />{fmtRating(lang, d.rating)} <span className="font-normal text-muted">({num(lang, d.reviews)})</span></span>
           ) : <span>{t.noRating}</span>}
           {d.experience_years ? <><span aria-hidden>·</span><span>{t.years(num(lang, d.experience_years))}</span></> : null}
         </p>
@@ -64,11 +64,11 @@ export default function DoctorCard({ d, lang, near, sample }: { d: DoctorCardDat
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="text-sm text-muted">{t.fee} <span className="font-heading text-base font-bold text-text">{d.fee != null ? taka(lang, d.fee) : t.feeAsk}</span></p>
+        <p className="text-sm text-muted">{t.fee} <span className="font-heading text-base font-semibold text-text">{d.fee != null ? taka(lang, d.fee) : t.feeAsk}</span></p>
         {sample ? (
-          <span className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-semibold text-surface">{t.book}</span>
+          <span className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-medium text-surface">{t.book}</span>
         ) : (
-          <Link href={`${href}#contact`} className="relative z-10 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-semibold text-surface transition hover:bg-primary-hover">{t.book}</Link>
+          <Link href={`${href}#contact`} className="relative z-10 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-medium text-surface transition hover:bg-primary-hover">{t.book}</Link>
         )}
       </div>
     </article>

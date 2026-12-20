@@ -26,7 +26,7 @@ function usePush(state: FilterState) {
   return { push, pending };
 }
 
-const selectCls = "min-h-11 w-full cursor-pointer appearance-none rounded-btn border border-border bg-surface py-2 pr-9 text-[0.95rem] font-semibold text-text outline-none transition hover:border-primary focus:border-primary";
+const selectCls = "min-h-11 w-full cursor-pointer appearance-none rounded-btn border border-border bg-surface py-2 pr-9 text-[0.95rem] font-medium text-text outline-none transition hover:border-primary focus:border-primary";
 
 /* এলাকা বাছাই — কুকিতে মনে রাখে, পরের বার এলে নিজে থেকেই সেই এলাকার ডাক্তার */
 export function LocationPicker({ lang, state }: { lang: Lang; state: FilterState }) {

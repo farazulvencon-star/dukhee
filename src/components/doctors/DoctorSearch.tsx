@@ -71,7 +71,7 @@ export default function DoctorSearch({ lang, q = "", keep }: { lang: Lang; q?: s
           aria-activedescendant={active >= 0 ? `doctor-q-opt-${active}` : undefined}
           className="min-h-14 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted sm:text-lg"
         />
-        <button type="submit" className="m-1.5 flex min-h-11 shrink-0 items-center gap-1.5 rounded-btn bg-primary px-4 font-semibold text-surface transition hover:bg-primary-hover sm:px-6">
+        <button type="submit" className="m-1.5 flex min-h-11 shrink-0 items-center gap-1.5 rounded-btn bg-primary px-4 font-medium text-surface transition hover:bg-primary-hover sm:px-6">
           <span className="hidden sm:inline">{t.go}</span>
           <ArrowRight className="h-5 w-5 sm:hidden" aria-hidden />
           <span className="sr-only sm:hidden">{t.go}</span>
@@ -94,14 +94,14 @@ export default function DoctorSearch({ lang, q = "", keep }: { lang: Lang; q?: s
                 <>
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><HealthIcon name={o.m.icon} className="h-6 w-6" /></span>
                   <span className="min-w-0">
-                    <span className="block font-semibold">{lang === "bn" ? o.m.title.bn : o.m.title.en}</span>
+                    <span className="block font-medium">{lang === "bn" ? o.m.title.bn : o.m.title.en}</span>
                     <span className="block truncate text-sm text-muted">{lang === "bn" ? o.m.bn[1] : o.m.text}</span>
                   </span>
                 </>
               ) : (
                 <>
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-background text-muted"><Search className="h-5 w-5" aria-hidden /></span>
-                  <span className="font-semibold">{t.all(value.trim())}</span>
+                  <span className="font-medium">{t.all(value.trim())}</span>
                 </>
               )}
             </li>
