@@ -6,9 +6,15 @@ import RequestForm from "./RequestForm";
 import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
 
+// ঘুরে ঘুরে আসা লেখা: [ছোট লাইন, মোটা লাইন, মোবাইলের এক লাইন]
+const MSGS = {
+  en: [["Not sure which doctor?", "We’ll call you", "We’ll call you"], ["Trouble getting a serial?", "We’ll book it for you", "We’ll book your serial"], ["Tell us your problem", "We’ll find the right doctor", "We find the doctor"], ["Just leave your number", "Our team will call", "Leave your number"]],
+  bn: [["কোন ডাক্তার দেখাবেন?", "আমরা ফোন করব", "আমরা ফোন করব"], ["সিরিয়াল পেতে ঝামেলা?", "আমরা করে দেব", "সিরিয়াল করে দেব"], ["রোগের কথা বলুন", "ঠিক ডাক্তার খুঁজে দেব", "ডাক্তার খুঁজে দেব"], ["শুধু নম্বরটা দিন", "আমাদের টিম ফোন করবে", "নম্বর দিন, ফোন করব"]],
+} as const;
+
 const T = {
-  en: { kicker: "Not sure which doctor?", main: "We’ll call you", short: "Help by phone", tip: "Tell us your problem — our team will call you and find the right doctor.", tipClose: "Hide", btn: "Ask our team", title: "Not sure which doctor to see?", text: "Tell us your problem — our team will call you.", close: "Close" },
-  bn: { kicker: "কোন ডাক্তার দেখাবেন?", main: "আমরা ফোন করব", short: "ফোনে সাহায্য", tip: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করে ঠিক ডাক্তার খুঁজে দেবে।", tipClose: "লুকান", btn: "টিমকে জানান", title: "কোন ডাক্তার দেখাবেন বুঝতে পারছেন না?", text: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করবে।", close: "বন্ধ করুন" },
+  en: { kicker: "Not sure which doctor?", main: "We’ll call you", tip: "Tell us your problem — our team will call you and find the right doctor.", tipClose: "Hide", btn: "Ask our team", title: "Not sure which doctor to see?", text: "Tell us your problem — our team will call you.", close: "Close" },
+  bn: { kicker: "কোন ডাক্তার দেখাবেন?", main: "আমরা ফোন করব", tip: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করে ঠিক ডাক্তার খুঁজে দেবে।", tipClose: "লুকান", btn: "টিমকে জানান", title: "কোন ডাক্তার দেখাবেন বুঝতে পারছেন না?", text: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করবে।", close: "বন্ধ করুন" },
 };
 
 /*
@@ -22,6 +28,21 @@ export default function HelpFab({ lang, district }: { lang: Lang; district?: str
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // খোলা (লেখাসহ) ৫ সেকেন্ড → শুধু আইকন ৬ সেকেন্ড → পরের লেখা নিয়ে আবার খোলে। মাউস রাখলে/ফোকাসে খোলা থাকে।
+  // চলাচল কমানোর সেটিং থাকলে ঘোরে না — প্রথম লেখাটাই থাকে।
+  const [expanded, setExpanded] = useState(true);
+  const [idx, setIdx] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (open || hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setExpanded(true); return; }
+    const timer = setTimeout(() => {
+      if (expanded) setExpanded(false);
+      else { setIdx((i) => (i + 1) % MSGS[lang].length); setExpanded(true); }
+    }, expanded ? 5000 : 6000);
+    return () => clearTimeout(timer);
+  }, [expanded, open, hold, lang]);
+  const [kicker, main, mobile] = MSGS[lang][idx];
+
   // একবার (প্রতি সেশনে) ছোট বুদবুদে বলে দেয় বোতামটা কী করে — ৪ সেকেন্ড পরে আসে, ৯ সেকেন্ডে চলে যায়
   const [tip, setTip] = useState(false);
   useEffect(() => {
@@ -102,8 +123,13 @@ export default function HelpFab({ lang, district }: { lang: Lang; district?: str
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={open ? t.close : `${t.kicker} ${t.main}`}
+        onMouseEnter={() => setHold(true)}
+        onMouseLeave={() => setHold(false)}
+        onFocus={() => setHold(true)}
+        onBlur={() => setHold(false)}
         className={cn(
-          "help-fab group fixed right-3 z-40 inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 pr-4 text-left text-surface shadow-lift ring-4 ring-surface transition hover:bg-primary-hover md:right-6 md:gap-3 md:py-2 md:pl-2 md:pr-6",
+          "help-fab group fixed right-3 z-40 inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 text-left text-surface shadow-lift ring-4 ring-surface transition-all duration-500 hover:bg-primary-hover md:right-6 md:gap-3 md:py-2 md:pl-2",
+          expanded || open ? "pr-4 md:pr-6" : "pr-1.5 md:pr-2",
           "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6",
           open && "max-md:hidden",
           tucked && !open && "max-md:pointer-events-none max-md:translate-y-24 max-md:opacity-0",
@@ -116,9 +142,12 @@ export default function HelpFab({ lang, district }: { lang: Lang; district?: str
         {open ? (
           <span className="font-medium">{t.close}</span>
         ) : (
-          <span className="leading-tight">
-            <span className="hidden text-sm opacity-90 md:block">{t.kicker}</span>
-            <span className="block font-semibold md:text-[1.05rem]"><span className="md:hidden">{t.short}</span><span className="hidden md:inline">{t.main}</span></span>
+          // grid 0fr ↔ 1fr দিয়ে লেখা মসৃণভাবে খোলে-বন্ধ হয়
+          <span aria-hidden className={cn("grid transition-[grid-template-columns,opacity,margin] duration-500 ease-out", expanded ? "grid-cols-[1fr] opacity-100" : "-ml-2.5 grid-cols-[0fr] opacity-0 md:-ml-3")}>
+            <span key={idx} className={cn("min-w-0 overflow-hidden whitespace-nowrap leading-tight", expanded && "help-fab-text")}>
+              <span className="hidden text-sm opacity-90 md:block">{kicker}</span>
+              <span className="block font-semibold md:text-[1.05rem]"><span className="md:hidden">{mobile}</span><span className="hidden md:inline">{main}</span></span>
+            </span>
           </span>
         )}
       </button>
