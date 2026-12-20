@@ -112,20 +112,46 @@ const norm = (q: string) => {
  * Bangla name and doctor title found in the text scores; longer matches score more
  * ("chest pain" beats "pain"). Returns the best few, best first.
  */
-export function matchSpecialties(query: string, limit = 3): Specialty[] {
+export type SpecialtyMatch = { s: Specialty; term: string };
+
+/** Like matchSpecialties, but also says which word in the text pointed to each specialty (shown to the patient). */
+export function matchWithTerms(query: string, limit = 3): SpecialtyMatch[] {
   const q = norm(query);
   if (q.length < 2) return [];
   const scored = specialties.map((s) => {
     const terms = [s.name.toLowerCase(), s.bn[0], s.title.en.toLowerCase(), s.title.bn, ...s.keywords];
     let score = 0;
+    let best = "";
     for (const term of terms) {
       const t = norm(term);
       if (!t) continue;
       // short Latin terms ("bp", "ent", "gp") must be whole words, else "parent" would match "ent"
-      const hit = t.length <= 3 && /^[a-z]+$/.test(t) ? new RegExp(`(^|\\s)${t}(\\s|$)`).test(q) : q.includes(t) || (q.length >= 4 && t.startsWith(q));
-      if (hit) score += t.length;
+      // and every term must start at a word start, else "চুলকানি" would match "কান" (ear)
+      const hit = t.length <= 3 && /^[a-z]+$/.test(t) ? new RegExp(`(^|\\s)${t}(\\s|$)`).test(q) : new RegExp(`(^|\\s)${t}`, "u").test(q) || (q.length >= 4 && t.startsWith(q));
+      if (hit) {
+        score += t.length;
+        if (t.length > best.length) best = q.includes(t) ? term : query.trim();
+      }
     }
-    return { s, score };
+    return { s, score, term: best };
   });
-  return scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map((x) => x.s);
+  return scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map(({ s, term }) => ({ s, term }));
+}
+
+export function matchSpecialties(query: string, limit = 3): Specialty[] {
+  return matchWithTerms(query, limit).map((m) => m.s);
+}
+
+/*
+ * জরুরি লক্ষণ: এগুলো লিখলে পাতায় লাল সতর্কবার্তা দেখায় — "হঠাৎ বা তীব্র হলে এখনই ৯৯৯"।
+ * ডাক্তার খোঁজা বন্ধ হয় না, শুধু মনে করিয়ে দেয়।
+ */
+const URGENT = [
+  "বুকে ব্যথা", "chest pain", "buke betha", "heart attack", "হার্ট অ্যাটাক", "শ্বাসকষ্ট", "শ্বাস নিতে কষ্ট", "breathing", "shash kosto",
+  "stroke", "স্ট্রোক", "অজ্ঞান", "unconscious", "faint", "রক্তবমি", "blood vomit", "খিঁচুনি", "seizure", "বিষ খে", "poison", "সাপে কাট", "snake bite",
+  "মুখ বেঁকে", "কথা জড়িয়ে", "প্রচুর রক্ত", "heavy bleeding",
+].map(norm);
+export function isUrgent(query: string): boolean {
+  const q = norm(query);
+  return q.length >= 3 && URGENT.some((u) => q.includes(u));
 }

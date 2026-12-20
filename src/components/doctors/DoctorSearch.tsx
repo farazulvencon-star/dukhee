@@ -1,16 +1,30 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Mic, Search, Square } from "lucide-react";
 import HealthIcon from "../icons/HealthIcon";
 import { matchSpecialties } from "@/lib/specialties";
 import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
-  en: { label: "Search doctor, specialty or your problem", ph: "Your problem, specialty or doctor’s name", go: "Search", for: "Doctors for", all: (q: string) => `Search everything for “${q}”`, hint: "You can write your problem in English or Bangla." },
-  bn: { label: "ডাক্তার, বিভাগ বা আপনার সমস্যা লিখুন", ph: "রোগের কথা, বিভাগ বা ডাক্তারের নাম", go: "খুঁজুন", for: "যাঁদের দেখাবেন", all: (q: string) => `“${q}” — সব ফলাফল দেখুন`, hint: "সমস্যার কথা বাংলা বা ইংরেজি যেকোনোভাবে লিখতে পারেন।" },
+  en: { label: "Search doctor, specialty or your problem", ph: "Your problem, specialty or doctor’s name", go: "Search", for: "Doctors for", all: (q: string) => `Search everything for “${q}”`, hint: "You can write your problem in English or Bangla.", mic: "Speak your problem", stop: "Stop", listening: "Listening… say your problem", micDenied: "Please allow the microphone to speak.", micFail: "Could not hear you. Please try again or type." },
+  bn: { label: "ডাক্তার, বিভাগ বা আপনার সমস্যা লিখুন", ph: "রোগের কথা, বিভাগ বা ডাক্তারের নাম", go: "খুঁজুন", for: "যাঁদের দেখাবেন", all: (q: string) => `“${q}” — সব ফলাফল দেখুন`, hint: "সমস্যার কথা বাংলা বা ইংরেজি যেকোনোভাবে লিখতে পারেন।", mic: "মুখে বলে খুঁজুন", stop: "থামান", listening: "শুনছি… আপনার সমস্যাটা বলুন", micDenied: "মুখে বলতে মাইক্রোফোন চালুর অনুমতি দিন।", micFail: "শোনা গেল না। আবার বলুন অথবা লিখে খুঁজুন।" },
+};
+
+// Browser speech-to-text (Chrome/Android, Edge, Safari). Not every browser has it — then the mic button is hidden.
+type Recognition = {
+  lang: string; interimResults: boolean; maxAlternatives: number;
+  onresult: ((e: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null;
+  start: () => void; stop: () => void;
+};
+type RecognitionCtor = new () => Recognition;
+const getRecognition = (): RecognitionCtor | null => {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 };
 
 /*
@@ -25,6 +39,11 @@ export default function DoctorSearch({ lang, q = "", keep }: { lang: Lang; q?: s
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const recRef = useRef<Recognition | null>(null);
+  const [voiceOk, setVoiceOk] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceMsg, setVoiceMsg] = useState("");
+  useEffect(() => { setVoiceOk(Boolean(getRecognition())); return () => recRef.current?.stop(); }, []);
 
   const matches = useMemo(() => matchSpecialties(value, 4), [value]);
   const options = value.trim().length >= 2 ? [...matches.map((m) => ({ kind: "sp" as const, m })), { kind: "all" as const }] : [];
@@ -39,6 +58,32 @@ export default function DoctorSearch({ lang, q = "", keep }: { lang: Lang; q?: s
     const o = options[i];
     if (!o || o.kind === "all") go({ q: value.trim(), specialty: "" });
     else go({ q: "", specialty: o.m.name });
+  };
+
+  // মুখে বলা: বাংলা পাতায় bn-BD, ইংরেজিতে en-US। বলা শেষ হলে নিজে থেকেই খোঁজে।
+  const toggleVoice = () => {
+    if (listening) { recRef.current?.stop(); return; }
+    const R = getRecognition();
+    if (!R) return;
+    const r = new R();
+    r.lang = lang === "bn" ? "bn-BD" : "en-US";
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+    let heard = "";
+    r.onresult = (e) => {
+      heard = Array.from(e.results).map((x) => x[0].transcript).join(" ").trim();
+      setValue(heard);
+    };
+    r.onerror = (e) => setVoiceMsg(e.error === "not-allowed" || e.error === "service-not-allowed" ? t.micDenied : e.error === "aborted" ? "" : t.micFail);
+    r.onend = () => {
+      setListening(false);
+      recRef.current = null;
+      if (heard) { setVoiceMsg(""); go({ q: heard, specialty: "" }); }
+    };
+    recRef.current = r;
+    setVoiceMsg("");
+    setListening(true);
+    try { r.start(); } catch { setListening(false); setVoiceMsg(t.micFail); }
   };
 
   return (
@@ -71,14 +116,30 @@ export default function DoctorSearch({ lang, q = "", keep }: { lang: Lang; q?: s
           aria-activedescendant={active >= 0 ? `doctor-q-opt-${active}` : undefined}
           className="min-h-14 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted sm:text-lg"
         />
-        <button type="submit" className="m-1.5 flex min-h-11 shrink-0 items-center gap-1.5 rounded-btn bg-primary px-4 font-medium text-surface transition hover:bg-primary-hover sm:px-6">
+        {voiceOk && (
+          <button
+            type="button"
+            onClick={toggleVoice}
+            aria-label={listening ? t.stop : t.mic}
+            title={listening ? t.stop : t.mic}
+            aria-pressed={listening}
+            className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-full transition", listening ? "animate-pulse bg-primary text-surface" : "text-primary-ink hover:bg-primary-soft")}
+          >
+            {listening ? <Square className="h-4 w-4 fill-current" aria-hidden /> : <Mic className="h-5 w-5" aria-hidden />}
+          </button>
+        )}
+        <button type="submit" className="m-1.5 ml-0 flex min-h-11 shrink-0 items-center gap-1.5 rounded-btn bg-primary px-4 font-medium text-surface transition hover:bg-primary-hover sm:px-6">
           <span className="hidden sm:inline">{t.go}</span>
           <ArrowRight className="h-5 w-5 sm:hidden" aria-hidden />
           <span className="sr-only sm:hidden">{t.go}</span>
         </button>
       </div>
 
-      {open && options.length > 0 && (
+      <p aria-live="polite" className={cn("text-sm", (listening || voiceMsg) ? "mt-2" : "sr-only", listening ? "text-primary-ink" : "text-muted")}>
+        {listening ? t.listening : voiceMsg}
+      </p>
+
+      {open && !listening && options.length > 0 && (
         <ul id="doctor-q-list" role="listbox" className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-card border border-border bg-surface p-2 shadow-lift animate-fade-up">
           {options.map((o, i) => (
             <li
