@@ -31,8 +31,41 @@ CREATE TABLE doctors (
   district VARCHAR(60) NOT NULL,
   fee DECIMAL(8,2),
   verified BOOLEAN NOT NULL DEFAULT FALSE,
+  -- 002_doctor_profiles
+  name_bn VARCHAR(120) NULL,
+  gender ENUM('male','female') NULL,
+  photo VARCHAR(255) NULL,
+  designation VARCHAR(160) NULL,
+  experience_years TINYINT UNSIGNED NULL,
+  hospital_id INT UNSIGNED NULL,
+  chamber VARCHAR(255) NULL,
+  area VARCHAR(80) NULL,
+  visiting_hours VARCHAR(160) NULL,
+  about TEXT NULL,
+  about_bn TEXT NULL,
+  conditions VARCHAR(500) NULL, -- বাড়তি রোগের নাম (স্মার্ট সার্চের জন্য)
+  published BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX (specialty, district),
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+  INDEX idx_doctors_published (published, district),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT fk_doctors_hospital FOREIGN KEY (hospital_id) REFERENCES hospitals(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 002: রোগী ডাক্তারের সাথে সরাসরি যোগাযোগ করেন না — অনুরোধ এখানে জমা হয়, দূঃখি টিম ফোন করে
+CREATE TABLE doctor_requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  doctor_id INT UNSIGNED NULL,
+  patient_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  district VARCHAR(60) NULL,
+  problem VARCHAR(500) NULL,
+  preferred_time VARCHAR(40) NULL,
+  status ENUM('new','called','booked','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_requests_status (status, created_at),
+  INDEX idx_requests_phone (phone, created_at),
+  FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE reviews (
