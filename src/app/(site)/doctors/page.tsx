@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { ArrowRight, Headset, Phone, SearchX, TriangleAlert, WifiOff } from "lucide-react";
+import { ArrowRight, Phone, SearchX, TriangleAlert, WifiOff } from "lucide-react";
 import DoctorSearch from "@/components/doctors/DoctorSearch";
 import { LocationPicker, ResultControls, type FilterState } from "@/components/doctors/DoctorFilters";
 import DoctorCard from "@/components/doctors/DoctorCard";
-import RequestForm from "@/components/doctors/RequestForm";
+import HelpFab from "@/components/doctors/HelpFab";
 import HealthIcon from "@/components/icons/HealthIcon";
 import { getLang } from "@/lib/lang";
 import { searchDoctors, type SearchResult } from "@/lib/doctors";
@@ -23,7 +23,7 @@ const T = {
     noneTitle: "No doctor found", noneText: "Try another word, or let our team find one for you.", clear: "Show all doctors",
     sampleNote: "Real doctors are being verified. These are sample cards — not real doctors.",
     errTitle: "The doctor list could not load", errText: "Please try again in a little while. For an emergency, call 999.",
-    helpTitle: "Not sure which doctor to see?", helpText: "Tell us your problem — our team will call you.", helpBtn: "Ask our team",
+   
   },
   bn: {
     metaTitle: "ডাক্তার খুঁজুন — বিশেষজ্ঞ ডাক্তারের সিরিয়াল", metaDesc: "আপনার এলাকার যাচাই করা বিশেষজ্ঞ ডাক্তার খুঁজুন। রোগের কথা লিখে খুঁজুন, ডাক্তারের যোগ্যতা ও রোগীদের রিভিউ দেখুন, দূঃখি টিমের মাধ্যমে সিরিয়াল নিন।",
@@ -33,7 +33,7 @@ const T = {
     noneTitle: "কোনো ডাক্তার পাওয়া যায়নি", noneText: "অন্য শব্দ লিখে দেখুন, অথবা আমাদের টিমকে বলুন — আমরা খুঁজে দেব।", clear: "সব ডাক্তার দেখুন",
     sampleNote: "আসল ডাক্তারদের যাচাই চলছে। এগুলো নমুনা কার্ড — আসল ডাক্তার নন।",
     errTitle: "ডাক্তারের তালিকা আনা গেল না", errText: "একটু পরে আবার চেষ্টা করুন। জরুরি হলে ৯৯৯-এ ফোন করুন।",
-    helpTitle: "কোন ডাক্তার দেখাবেন বুঝতে পারছেন না?", helpText: "সমস্যাটা জানান — আমাদের টিম আপনাকে ফোন করবে।", helpBtn: "টিমকে জানান",
+   
   },
 };
 
@@ -81,7 +81,7 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
   const pill = (on: boolean) => `inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] font-medium transition ${on ? "border-primary bg-primary text-surface" : "border-border bg-surface text-text hover:border-primary"}`;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:pt-10">
+    <div className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:pt-10">
       <h1 className="text-[1.75rem] font-semibold sm:text-4xl">{t.title}</h1>
 
       {/* search + area */}
@@ -163,22 +163,8 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
         )}
       </section>
 
-      {/* help: one quiet line, form opens on tap */}
-      {res.ok && (
-        <details className="group mt-8 rounded-card border border-border bg-surface">
-          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-ink"><Headset className="h-5 w-5" aria-hidden /></span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-medium">{t.helpTitle}</span>
-              <span className="block text-sm text-muted">{t.helpText}</span>
-            </span>
-            <span className="inline-flex min-h-11 items-center rounded-full border border-primary px-5 font-medium text-primary-ink group-open:hidden">{t.helpBtn}</span>
-          </summary>
-          <div className="border-t border-border p-4 sm:p-5">
-            <RequestForm lang={lang} general bare district={district} className="max-w-xl" />
-          </div>
-        </details>
-      )}
+      {/* floating "ask our team" — usable from anywhere on the page */}
+      {res.ok && <HelpFab lang={lang} district={district} />}
     </div>
   );
 }
