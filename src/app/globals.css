@@ -32,8 +32,8 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-heading: var(--font-jakarta), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-bn-digits), system-ui, sans-serif;
+  --font-body: var(--font-inter), var(--font-bn-digits), system-ui, sans-serif;
 
   --radius-card: 12px;
   --radius-btn: 8px;
@@ -56,15 +56,15 @@
  * এগুলো @layer-এর বাইরে, যাতে কম্পোনেন্টের leading-tight / tracking-tight ক্লাসকেও ছাপিয়ে যায়।
  */
 [lang="bn"] {
-  --font-heading: var(--font-hind), var(--font-jakarta), system-ui, sans-serif;
-  --font-body: var(--font-hind), var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-bn-digits), var(--font-hind), var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-bn-digits), var(--font-hind), var(--font-inter), system-ui, sans-serif;
   font-family: var(--font-body);
   line-height: 1.75;
 }
 [lang="bn"] :is(h1, h2, h3, h4, .font-heading) { line-height: 1.4; letter-spacing: 0; }
 [lang="bn"] :is(p, li, span, a, button, label, dd, dt) { letter-spacing: 0; }
 [lang="bn"] :is(.leading-tight, .leading-snug, .leading-none) { line-height: 1.4; }
-[lang="en"] [lang="bn"], .font-bn { font-family: var(--font-hind), system-ui, sans-serif; }
+[lang="en"] [lang="bn"], .font-bn { font-family: var(--font-bn-digits), var(--font-hind), system-ui, sans-serif; }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
