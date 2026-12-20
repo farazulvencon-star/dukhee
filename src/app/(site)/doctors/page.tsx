@@ -81,11 +81,11 @@ export default async function DoctorsPage({ searchParams }: { searchParams: SP }
   const pill = (on: boolean) => `inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] font-medium transition ${on ? "border-primary bg-primary text-surface" : "border-border bg-surface text-text hover:border-primary"}`;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:pt-10">
-      <h1 className="text-[1.75rem] font-semibold sm:text-4xl">{t.title}</h1>
+    <div className="mx-auto max-w-6xl px-4 pb-28 pt-5 sm:pt-8">
+      <h1 className="sr-only">{t.title}</h1>
 
       {/* search + area */}
-      <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_15rem]">
+      <div className="grid gap-2 sm:grid-cols-[1fr_15rem]">
         <DoctorSearch key={q} lang={lang} q={q} keep={keep} />
         <LocationPicker lang={lang} state={state} />
       </div>
