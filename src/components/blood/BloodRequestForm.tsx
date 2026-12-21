@@ -1,7 +1,6 @@
 "use client";
 
 import { startTransition, useActionState, useState, type FormEvent } from "react";
-import Link from "next/link";
 import { CheckCircle2, Loader2, ShieldCheck, X } from "lucide-react";
 import { requestBlood, type BloodRequestState } from "@/app/(site)/blood/actions";
 import { bloodGroups } from "@/lib/blood";
@@ -37,7 +36,8 @@ const T = {
 const initial: BloodRequestState = { status: "idle" };
 type Chosen = { id: number; name: string; group: string; place: string } | null;
 
-export default function BloodRequestForm({ lang, group, district, chosen, clearHref }: { lang: Lang; group?: string; district?: string | null; chosen: Chosen; clearHref: string }) {
+// bare = পপ-আপের ভেতরে (বাইরের কার্ড ও শিরোনাম ছাড়া)
+export default function BloodRequestForm({ lang, group, district, chosen, onClearDonor, bare }: { lang: Lang; group?: string; district?: string | null; chosen: Chosen; onClearDonor?: () => void; bare?: boolean }) {
   const t = T[lang];
   const [state, action, pending] = useActionState(requestBlood, initial);
   const v = state.values ?? {};
@@ -47,11 +47,11 @@ export default function BloodRequestForm({ lang, group, district, chosen, clearH
 
   if (state.status === "ok") {
     return (
-      <div role="status" className="rounded-card border border-primary bg-primary-soft p-5 text-center sm:p-6">
+      <div role="status" className={cn("rounded-card border border-primary bg-primary-soft p-5 text-center sm:p-6", bare && "border-0")}>
         <CheckCircle2 className="mx-auto h-12 w-12 text-primary-ink" aria-hidden />
         <p className="mt-3 font-heading text-xl font-bold">{t.okTitle}</p>
         <p className="mt-2">{t.ok}</p>
-        <button type="button" onClick={() => window.location.reload()} className="mt-4 min-h-11 rounded-full px-4 font-semibold text-primary-ink hover:bg-surface">{t.another}</button>
+        {!bare && <button type="button" onClick={() => window.location.reload()} className="mt-4 min-h-11 rounded-full px-4 font-semibold text-primary-ink hover:bg-surface">{t.another}</button>}
       </div>
     );
   }
@@ -66,9 +66,9 @@ export default function BloodRequestForm({ lang, group, district, chosen, clearH
   const g0 = v.group || chosen?.group || group || "";
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-card border border-border bg-surface p-5 shadow-soft sm:p-6">
-      <h2 className="font-heading text-xl font-bold leading-tight">{t.title}</h2>
-      <p className="mt-1 text-[0.95rem] text-muted">{t.lead}</p>
+    <form onSubmit={submit} noValidate className={cn(!bare && "rounded-card border border-border bg-surface p-5 shadow-soft sm:p-6")}>
+      {!bare && <h2 className="font-heading text-xl font-bold leading-tight">{t.title}</h2>}
+      <p className={cn("text-[0.95rem] text-muted", !bare && "mt-1")}>{t.lead}</p>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <input type="hidden" name="donor" value={chosen?.id ?? ""} />
 
@@ -76,7 +76,7 @@ export default function BloodRequestForm({ lang, group, district, chosen, clearH
         <div className="mt-4 flex items-center gap-3 rounded-btn border border-emergency/30 bg-emergency-soft px-3 py-2">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface font-heading font-bold text-emergency">{chosen.group}</span>
           <p className="min-w-0 flex-1 text-[0.95rem] leading-snug"><span className="block text-sm text-muted">{t.chosen}</span><span className="font-medium">{chosen.name}</span> · {chosen.place}</p>
-          <Link href={clearHref} scroll={false} aria-label={t.change} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted hover:bg-surface"><X className="h-5 w-5" aria-hidden /></Link>
+          {onClearDonor && <button type="button" onClick={onClearDonor} aria-label={t.change} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted hover:bg-surface"><X className="h-5 w-5" aria-hidden /></button>}
         </div>
       )}
 
@@ -93,7 +93,7 @@ export default function BloodRequestForm({ lang, group, district, chosen, clearH
           </div>
         </fieldset>
 
-        <div className="grid grid-cols-[auto_1fr] gap-3">
+        <div>
           <fieldset>
             <legend className="mb-1 font-semibold">{t.units}</legend>
             <div className="flex gap-2">

@@ -11,7 +11,7 @@ const ago = (days: number | null) => {
   return d.toISOString().slice(0, 10);
 };
 const S = (id: number, blood_group: BloodGroup, district: string, area: string, area_bn: string, gender: "male" | "female", daysAgo: number | null) => ({
-  id, name: "Sample donor", name_bn: "নমুনা রক্তদাতা", blood_group, district, area, area_bn, gender, last_donated: ago(daysAgo), verified: true,
+  id, name: "Sample donor", name_bn: "নমুনা রক্তদাতা", blood_group, district, area, area_bn, gender, last_donated: ago(daysAgo), verified: false,
 });
 
 export type SampleDonor = Donor & { name_bn: string; area_bn: string };
