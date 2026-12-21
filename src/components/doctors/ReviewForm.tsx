@@ -83,8 +83,8 @@ export default function ReviewForm({ lang, targetId, target = "doctor", sample, 
           </div>
         </div>
         <div className="flex gap-2">
-          <Link href={`/login?next=${next}`} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-primary px-6 font-medium text-surface transition hover:bg-primary-hover sm:flex-none">{t.login}</Link>
-          <Link href={`/register?next=${next}`} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-border px-5 font-medium transition hover:bg-surface sm:flex-none">{t.register}</Link>
+          <Link href={`/login?next=${next}`} className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-5 font-medium text-surface transition hover:bg-primary-hover sm:flex-none">{t.login}</Link>
+          <Link href={`/register?next=${next}`} className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-border px-4 font-medium transition hover:bg-surface sm:flex-none">{t.register}</Link>
         </div>
       </div>
     );

@@ -132,10 +132,36 @@ CREATE TABLE blood_donors (
   user_id INT UNSIGNED PRIMARY KEY,
   blood_group ENUM('A+','A-','B+','B-','AB+','AB-','O+','O-') NOT NULL,
   district VARCHAR(60) NOT NULL,
+  area VARCHAR(80) NULL, -- 006
   last_donated DATE,
-  show_phone BOOLEAN NOT NULL DEFAULT FALSE,
+  show_phone BOOLEAN NOT NULL DEFAULT FALSE, -- ব্যবহার হয় না: নম্বর কখনো পাবলিক নয়
+  gender ENUM('male','female') NULL, -- 006
+  status ENUM('active','paused') NOT NULL DEFAULT 'active', -- 006
+  verified BOOLEAN NOT NULL DEFAULT FALSE, -- 006
+  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP, -- 006
+  updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- 006
   INDEX (blood_group, district),
+  INDEX idx_donors_status (status, blood_group, district),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 006: রক্তের অনুরোধ — দূঃখি টিম রক্তদাতাকে ফোন করে ব্যবস্থা করে
+CREATE TABLE blood_requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  donor_user_id INT UNSIGNED NULL,
+  blood_group ENUM('A+','A-','B+','B-','AB+','AB-','O+','O-') NOT NULL,
+  district VARCHAR(60) NULL,
+  hospital VARCHAR(160) NULL,
+  units TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  needed ENUM('now','today','tomorrow','week') NOT NULL DEFAULT 'today',
+  note VARCHAR(500) NULL,
+  contact_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  status ENUM('new','calling','arranged','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_blood_requests_status (status, created_at),
+  INDEX idx_blood_requests_phone (phone, created_at),
+  FOREIGN KEY (donor_user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE health_cards (

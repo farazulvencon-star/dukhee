@@ -12,7 +12,7 @@ const T = {
   bn: { loc: "আপনার এলাকা", all: "সারা বাংলাদেশ", gender: "ডাক্তার", any: "যেকোনো ডাক্তার", female: "মহিলা ডাক্তার", male: "পুরুষ ডাক্তার", sort: "সাজান", best: "মানানসই আগে", rating: "রেটিং বেশি", exp: "অভিজ্ঞতা বেশি", fee: "ফি কম" },
 };
 
-export type FilterState = { q: string; district: string; specialty?: string; gender?: string; type?: string; emergency?: string; sort: string };
+export type FilterState = { q: string; district: string; specialty?: string; gender?: string; type?: string; emergency?: string; group?: string; avail?: string; sort: string };
 
 function usePush(state: FilterState, path = "/doctors") {
   const router = useRouter();
