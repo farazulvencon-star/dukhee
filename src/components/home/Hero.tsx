@@ -112,19 +112,19 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
       </Link>
 
       {/* Headline, one line, one button — directly on the video */}
-      <div className="relative mx-auto mt-[clamp(1.5rem,5svh,4rem)] max-w-4xl px-4 pb-10 text-center [text-shadow:0_1px_14px_var(--color-surface)]">
+      <div className="relative mx-auto mt-[clamp(1.5rem,5svh,4rem)] max-w-4xl px-4 pb-10 text-center">
         <h1 className={cn(
           "animate-fade-up font-heading font-bold tracking-tight text-text [text-wrap:balance]",
-          lang === "bn" ? "text-[clamp(2.1rem,min(6vw,8svh),4.25rem)] leading-[1.3]" : "text-[clamp(2.1rem,min(5.6vw,8.5svh),4.5rem)] leading-[1.1]",
+          lang === "bn" ? "text-[clamp(2rem,min(5.6vw,7.5svh),4rem)] leading-[1.35]" : "text-[clamp(2rem,min(5.2vw,8svh),4.25rem)] leading-[1.15]",
         )}>
-          {t.h1a}{" "}
+          {t.h1a}<br />
           {/* The promise, highlighted with a colour band that sweeps in */}
-          <span className="hero-hl text-primary-ink">{t.h1b}</span>
+          <span className="hero-hl">{t.h1b}</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg font-medium text-text/85 sm:text-xl">{t.lead}</p>
+        <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-text [text-wrap:balance] sm:mt-6 sm:text-xl">{t.lead}</p>
         <Link
           href="/doctors"
-          className="mt-[clamp(1.25rem,4svh,2.5rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary px-9 text-lg font-bold text-surface shadow-[0_14px_34px_-10px_var(--color-primary)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-primary-hover [text-shadow:none]"
+          className="mt-[clamp(1.5rem,4.5svh,2.75rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary px-9 text-lg font-bold text-surface shadow-[0_14px_34px_-10px_var(--color-primary)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-primary-hover"
         >
           <Search className="h-5 w-5" aria-hidden /> {t.find}
         </Link>
