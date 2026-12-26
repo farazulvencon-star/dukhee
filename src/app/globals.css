@@ -502,30 +502,3 @@ html:not(.hero-past) .site:has(#hero) .social-rail { opacity: 0; visibility: hid
   .hero-hl { animation: hlSweep 0.9s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   @keyframes hlSweep { from { background-size: 0% 100%; } }
 }
-
-/* ===== হিরোর গল্প চলে (HeroScene, ১৬ সেকেন্ডে এক চক্র) =====
-   ০–৫.৫সে: মা-ছেলে হাসপাতাল থেকে হেঁটে আসেন ("বেড নেই" কাগজ একটু নড়ে) → বেঞ্চে বসেন ("বন্ধ" দোলে)
-   → সন্ধ্যা নামে → ৮–১০সে: সহকারী ডান দিক থেকে হেঁটে আসেন → "আমরা আছি" → থামা → আবার শুরু।
-   চলাচল কমাও = শেষ দৃশ্য স্থির। হিরো পার হলে থেমে থাকে। */
-.hs-walk, .hs-dusk { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .hs-walk { animation: hsWalk 16s linear infinite; }
-  .hs-bob { animation: hsBob 0.5s ease-in-out infinite alternate; }
-  .hs-pair { animation: hsPair 16s linear infinite; }
-  .hs-dusk { animation: hsDusk 16s ease-in-out infinite; }
-  .hs-helper { animation: hsHelper 16s linear infinite; }
-  .hs-helper-bob { animation: hsHelperBob 16s linear infinite; }
-  .hs-bubble { transform-box: fill-box; transform-origin: 30% 100%; animation: hsBubble 16s ease-out infinite; }
-  .hs-nobed { transform-box: fill-box; transform-origin: 50% 0; animation: hsWiggle 16s ease-in-out infinite; }
-  .hs-closed { transform-box: fill-box; transform-origin: 50% 0; animation: hsSwing 16s ease-in-out infinite; }
-  html.hero-past #hero svg * { animation-play-state: paused; }
-}
-@keyframes hsWalk { 0% { opacity: 0; transform: translateX(0); } 3% { opacity: 1; } 34% { opacity: 1; transform: translateX(690px); } 37%, 100% { opacity: 0; transform: translateX(690px); } }
-@keyframes hsBob { to { transform: translateY(-3px); } }
-@keyframes hsPair { 0%, 34% { opacity: 0; } 37%, 93% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes hsDusk { 0%, 37% { opacity: 0; } 46%, 68% { opacity: 0.08; } 80%, 100% { opacity: 0; } }
-@keyframes hsHelper { 0%, 48% { opacity: 0; transform: translateX(420px); } 50% { opacity: 1; } 64% { transform: translateX(0); } 93% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(0); } }
-@keyframes hsHelperBob { 0%, 50% { transform: none; } 52%, 56%, 60% { transform: translateY(-3px); } 54%, 58%, 62%, 100% { transform: none; } }
-@keyframes hsBubble { 0%, 65% { opacity: 0; transform: scale(0.4); } 69% { opacity: 1; transform: scale(1.08); } 72%, 93% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
-@keyframes hsWiggle { 0%, 4% { transform: none; } 6% { transform: rotate(3deg); } 8% { transform: rotate(-3deg); } 10% { transform: rotate(2deg); } 12%, 100% { transform: none; } }
-@keyframes hsSwing { 0%, 28% { transform: none; } 31% { transform: rotate(4deg); } 34% { transform: rotate(-3deg); } 37% { transform: rotate(2deg); } 40%, 100% { transform: none; } }

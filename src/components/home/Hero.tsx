@@ -53,7 +53,7 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
       {/* The drawing: on phones under the text (right part shows: the bench and the helper);
           from md up it sits behind the text at the bottom, like lemonade.com (centre of the drawing is kept low) */}
       <div className="pointer-events-none relative order-last mt-auto h-[clamp(12rem,calc(100svh-32rem),21rem)] w-full md:absolute md:inset-x-0 md:bottom-0 md:order-none md:mt-0 md:h-[min(37.5vw,62svh)]">
-        <HeroScene lang={lang} className="absolute bottom-0 right-0 h-full w-full min-w-[56rem]" />
+        <HeroScene lang={lang} className="absolute bottom-0 left-0 h-full w-full min-w-[56rem] md:left-auto md:right-0" />
       </div>
 
       {/* Top row: plain text links · language + account */}
