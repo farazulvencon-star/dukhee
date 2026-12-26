@@ -37,6 +37,109 @@ const cloud = (x: number, y: number, s = 1) =>
 
 const bush = (x: number, w: number) => `M${x} 580c0-26 22-34 36-24c6-22 40-24 48-2c18-10 ${w - 70} 4 ${w - 84} 26z`;
 
+
+// ---- People, drawn with real body proportions (head ≈ 1/7.5 of the height). Each is drawn
+// around its own origin: the ground under the hip (seated) or between the feet (standing).
+const SKIN = "fill-surface stroke-muted/70";
+const CLOTH = "fill-surface stroke-muted/70";
+const HAIR = "fill-muted/45 stroke-muted/70";
+const FOLD = "stroke-muted/35";
+
+// Son: sits bent forward, elbows on his knees, hands clasped, head down — worn out.
+function Son({ x }: { x: number }) {
+  const leg = "M-14 -100C6 -102 28 -101 44 -98C52 -97 54 -90 52 -84L50 -12C56 -10 64 -8 68 -6C72 -5 72 0 68 0L36 0L36 -8L36 -74C35 -80 32 -82 26 -82L-14 -82Z";
+  const shoe = "M36 -12L50 -12C56 -10 64 -8 68 -6C72 -5 72 0 68 0L36 0Z";
+  return (
+    <g transform={`translate(${x} 580) scale(0.8)`}>
+      <g transform="translate(-7 -2)" opacity={0.75}>
+        <path d={leg} className={CLOTH} /><path d={shoe} className="fill-muted/25 stroke-muted/70" />
+      </g>
+      <path d={leg} className={CLOTH} /><path d={shoe} className="fill-muted/25 stroke-muted/70" />
+      <path d="M8 -92C20 -94 32 -94 42 -92" className={FOLD} />
+      {/* shirt, back rounded forward */}
+      <path d="M-16 -82C-21 -112 -11 -140 10 -152C18 -157 28 -154 32 -146C34 -132 31 -112 27 -98L21 -86Z" className={CLOTH} />
+      <path d="M-6 -120C-2 -110 2 -100 4 -88" className={FOLD} />
+      {/* neck and head, bowed */}
+      <path d="M17 -151L22 -163L31 -160L29 -149Z" className={SKIN} />
+      <path d="M20 -176C20 -190 38 -194 44 -182C47 -176 47 -172 48 -168L51 -163L47 -161C47 -158 45 -156 44 -154C40 -150 33 -152 28 -156C22 -160 20 -168 20 -176Z" className={SKIN} />
+      <path d="M19 -175C18 -192 40 -197 46 -182C41 -186 32 -186 27 -180C24 -176 22 -172 21 -167Z" className={HAIR} />
+      <ellipse cx={28} cy={-169} rx={3} ry={4} className={SKIN} strokeWidth={1.6} />
+      <path d="M38 -172q3 2 6 0" className="stroke-muted/70" strokeWidth={1.6} />
+      {/* arm resting on the thigh, hands together */}
+      <path d="M14 -146C18 -130 26 -114 34 -104C38 -100 44 -101 46 -105L57 -118C60 -122 56 -127 52 -124L42 -114C36 -124 30 -136 28 -146Z" className={CLOTH} />
+      <path d="M50 -127C56 -132 64 -128 62 -121C60 -116 55 -115 51 -118Z" className={SKIN} />
+    </g>
+  );
+}
+
+// Mother: older woman in a sari, the end over her head, glasses, both hands on her stick.
+function Mother({ x }: { x: number }) {
+  return (
+    <g transform={`translate(${x} 580) scale(0.8)`}>
+      {/* stick */}
+      <path d="M57 -138L63 0" className="stroke-muted/70" strokeWidth={3.2} />
+      <path d="M50 -138C50 -147 61 -148 58 -138" className="stroke-muted/70" strokeWidth={3.2} />
+      {/* sari over the legs, falling to the ankles */}
+      <path d="M-16 -100C4 -102 24 -100 40 -97C48 -95 51 -89 49 -80C50 -56 52 -28 56 -6L28 -4C30 -30 30 -58 28 -78L-16 -82Z" className={CLOTH} />
+      <path d="M38 -78C40 -54 42 -30 44 -6M46 -72C47 -48 49 -28 51 -7" className={FOLD} />
+      <path d="M40 -6C50 -7 60 -4 64 0L38 0Z" className={SKIN} />
+      {/* upper body, a little bent */}
+      <path d="M-16 -84C-20 -110 -16 -136 -2 -150C6 -156 18 -154 24 -146C28 -130 28 -112 26 -98L-16 -96Z" className={CLOTH} />
+      <path d="M-4 -148C6 -126 14 -110 26 -100" className={FOLD} />
+      {/* face */}
+      <path d="M2 -166C2 -180 20 -184 26 -174C29 -170 29 -167 30 -164L33 -159L29 -157C29 -154 28 -152 26 -150C22 -146 15 -147 11 -151C5 -155 2 -160 2 -166Z" className={SKIN} />
+      <circle cx={24} cy={-166} r={3.4} className="stroke-muted/70" strokeWidth={1.4} />
+      <path d="M20.6 -166H14" className="stroke-muted/70" strokeWidth={1.4} />
+      <path d="M24 -155q2 1 4 -1" className="stroke-muted/60" strokeWidth={1.4} />
+      {/* the sari end, over her head and down her back */}
+      <path d="M29 -176C24 -190 -2 -190 -6 -170C-10 -152 -16 -128 -20 -100L-13 -100C-9 -124 -3 -144 3 -156C1 -166 6 -176 14 -178C20 -179 25 -178 29 -176Z" className={CLOTH} />
+      <path d="M-2 -160C-6 -140 -10 -122 -14 -104" className={FOLD} />
+      {/* arms forward, hands on the stick */}
+      <path d="M4 -140C8 -124 16 -112 26 -108L47 -121C51 -124 49 -130 44 -128L28 -118C22 -124 18 -134 16 -142Z" className={CLOTH} />
+      <path d="M44 -133C50 -137 57 -133 56 -127C55 -122 49 -121 45 -124Z" className={SKIN} />
+    </g>
+  );
+}
+
+// The Dukhee helper: walking up to them, one hand held out, phone in the other — the only colour.
+function Helper({ x }: { x: number }) {
+  const P = "fill-primary-soft stroke-primary";
+  const PS = "fill-surface stroke-primary";
+  return (
+    <g transform={`translate(${x} 580) scale(1.05)`}>
+      {/* back leg, then front leg stepping towards them */}
+      <path d="M0 -94L16 -94C17 -64 18 -36 18 -9L6 -9C6 -36 3 -64 0 -94Z" className={PS} />
+      <path d="M5 -10L18 -10C24 -8 28 -4 28 0L4 0Z" className="fill-primary/30 stroke-primary" />
+      <path d="M-15 -94L4 -94C2 -64 -6 -34 -12 -9L-26 -9C-22 -36 -18 -66 -15 -94Z" className={PS} />
+      <path d="M-26 -10L-12 -10C-12 -4 -12 0 -14 0L-36 0C-38 -4 -34 -8 -26 -10Z" className="fill-primary/30 stroke-primary" />
+      {/* arm with the phone */}
+      <path d="M20 -134C24 -120 26 -108 26 -100L20 -100C18 -110 16 -122 15 -134Z" className={PS} />
+      <rect x={19} y={-106} width={10} height={17} rx={2} className={P} />
+      {/* polo shirt */}
+      <path d="M-22 -146C-18 -152 -8 -154 0 -154C10 -154 18 -152 22 -146L20 -118C19 -106 18 -98 18 -90L-16 -90C-16 -100 -18 -112 -20 -122Z" className={P} />
+      <path d="M18 -149C24 -146 26 -140 26 -133L16 -131Z" className={P} />
+      <path d="M-16 -97H18" className="stroke-primary/60" />
+      <path d="M-7 -153L0 -143L7 -153" className="stroke-primary" />
+      {/* lanyard and ID card */}
+      <path d="M-5 -151L2 -124L9 -151" className="stroke-primary/70" strokeWidth={1.6} />
+      <rect x={-3} y={-126} width={11} height={14} rx={2} className="fill-surface stroke-primary" strokeWidth={1.8} />
+      <path d="M12 -136c2-3 6-2 6 1.5c0 3-6 6-6 6s-6-3-6-6c0-3.5 4-4.5 6-1.5z" className="fill-primary stroke-primary" strokeWidth={1.2} />
+      {/* head */}
+      <path d="M-5 -154L-5 -162L5 -162L6 -154Z" className={PS} />
+      <ellipse cx={-1} cy={-172} rx={10.5} ry={12.5} className={PS} />
+      <path d="M-11.5 -173C-13 -188 10 -191 11 -175C7 -181 -3 -182 -11.5 -173Z" className="fill-text/70 stroke-text/70" />
+      <ellipse cx={9} cy={-170} rx={2.4} ry={3.6} className={PS} strokeWidth={1.4} />
+      <circle cx={-6} cy={-171} r={1.3} className="fill-primary-ink stroke-primary-ink" strokeWidth={0.6} />
+      <circle cx={1.5} cy={-171} r={1.3} className="fill-primary-ink stroke-primary-ink" strokeWidth={0.6} />
+      <path d="M-6 -165Q-2.5 -162.5 1 -165" className="stroke-primary" strokeWidth={1.6} />
+      {/* arm held out to them */}
+      <path d="M-22 -136C-32 -132 -42 -128 -50 -126L-62 -128C-66 -127 -66 -121 -62 -120L-48 -118C-38 -120 -28 -124 -18 -128Z" className={PS} />
+      <path d="M-24 -148C-30 -146 -36 -140 -37 -133L-26 -128C-24 -134 -21 -138 -17 -141Z" className={P} />
+      <path d="M-62 -129C-70 -131 -75 -125 -71 -120L-61 -119Z" className={PS} />
+    </g>
+  );
+}
+
 export default function HeroScene({ lang, className }: { lang: Lang; className?: string }) {
   const t = T[lang];
   return (
@@ -77,8 +180,8 @@ export default function HeroScene({ lang, className }: { lang: Lang; className?:
         <Windows x={88} y={360} cols={2} rows={1} gapX={74} gapY={0} />
         <Windows x={290} y={360} cols={2} rows={1} gapX={74} gapY={0} />
         {/* glass doors */}
-        <rect x={186} y={430} width={128} height={150} className={LINE} />
-        <path d="M250 430v150M238 520v18M262 520v18" className="stroke-muted/60" />
+        <rect x={186} y={408} width={128} height={172} className={LINE} />
+        <path d="M250 408v172M238 516v18M262 516v18" className="stroke-muted/60" />
         <rect x={170} y={572} width={160} height={8} className={LINE} />
         {/* paper taped on the door */}
         <g transform="rotate(-5 250 470)">
@@ -112,64 +215,26 @@ export default function HeroScene({ lang, className }: { lang: Lang; className?:
 
       {/* Right: the bench, and the son and mother waiting alone */}
       <g id="hs-bench">
-        <rect x={998} y={452} width={196} height={12} rx={4} className={LINE} />
-        <path d="M1010 464v36M1182 464v36" className="stroke-muted/60" />
-        <rect x={990} y={500} width={212} height={14} rx={4} className={LINE} />
-        <path d="M1006 514v66M1186 514v66" className="stroke-muted/60" />
+        <rect x={998} y={470} width={196} height={12} rx={4} className={LINE} />
+        <path d="M1010 482v34M1182 482v34" className="stroke-muted/60" />
+        <rect x={990} y={516} width={212} height={13} rx={4} className={LINE} />
+        <path d="M1006 529v51M1186 529v51" className="stroke-muted/60" />
       </g>
 
       <g id="hs-pair">
-        {/* Mother: sari with the end over her head, a walking stick */}
-        <path d="M1024 578l2-78h58l4 78z" className={LINE} />
-        <path d="M1030 446l-6 56h64l-6-56z" className={LINE} />
-        <circle cx={1056} cy={424} r={13} className={LINE} />
-        <path d="M1040 432c-6-34 38-38 32 0l8 24l-10-4" className="fill-surface stroke-muted/60" />
-        <path d="M1040 432l-8 24l10-4" className="stroke-muted/60" />
-        <path d="M1052 428q4 3 8 0" className="stroke-muted/60" strokeWidth={1.8} />
-        <path d="M1034 520q26 10 50 0" className="stroke-muted/35" />
-        <path d="M1082 454l14 30" className="stroke-muted/60" />
-        <circle cx={1097} cy={488} r={5} className={LINE} />
-        <path d="M1098 470l6 110" className="stroke-muted/70" strokeWidth={3} />
-        <ellipse cx={1042} cy={580} rx={11} ry={4} className={LINE} />
-        <ellipse cx={1070} cy={580} rx={11} ry={4} className={LINE} />
-
-        {/* Son: head bowed, hands clasped between his knees */}
-        <rect x={1116} y={500} width={22} height={76} rx={6} className={LINE} />
-        <rect x={1142} y={500} width={22} height={76} rx={6} className={LINE} />
-        <ellipse cx={1125} cy={579} rx={13} ry={4} className={LINE} />
-        <ellipse cx={1156} cy={579} rx={13} ry={4} className={LINE} />
-        <path d="M1114 448l-4 56h60l-4-56z" className={LINE} />
-        <path d="M1128 448l12 10l12-10" className="stroke-muted/50" />
-        <path d="M1116 456l12 50M1164 456l-12 50" className="stroke-muted/60" />
-        <circle cx={1140} cy={508} r={7} className={LINE} />
-        <circle cx={1140} cy={434} r={15} className={LINE} />
-        <path d="M1126 428c0-16 28-18 28 0" className="stroke-muted/60" strokeWidth={4} />
-        <path d="M1134 442q6-3 12 0" className="stroke-muted/60" strokeWidth={1.8} />
-
         {/* Report file left on the bench */}
-        <rect x={1172} y={486} width={26} height={16} rx={2} className={LINE} />
-        <path d="M1177 492h16" className="stroke-muted/40" strokeWidth={1.6} />
+        <rect x={996} y={502} width={28} height={14} rx={2} className={LINE} />
+        <path d="M1001 508h18" className="stroke-muted/40" strokeWidth={1.6} />
+        <Mother x={1046} />
+        <Son x={1112} />
       </g>
 
       {/* The Dukhee helper — the only colour in the picture */}
       <g id="hs-helper">
-        <rect x={1196} y={318} width={124} height={40} rx={20} className="fill-primary-soft stroke-primary" />
-        <path d="M1236 358l-8 12l18-12" className="fill-primary-soft stroke-primary" />
-        <text x={1258} y={344} textAnchor="middle" className="fill-primary-ink" fontSize={19} fontWeight={700}>{t.here}</text>
-        <rect x={1240} y={490} width={18} height={86} rx={6} className="fill-surface stroke-primary" />
-        <rect x={1262} y={490} width={18} height={86} rx={6} className="fill-surface stroke-primary" />
-        <ellipse cx={1246} cy={579} rx={12} ry={4} className="fill-surface stroke-primary" />
-        <ellipse cx={1274} cy={579} rx={12} ry={4} className="fill-surface stroke-primary" />
-        <path d="M1236 412l-6 80h60l-6-80z" className="fill-primary-soft stroke-primary" />
-        <path d="M1248 412l12 14l12-14" className="stroke-primary" />
-        <path d="M1272 440c3-4 9-2 8 3c-1 4-8 8-8 8s-7-4-8-8c-1-5 5-7 8-3z" className="fill-primary stroke-primary" strokeWidth={1.4} />
-        <circle cx={1260} cy={394} r={15} className="fill-surface stroke-primary" />
-        <path d="M1246 388c2-16 26-18 28 0" className="stroke-primary" strokeWidth={4} />
-        {/* one hand reaching out to them, the other with a phone */}
-        <path d="M1238 420l-34 26" className="stroke-primary" />
-        <circle cx={1200} cy={449} r={5} className="fill-surface stroke-primary" />
-        <path d="M1284 420l10 42" className="stroke-primary" />
-        <rect x={1288} y={460} width={14} height={22} rx={3} className="fill-primary-soft stroke-primary" />
+        <rect x={1176} y={330} width={124} height={40} rx={20} className="fill-primary-soft stroke-primary" />
+        <path d="M1216 370l-8 12l18-12" className="fill-primary-soft stroke-primary" />
+        <text x={1238} y={356} textAnchor="middle" className="fill-primary-ink" fontSize={19} fontWeight={700}>{t.here}</text>
+        <Helper x={1244} />
       </g>
 
       {/* Far right: the clinic with its gate shut */}
@@ -178,13 +243,13 @@ export default function HeroScene({ lang, className }: { lang: Lang; className?:
         <rect x={1326} y={270} width={272} height={16} rx={3} className={LINE} />
         <rect x={1378} y={300} width={168} height={40} rx={6} className={LINE} />
         <text x={1462} y={328} textAnchor="middle" className="fill-muted" fontSize={22} fontWeight={700} letterSpacing={lang === "en" ? 3 : 0}>{t.clinic}</text>
-        <Windows x={1364} y={358} cols={3} rows={1} gapX={74} gapY={0} h={38} />
-        <rect x={1386} y={430} width={152} height={150} className={LINE} />
-        <path d="M1398 430v150M1410 430v150M1422 430v150M1434 430v150M1446 430v150M1458 430v150M1470 430v150M1482 430v150M1494 430v150M1506 430v150M1518 430v150M1530 430v150" className="stroke-muted/35" strokeWidth={1.6} />
-        <path d="M1386 470l152 60M1538 470l-152 60" className="stroke-muted/35" strokeWidth={1.6} />
-        <path d="M1432 452l-8 22M1492 452l8 22" className="stroke-muted/60" />
-        <rect x={1416} y={472} width={92} height={34} rx={4} className="fill-surface stroke-muted/70" />
-        <text x={1462} y={496} textAnchor="middle" className="fill-text" fontSize={20} fontWeight={700}>{t.closed}</text>
+        <Windows x={1364} y={352} cols={3} rows={1} gapX={74} gapY={0} h={32} />
+        <rect x={1386} y={400} width={152} height={180} className={LINE} />
+        <path d="M1398 400v180M1410 400v180M1422 400v180M1434 400v180M1446 400v180M1458 400v180M1470 400v180M1482 400v180M1494 400v180M1506 400v180M1518 400v180M1530 400v180" className="stroke-muted/35" strokeWidth={1.6} />
+        <path d="M1386 450l152 70M1538 450l-152 70" className="stroke-muted/35" strokeWidth={1.6} />
+        <path d="M1432 446l-8 22M1492 446l8 22" className="stroke-muted/60" />
+        <rect x={1416} y={466} width={92} height={34} rx={4} className="fill-surface stroke-muted/70" />
+        <text x={1462} y={490} textAnchor="middle" className="fill-text" fontSize={20} fontWeight={700}>{t.closed}</text>
       </g>
       <path d={bush(1520, 100)} className={LINE} />
     </svg>

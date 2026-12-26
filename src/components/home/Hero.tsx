@@ -12,12 +12,12 @@ import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
-    h1: "No one should run from hospital to hospital alone.",
+    h1a: "Hospital to hospital,", h1b: "never alone again.",
     lead: "Verified doctors, honest reviews — and our team by your side.",
     find: "Find a Doctor", login: "Log In", account: "My Account", home: "Dukhee — Home", nav: "Main menu",
   },
   bn: {
-    h1: "হাসপাতালে হাসপাতালে আর একা ছুটতে হবে না",
+    h1a: "হাসপাতালে হাসপাতালে", h1b: "আর একা ছুটতে হবে না",
     lead: "যাচাই করা ডাক্তার, সত্যি রিভিউ — আর সবসময় পাশে আমাদের টিম।",
     find: "ডাক্তার খুঁজুন", login: "লগ ইন", account: "আমার অ্যাকাউন্ট", home: "দূঃখি — হোম", nav: "মূল মেনু",
   },
@@ -95,7 +95,9 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
           "animate-fade-up font-heading font-bold tracking-tight text-text [text-wrap:balance]",
           lang === "bn" ? "text-[clamp(2.1rem,min(6vw,8svh),4.25rem)] leading-[1.3]" : "text-[clamp(2.1rem,min(5.6vw,8.5svh),4.5rem)] leading-[1.1]",
         )}>
-          {t.h1}
+          {t.h1a}{" "}
+          {/* The promise, highlighted with a colour band that sweeps in */}
+          <span className="hero-hl text-primary-ink">{t.h1b}</span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted sm:text-xl">{t.lead}</p>
         <Link
