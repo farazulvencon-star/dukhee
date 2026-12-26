@@ -1,35 +1,67 @@
 "use client";
 
 import { useState } from "react";
-import { BadgeCheck, Search, ShieldCheck } from "lucide-react";
-import Button from "../Button";
+import Link from "next/link";
+import { ChevronDown, Droplet, HeartPulse, Search, ShieldCheck, Star } from "lucide-react";
+import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
-    badge: "Trusted care for Bangladesh", h1a: "Healthcare for", h1b: "everyone",
-    lead: "Verified doctors, honest reviews and affordable care — all in one place.",
-    cta: "Find a Doctor", c1: "BMDC verified", c2: "Approved reviews only", f1: "Verified doctors", f2: "BMDC checked",
+    h1a: "Healthcare", h1b: "for everyone.",
+    lead: "Verified doctors, honest reviews and blood donors — all in one place.",
+    find: "Find a Doctor",
+    b1: ["BMDC", "Verified doctors"], b2: ["Real", "Patient reviews"], b3: ["Blood", "Donors via our team"],
+    more: "See more",
   },
   bn: {
-    badge: "বাংলাদেশের জন্য বিশ্বস্ত চিকিৎসাসেবা", h1a: "সবার জন্য", h1b: "চিকিৎসাসেবা",
-    lead: "যাচাই করা ডাক্তার, সত্যিকারের রোগীর রিভিউ আর কম খরচে চিকিৎসা — গ্রাম থেকে শহর, সব এক জায়গায়।",
-    cta: "ডাক্তার খুঁজুন", c1: "BMDC দিয়ে যাচাই করা", c2: "শুধু অনুমোদিত রিভিউ", f1: "যাচাই করা ডাক্তার", f2: "BMDC দিয়ে যাচাই",
+    h1a: "সুস্থতা", h1b: "হোক সবার।",
+    lead: "যাচাই করা ডাক্তার, রোগীর সত্যি রিভিউ আর রক্তদাতা — সব এক জায়গায়।",
+    find: "ডাক্তার খুঁজুন",
+    b1: ["BMDC", "যাচাই করা ডাক্তার"], b2: ["সত্যি", "রোগীর রিভিউ"], b3: ["রক্ত", "টিমের মাধ্যমে রক্তদাতা"],
+    more: "নিচে দেখুন",
   },
 };
 
-// Full-width hero: the video covers the whole section, with a light overlay so the
-// theme stays light and the text stays readable.
+type Bubble = { href: string; icon: React.ReactNode; big: string; small: string; className: string; blood?: boolean };
+
+// Round, see-through bubble that floats over the video (desktop).
+function FloatBubble({ b, delay }: { b: Bubble; delay: string }) {
+  return (
+    <Link
+      href={b.href}
+      style={{ animationDelay: delay }}
+      className={cn(
+        "absolute flex flex-col items-center justify-center rounded-full bg-overlay/45 text-center text-surface shadow-lift backdrop-blur-md transition hover:bg-overlay/60 motion-safe:animate-[trFloat_6s_ease-in-out_infinite]",
+        b.className,
+      )}
+    >
+      <span className={cn("grid h-11 w-11 place-items-center rounded-full", b.blood ? "bg-emergency" : "bg-primary")}>{b.icon}</span>
+      <span className="mt-2 font-heading text-2xl font-extrabold leading-none xl:text-[1.7rem]">{b.big}</span>
+      <span className="mt-1 max-w-[9.5rem] text-[0.95rem] font-medium leading-snug text-surface/90">{b.small}</span>
+    </Link>
+  );
+}
+
+// Full-bleed hero: the video fills the section with a teal tint, round bubbles float on it,
+// and a big headline sits where the video fades into the page.
 // Video: Mixkit #28149 (free licence) — public/hero.mp4 + hero.webm; animated gradient if both fail.
 export default function Hero({ lang }: { lang: Lang }) {
   const t = T[lang];
   const [videoOk, setVideoOk] = useState(true);
+  const ic = "h-5 w-5 text-surface";
+
+  const bubbles: Bubble[] = [
+    { href: "/doctors", icon: <ShieldCheck className={ic} />, big: t.b1[0], small: t.b1[1], className: "left-[2%] top-0 h-52 w-52" },
+    { href: "/doctors", icon: <Star className={ic} />, big: t.b2[0], small: t.b2[1], className: "left-[15%] top-[200px] h-44 w-44" },
+    { href: "/blood", icon: <Droplet className={ic} />, big: t.b3[0], small: t.b3[1], className: "right-[15%] top-[220px] h-44 w-44", blood: true },
+  ];
 
   return (
     <section data-no-reveal className="hero-fallback relative isolate overflow-hidden">
       {videoOk && (
         <video
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
           autoPlay
           muted
           loop
@@ -44,40 +76,78 @@ export default function Hero({ lang }: { lang: Lang }) {
           <source src="/hero.webm" type="video/webm" onError={() => setVideoOk(false)} />
         </video>
       )}
-      {/* Light overlay: from the bottom on mobile, from the left on desktop */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-surface via-surface/85 to-surface/20 md:bg-gradient-to-r md:from-surface md:via-surface/80 md:to-surface/0" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-background to-transparent" />
+      {/* Teal tint over the video, then a soft fade into the page at the bottom */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-primary-ink/70 via-primary/45 to-primary/20" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[48%] bg-gradient-to-t from-background via-background/95 to-transparent" />
 
-      <div className="mx-auto flex min-h-[560px] max-w-6xl items-end px-4 pb-12 pt-48 sm:min-h-[580px] md:items-center md:py-20">
-        <div className="max-w-xl animate-fade-up">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-primary-ink shadow-soft">
-            <BadgeCheck className="h-4 w-4" aria-hidden /> {t.badge}
+      {/* Logo tab hanging from the top */}
+      <div aria-hidden className="mx-auto flex w-fit items-center gap-3 rounded-b-[1.75rem] bg-primary px-7 py-4 shadow-lift sm:px-12 sm:py-6">
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface text-primary-ink sm:h-12 sm:w-12">
+          <HeartPulse className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.25} />
+        </span>
+        <span className="flex flex-col">
+          <span className="font-heading text-2xl font-extrabold leading-none tracking-tight text-surface sm:text-[2rem]">Dukhee</span>
+          <span lang="bn" className="mt-1 text-sm font-semibold leading-none text-surface/90">দূঃখি</span>
+        </span>
+      </div>
+
+      <div className="relative mx-auto max-w-6xl px-4">
+        {/* Desktop: bubbles float in their own zone above the headline, so they never cover it */}
+        <div className="relative mt-6 hidden h-[380px] lg:block">
+        {bubbles.map((b, i) => <FloatBubble key={i} b={b} delay={`${i * -1.7}s`} />)}
+
+        {/* Main call: big round button with soft rings (desktop) */}
+        <Link
+          href="/doctors"
+          className="group absolute right-[2%] top-0 flex h-56 w-56 items-center justify-center"
+        >
+          <span aria-hidden className="absolute inset-0 rounded-full border-2 border-surface/70 motion-safe:animate-[trRipple_2.6s_ease-out_infinite]" />
+          <span aria-hidden className="absolute inset-0 rounded-full border-2 border-surface/50 motion-safe:animate-[trRipple_2.6s_ease-out_1.3s_infinite]" />
+          <span className="relative flex h-full w-full flex-col items-center justify-center rounded-full bg-overlay/50 text-surface shadow-lift backdrop-blur-md transition group-hover:bg-primary">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-primary transition group-hover:bg-surface">
+              <Search className="h-6 w-6 text-surface group-hover:text-primary-ink" />
+            </span>
+            <span className="mt-3 font-heading text-[1.7rem] font-extrabold leading-tight">{t.find}</span>
           </span>
-          <h1 className="mt-4 text-[2.4rem] font-extrabold leading-[1.08] text-primary-ink sm:text-5xl lg:text-6xl">
-            {t.h1a}<br /> {t.h1b}
+        </Link>
+        </div>
+
+        <div className="flex min-h-[500px] flex-col items-center justify-end pb-10 pt-10 text-center sm:min-h-[560px] lg:min-h-0 lg:pt-2">
+          <h1 className="animate-fade-up font-heading font-extrabold uppercase leading-[0.95] tracking-tight text-primary-ink [text-wrap:balance]">
+            <span className={cn("block text-[clamp(2.9rem,11vw,4rem)] lg:text-[clamp(4.5rem,6.6vw,7rem)]", lang === "bn" && "lg:mr-[0.3em] lg:inline")}>{t.h1a}</span>
+            <span className={cn("block text-[clamp(2.5rem,9.5vw,3.5rem)]", lang === "bn" ? "lg:inline lg:text-[clamp(4.5rem,6.6vw,7rem)]" : "lg:text-[clamp(4rem,6vw,6.25rem)]")}>{t.h1b}</span>
           </h1>
-          <p className="mt-4 max-w-md text-lg text-text/80">
-            {t.lead}
-          </p>
-          <Button href="/doctors" size="lg" className="mt-7 rounded-full px-7" icon={<Search />}>
-            {t.cta}
-          </Button>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] font-medium text-text/80">
-            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> {t.c1}</li>
-            <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden /> {t.c2}</li>
-          </ul>
+          <p className="mt-4 max-w-2xl text-lg text-text/80">{t.lead}</p>
+
+          {/* Mobile and tablet: the same actions as simple buttons */}
+          <div className="mt-6 grid w-full max-w-md gap-3 lg:hidden">
+            <Link href="/doctors" className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-lg font-semibold text-surface shadow-lift transition hover:bg-primary-hover">
+              <Search className="h-5 w-5" aria-hidden /> {t.find}
+            </Link>
+            <ul className="grid grid-cols-3 gap-2">
+              {bubbles.map((b, i) => (
+                <li key={i}>
+                  <Link href={b.href} className="flex h-full min-h-11 flex-col items-center gap-1 rounded-card border border-border bg-surface px-1.5 py-2.5 text-center shadow-soft">
+                    <span className={cn("grid h-8 w-8 place-items-center rounded-full", b.blood ? "bg-emergency" : "bg-primary")}>
+                      {b.icon}
+                    </span>
+                    <span className="text-sm font-semibold leading-tight">{b.small}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href="#main-after-hero"
+            aria-label={t.more}
+            className="mt-6 hidden h-11 w-11 place-items-center rounded-full border-2 border-primary text-primary-ink transition hover:bg-primary-soft lg:grid motion-safe:animate-[trFloat_2.4s_ease-in-out_infinite]"
+          >
+            <ChevronDown className="h-5 w-5" aria-hidden />
+          </a>
         </div>
       </div>
-
-      <div aria-hidden className="absolute bottom-10 right-6 hidden items-center gap-3 rounded-card bg-surface/95 px-4 py-3 shadow-lift lg:flex xl:right-[max(1.5rem,calc((100vw-72rem)/2))]">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary-ink">
-          <BadgeCheck className="h-5 w-5" />
-        </span>
-        <span className="leading-tight">
-          <span className="block font-semibold">{t.f1}</span>
-          <span className="block text-sm text-muted">{t.f2}</span>
-        </span>
-      </div>
+      <span id="main-after-hero" className="absolute bottom-0" aria-hidden />
     </section>
   );
 }
