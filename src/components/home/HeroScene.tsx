@@ -7,7 +7,8 @@ import type { Lang } from "@/lib/i18n";
  * Right: a clinic with its gate shut; a son and his old mother wait alone on a bench —
  * and a Dukhee helper (the only colour, teal) walks up: "We're here".
  * Every colour comes from the theme tokens (stroke-muted, fill-surface, stroke-primary …).
- * Groups have ids (#hs-pair, #hs-helper …) so the next step can animate them.
+ * The story moves in a 16-second loop (globals.css, .hs-*): they walk out of the hospital, sit on the
+ * bench, dusk falls, the helper walks in and says "We're here". Still (reduced motion) = the last scene.
  */
 const T = {
   en: { label: "Drawing: a son and his old mother wait alone outside a closed clinic after a hospital had no bed, and a Dukhee helper comes to them.", hosp: "HOSPITAL", nobed: "NO BED", clinic: "CLINIC", closed: "CLOSED", here: "We're here", file: "Reports" },
@@ -86,14 +87,7 @@ function Mother({ x }: { x: number }) {
       {/* upper body, a little bent */}
       <path d="M-16 -84C-20 -110 -16 -136 -2 -150C6 -156 18 -154 24 -146C28 -130 28 -112 26 -98L-16 -96Z" className={CLOTH} />
       <path d="M-4 -148C6 -126 14 -110 26 -100" className={FOLD} />
-      {/* face */}
-      <path d="M2 -166C2 -180 20 -184 26 -174C29 -170 29 -167 30 -164L33 -159L29 -157C29 -154 28 -152 26 -150C22 -146 15 -147 11 -151C5 -155 2 -160 2 -166Z" className={SKIN} />
-      <circle cx={24} cy={-166} r={3.4} className="stroke-muted/70" strokeWidth={1.4} />
-      <path d="M20.6 -166H14" className="stroke-muted/70" strokeWidth={1.4} />
-      <path d="M24 -155q2 1 4 -1" className="stroke-muted/60" strokeWidth={1.4} />
-      {/* the sari end, over her head and down her back */}
-      <path d="M29 -176C24 -190 -2 -190 -6 -170C-10 -152 -16 -128 -20 -100L-13 -100C-9 -124 -3 -144 3 -156C1 -166 6 -176 14 -178C20 -179 25 -178 29 -176Z" className={CLOTH} />
-      <path d="M-2 -160C-6 -140 -10 -122 -14 -104" className={FOLD} />
+      <MotherHead />
       {/* arms forward, hands on the stick */}
       <path d="M4 -140C8 -124 16 -112 26 -108L47 -121C51 -124 49 -130 44 -128L28 -118C22 -124 18 -134 16 -142Z" className={CLOTH} />
       <path d="M44 -133C50 -137 57 -133 56 -127C55 -122 49 -121 45 -124Z" className={SKIN} />
@@ -101,37 +95,77 @@ function Mother({ x }: { x: number }) {
   );
 }
 
-// The Dukhee helper: walking up to them, one hand held out, phone in the other — the only colour.
-function Helper({ x }: { x: number }) {
-  const P = "fill-primary-soft stroke-primary";
-  const PS = "fill-surface stroke-primary";
+// Her face, glasses and the sari end over her head (shared by the sitting and walking drawings).
+function MotherHead() {
   return (
-    <g transform={`translate(${x} 580) scale(1.05)`}>
+    <>
+        {/* face */}
+        <path d="M2 -166C2 -180 20 -184 26 -174C29 -170 29 -167 30 -164L33 -159L29 -157C29 -154 28 -152 26 -150C22 -146 15 -147 11 -151C5 -155 2 -160 2 -166Z" className={SKIN} />
+        <circle cx={24} cy={-166} r={3.4} className="stroke-muted/70" strokeWidth={1.4} />
+        <path d="M20.6 -166H14" className="stroke-muted/70" strokeWidth={1.4} />
+        <path d="M24 -155q2 1 4 -1" className="stroke-muted/60" strokeWidth={1.4} />
+        {/* the sari end, over her head and down her back */}
+        <path d="M29 -176C24 -190 -2 -190 -6 -170C-10 -152 -16 -128 -20 -100L-13 -100C-9 -124 -3 -144 3 -156C1 -166 6 -176 14 -178C20 -179 25 -178 29 -176Z" className={CLOTH} />
+        <path d="M-2 -160C-6 -140 -10 -122 -14 -104" className={FOLD} />
+    </>
+  );
+}
+
+// Walking, a little bent, sari to the ankles, stick in front (facing right).
+function WalkingMother({ x }: { x: number }) {
+  return (
+    <g transform={`translate(${x} 580)`}>
+      <path d="M40 -112L46 0" className="stroke-muted/70" strokeWidth={3.2} />
+      <path d="M34 -112C34 -121 45 -122 42 -112" className="stroke-muted/70" strokeWidth={3.2} />
+      <path d="M-16 -110C-22 -76 -24 -36 -24 -2L24 -2C22 -36 18 -76 12 -110Z" className={CLOTH} />
+      <path d="M2 -100C2 -66 4 -34 6 -4M10 -96C11 -64 13 -34 15 -4" className={FOLD} />
+      <path d="M10 -3C18 -4 26 -2 28 0L8 0Z" className={SKIN} />
+      <path d="M-16 -108C-18 -126 -8 -142 6 -146C14 -147 20 -142 20 -134C20 -124 16 -116 12 -108Z" className={CLOTH} />
+      <g transform="translate(0 12)"><MotherHead /></g>
+      <path d="M4 -134C10 -122 20 -116 30 -114L38 -118C40 -121 37 -125 33 -123L28 -122C20 -124 14 -130 12 -138Z" className={CLOTH} />
+      <path d="M32 -125C37 -128 43 -124 41 -119C40 -115 35 -115 33 -118Z" className={SKIN} />
+    </g>
+  );
+}
+
+// The Dukhee helper: walking up to them, one hand held out, phone in the other — the only colour.
+// grey: the same walking figure in grey for the son (facing right, no ID card or phone).
+function Helper({ x, grey }: { x: number; grey?: boolean }) {
+  const P = grey ? CLOTH : "fill-primary-soft stroke-primary";
+  const PS = grey ? CLOTH : "fill-surface stroke-primary";
+  const SHOE = grey ? "fill-muted/25 stroke-muted/70" : "fill-primary/30 stroke-primary";
+  const LN = grey ? "stroke-muted/70" : "stroke-primary";
+  return (
+    <g transform={`translate(${x} 580) scale(${grey ? -1.02 : 1.05} ${grey ? 1.02 : 1.05})`}>
       {/* back leg, then front leg stepping towards them */}
       <path d="M0 -94L16 -94C17 -64 18 -36 18 -9L6 -9C6 -36 3 -64 0 -94Z" className={PS} />
-      <path d="M5 -10L18 -10C24 -8 28 -4 28 0L4 0Z" className="fill-primary/30 stroke-primary" />
+      <path d="M5 -10L18 -10C24 -8 28 -4 28 0L4 0Z" className={SHOE} />
       <path d="M-15 -94L4 -94C2 -64 -6 -34 -12 -9L-26 -9C-22 -36 -18 -66 -15 -94Z" className={PS} />
-      <path d="M-26 -10L-12 -10C-12 -4 -12 0 -14 0L-36 0C-38 -4 -34 -8 -26 -10Z" className="fill-primary/30 stroke-primary" />
+      <path d="M-26 -10L-12 -10C-12 -4 -12 0 -14 0L-36 0C-38 -4 -34 -8 -26 -10Z" className={SHOE} />
       {/* arm with the phone */}
       <path d="M20 -134C24 -120 26 -108 26 -100L20 -100C18 -110 16 -122 15 -134Z" className={PS} />
-      <rect x={19} y={-106} width={10} height={17} rx={2} className={P} />
+      {!grey && <rect x={19} y={-106} width={10} height={17} rx={2} className={P} />}
       {/* polo shirt */}
       <path d="M-22 -146C-18 -152 -8 -154 0 -154C10 -154 18 -152 22 -146L20 -118C19 -106 18 -98 18 -90L-16 -90C-16 -100 -18 -112 -20 -122Z" className={P} />
       <path d="M18 -149C24 -146 26 -140 26 -133L16 -131Z" className={P} />
-      <path d="M-16 -97H18" className="stroke-primary/60" />
-      <path d="M-7 -153L0 -143L7 -153" className="stroke-primary" />
+      <path d="M-16 -97H18" className={grey ? FOLD : "stroke-primary/60"} />
+      <path d="M-7 -153L0 -143L7 -153" className={LN} />
+      {!grey && (
+        <>
       {/* lanyard and ID card */}
-      <path d="M-5 -151L2 -124L9 -151" className="stroke-primary/70" strokeWidth={1.6} />
-      <rect x={-3} y={-126} width={11} height={14} rx={2} className="fill-surface stroke-primary" strokeWidth={1.8} />
-      <path d="M12 -136c2-3 6-2 6 1.5c0 3-6 6-6 6s-6-3-6-6c0-3.5 4-4.5 6-1.5z" className="fill-primary stroke-primary" strokeWidth={1.2} />
+          <path d="M-5 -151L2 -124L9 -151" className="stroke-primary/70" strokeWidth={1.6} />
+          <rect x={-3} y={-126} width={11} height={14} rx={2} className="fill-surface stroke-primary" strokeWidth={1.8} />
+          <path d="M12 -136c2-3 6-2 6 1.5c0 3-6 6-6 6s-6-3-6-6c0-3.5 4-4.5 6-1.5z" className="fill-primary stroke-primary" strokeWidth={1.2} />
+        </>
+      )}
       {/* head */}
       <path d="M-5 -154L-5 -162L5 -162L6 -154Z" className={PS} />
       <ellipse cx={-1} cy={-172} rx={10.5} ry={12.5} className={PS} />
       <path d="M-11.5 -173C-13 -188 10 -191 11 -175C7 -181 -3 -182 -11.5 -173Z" className="fill-text/70 stroke-text/70" />
       <ellipse cx={9} cy={-170} rx={2.4} ry={3.6} className={PS} strokeWidth={1.4} />
-      <circle cx={-6} cy={-171} r={1.3} className="fill-primary-ink stroke-primary-ink" strokeWidth={0.6} />
-      <circle cx={1.5} cy={-171} r={1.3} className="fill-primary-ink stroke-primary-ink" strokeWidth={0.6} />
-      <path d="M-6 -165Q-2.5 -162.5 1 -165" className="stroke-primary" strokeWidth={1.6} />
+      <circle cx={-6} cy={-171} r={1.3} className={grey ? "fill-muted stroke-muted" : "fill-primary-ink stroke-primary-ink"} strokeWidth={0.6} />
+      <circle cx={1.5} cy={-171} r={1.3} className={grey ? "fill-muted stroke-muted" : "fill-primary-ink stroke-primary-ink"} strokeWidth={0.6} />
+      <path d={grey ? "M-6 -164H1" : "M-6 -165Q-2.5 -162.5 1 -165"} className={LN} strokeWidth={1.6} />
       {/* arm held out to them */}
       <path d="M-22 -136C-32 -132 -42 -128 -50 -126L-62 -128C-66 -127 -66 -121 -62 -120L-48 -118C-38 -120 -28 -124 -18 -128Z" className={PS} />
       <path d="M-24 -148C-30 -146 -36 -140 -37 -133L-26 -128C-24 -134 -21 -138 -17 -141Z" className={P} />
@@ -184,11 +218,11 @@ export default function HeroScene({ lang, className }: { lang: Lang; className?:
         <path d="M250 408v172M238 516v18M262 516v18" className="stroke-muted/60" />
         <rect x={170} y={572} width={160} height={8} className={LINE} />
         {/* paper taped on the door */}
-        <g transform="rotate(-5 250 470)">
+        <g className="hs-nobed"><g transform="rotate(-5 250 470)">
           <rect x={190} y={450} width={120} height={40} rx={3} className="fill-surface stroke-muted/70" />
           <text x={250} y={478} textAnchor="middle" className="fill-text" fontSize={21} fontWeight={700}>{t.nobed}</text>
           <path d="M186 448l14 6M300 454l14-6" className="stroke-muted/50" strokeWidth={6} />
-        </g>
+        </g></g>
       </g>
 
       {/* Tree and bush beside the hospital */}
@@ -213,6 +247,14 @@ export default function HeroScene({ lang, className }: { lang: Lang; className?:
       <path d="M940 580V330c0-16 30-16 34 0" className="stroke-muted/60" />
       <path d="M962 330h24l-4 14h-16z" className={LINE} />
 
+      {/* The walk: son and mother leave the hospital and go along the street (hidden when still) */}
+      <g className="hs-walk" aria-hidden>
+        <g className="hs-bob">
+          <Helper x={318} grey />
+          <WalkingMother x={372} />
+        </g>
+      </g>
+
       {/* Right: the bench, and the son and mother waiting alone */}
       <g id="hs-bench">
         <rect x={998} y={470} width={196} height={12} rx={4} className={LINE} />
@@ -221,20 +263,12 @@ export default function HeroScene({ lang, className }: { lang: Lang; className?:
         <path d="M1006 529v51M1186 529v51" className="stroke-muted/60" />
       </g>
 
-      <g id="hs-pair">
+      <g id="hs-pair" className="hs-pair">
         {/* Report file left on the bench */}
         <rect x={996} y={502} width={28} height={14} rx={2} className={LINE} />
         <path d="M1001 508h18" className="stroke-muted/40" strokeWidth={1.6} />
         <Mother x={1046} />
         <Son x={1112} />
-      </g>
-
-      {/* The Dukhee helper — the only colour in the picture */}
-      <g id="hs-helper">
-        <rect x={1176} y={330} width={124} height={40} rx={20} className="fill-primary-soft stroke-primary" />
-        <path d="M1216 370l-8 12l18-12" className="fill-primary-soft stroke-primary" />
-        <text x={1238} y={356} textAnchor="middle" className="fill-primary-ink" fontSize={19} fontWeight={700}>{t.here}</text>
-        <Helper x={1244} />
       </g>
 
       {/* Far right: the clinic with its gate shut */}
@@ -247,11 +281,26 @@ export default function HeroScene({ lang, className }: { lang: Lang; className?:
         <rect x={1386} y={400} width={152} height={180} className={LINE} />
         <path d="M1398 400v180M1410 400v180M1422 400v180M1434 400v180M1446 400v180M1458 400v180M1470 400v180M1482 400v180M1494 400v180M1506 400v180M1518 400v180M1530 400v180" className="stroke-muted/35" strokeWidth={1.6} />
         <path d="M1386 450l152 70M1538 450l-152 70" className="stroke-muted/35" strokeWidth={1.6} />
+        <g className="hs-closed">
         <path d="M1432 446l-8 22M1492 446l8 22" className="stroke-muted/60" />
         <rect x={1416} y={466} width={92} height={34} rx={4} className="fill-surface stroke-muted/70" />
         <text x={1462} y={490} textAnchor="middle" className="fill-text" fontSize={20} fontWeight={700}>{t.closed}</text>
+        </g>
       </g>
       <path d={bush(1520, 100)} className={LINE} />
+
+      {/* Dusk falls while they wait; the helper is drawn after it, so he stays bright */}
+      <rect className="hs-dusk fill-primary-ink" x={0} y={0} width={1600} height={600} stroke="none" />
+
+      {/* The Dukhee helper — the only colour in the picture; walks in from the right */}
+      <g id="hs-helper" className="hs-helper">
+        <g className="hs-bubble">
+          <rect x={1176} y={330} width={124} height={40} rx={20} className="fill-primary-soft stroke-primary" />
+          <path d="M1216 370l-8 12l18-12" className="fill-primary-soft stroke-primary" />
+          <text x={1238} y={356} textAnchor="middle" className="fill-primary-ink" fontSize={19} fontWeight={700}>{t.here}</text>
+        </g>
+        <g className="hs-helper-bob"><Helper x={1244} /></g>
+      </g>
     </svg>
   );
 }
