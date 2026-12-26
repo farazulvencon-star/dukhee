@@ -5,19 +5,18 @@ import Link from "next/link";
 import { HeartPulse, Search } from "lucide-react";
 import MobileMenu from "../MobileMenu";
 import LangSwitch from "../LangSwitch";
-import HeroScene from "./HeroScene";
 import { mainNav } from "@/lib/nav";
 import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
-    h1a: "Hospital to hospital,", h1b: "never alone again.",
+    art: "Drawing: an old man has gone from hospital to emergency, registration and pharmacy — no bed, no medicine — and now sits alone on a bench.", here: "We're here", h1a: "Hospital to hospital,", h1b: "never alone again.",
     lead: "Verified doctors, honest reviews — and our team by your side.",
     find: "Find a Doctor", login: "Log In", account: "My Account", home: "Dukhee — Home", nav: "Main menu",
   },
   bn: {
-    h1a: "হাসপাতালে হাসপাতালে", h1b: "আর একা ছুটতে হবে না",
+    art: "ছবি: হাসপাতাল, জরুরি বিভাগ, রেজিস্ট্রেশন, ওষুধের দোকান — কোথাও বেড নেই, ওষুধ নেই; একজন বৃদ্ধ একা বেঞ্চে বসে আছেন।", here: "আমরা আছি", h1a: "হাসপাতালে হাসপাতালে", h1b: "আর একা ছুটতে হবে না",
     lead: "যাচাই করা ডাক্তার, সত্যি রিভিউ — আর সবসময় পাশে আমাদের টিম।",
     find: "ডাক্তার খুঁজুন", login: "লগ ইন", account: "আমার অ্যাকাউন্ট", home: "দূঃখি — হোম", nav: "মূল মেনু",
   },
@@ -50,10 +49,19 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
 
   return (
     <section id="hero" ref={ref} data-no-reveal className="relative flex min-h-[calc(100svh-3.5rem-env(safe-area-inset-bottom))] flex-col overflow-hidden bg-surface md:min-h-[100svh]">
-      {/* The drawing: on phones under the text (right part shows: the bench and the helper);
-          from md up it sits behind the text at the bottom, like lemonade.com (centre of the drawing is kept low) */}
-      <div className="pointer-events-none relative order-last mt-auto h-[clamp(12rem,calc(100svh-32rem),21rem)] w-full md:absolute md:inset-x-0 md:bottom-0 md:order-none md:mt-0 md:h-[min(37.5vw,62svh)]">
-        <HeroScene lang={lang} className="absolute bottom-0 left-0 h-full w-full min-w-[56rem] md:left-auto md:right-0" />
+      {/* The user's own artboard picture (public/hero/artboard.webp, 2026-12-26), used as it is.
+          It moves like a video: the camera starts at the hospital, pans slowly along the road to the old
+          man alone on the bench, and "We're here" appears beside him (globals.css .hero-art).
+          Phones: under the text, the camera pans across the wide picture. md+: behind the text at the bottom. */}
+      <div className="pointer-events-none relative order-last mt-auto h-[clamp(13rem,calc(100svh-31rem),20rem)] w-full overflow-hidden md:absolute md:inset-x-0 md:bottom-0 md:order-none md:mt-0 md:h-[min(28.8vw,62svh)]">
+        <div className="hero-art absolute bottom-0 left-0 aspect-[1536/442] h-full min-w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hero/artboard.webp" alt={t.art} width={1536} height={442} fetchPriority="high" className="h-full w-full object-cover object-bottom" />
+          <span className="hero-art-bubble absolute left-[69%] top-[38%] whitespace-nowrap rounded-full border-2 border-primary bg-primary-soft px-3 py-1 text-sm font-bold text-primary-ink shadow-sm sm:px-4 sm:text-base">
+            {t.here}
+          </span>
+        </div>
+        <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-surface to-transparent" />
       </div>
 
       {/* Top row: plain text links · language + account */}
