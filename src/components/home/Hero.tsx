@@ -11,27 +11,36 @@ import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
-    art: "Drawing: an old man has gone from hospital to emergency, registration and pharmacy — no bed, no medicine — and now sits alone on a bench.", here: "We're here", h1a: "Hospital to hospital,", h1b: "never alone again.",
+    video: "Video: an old man goes from hospital to pharmacy and finds no help, until the Dukhee team comes to his side.", h1a: "Hospital to hospital,", h1b: "never alone again.",
     lead: "Verified doctors, honest reviews — and our team by your side.",
     find: "Find a Doctor", login: "Log In", account: "My Account", home: "Dukhee — Home", nav: "Main menu",
   },
   bn: {
-    art: "ছবি: হাসপাতাল, জরুরি বিভাগ, রেজিস্ট্রেশন, ওষুধের দোকান — কোথাও বেড নেই, ওষুধ নেই; একজন বৃদ্ধ একা বেঞ্চে বসে আছেন।", here: "আমরা আছি", h1a: "হাসপাতালে হাসপাতালে", h1b: "আর একা ছুটতে হবে না",
+    video: "ভিডিও: একজন বৃদ্ধ হাসপাতাল থেকে ওষুধের দোকানে ঘুরেও সাহায্য পান না, তারপর দূঃখি টিম তাঁর পাশে আসে।", h1a: "হাসপাতালে হাসপাতালে", h1b: "আর একা ছুটতে হবে না",
     lead: "যাচাই করা ডাক্তার, সত্যি রিভিউ — আর সবসময় পাশে আমাদের টিম।",
     find: "ডাক্তার খুঁজুন", login: "লগ ইন", account: "আমার অ্যাকাউন্ট", home: "দূঃখি — হোম", nav: "মূল মেনু",
   },
 };
 
 /*
- * Home hero (user, 2026-12-26: "light, like lemonade.com, with a background showing helpless
- * people running from hospital to hospital with no one to help"):
- * white page, plain text links on top, the logo in the middle, one big headline, one line,
- * one teal button — and a hand-drawn line-art street at the bottom (HeroScene).
- * The site header stays hidden on the home page until the hero is scrolled past (globals.css, .hero-past).
+ * Home hero. Background: the user's own story video (public/hero/story-*.mp4, 2026-12-26) — an old man
+ * goes from hospital to pharmacy with no help, then the Dukhee team comes. Muted, looping, plays inline.
+ * Responsive: phones/tablets (< lg) — the video sits under the text at its own 16:9, so nothing is cut;
+ * lg+ — the video fills the hero behind everything, the menu sits in a white bar on top and the text in a
+ * white card at the bottom left. Phones get the 480p file, larger screens 720p. Reduced motion: poster only.
  */
 export default function Hero({ lang, userName = null }: { lang: Lang; userName?: string | null }) {
   const t = T[lang];
   const ref = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // Reduced motion: keep the still poster, do not play the video
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.pause();
+    else v.play().catch(() => {});
+  }, []);
 
   // Show the site header once the hero has scrolled away
   useEffect(() => {
@@ -48,46 +57,57 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
   const links = mainNav.filter((n) => n.href !== "/" && n.href !== "/health-card");
 
   return (
-    <section id="hero" ref={ref} data-no-reveal className="relative flex min-h-[calc(100svh-3.5rem-env(safe-area-inset-bottom))] flex-col overflow-hidden bg-surface md:min-h-[100svh]">
-      {/* The user's own artboard picture (public/hero/artboard.webp, 2026-12-26), used as it is.
-          It moves like a video: the camera starts at the hospital, pans slowly along the road to the old
-          man alone on the bench, and "We're here" appears beside him (globals.css .hero-art).
-          Phones: under the text, the camera pans across the wide picture. md+: behind the text at the bottom. */}
-      <div className="pointer-events-none relative order-last mt-auto h-[clamp(13rem,calc(100svh-31rem),20rem)] w-full overflow-hidden md:absolute md:inset-x-0 md:bottom-0 md:order-none md:mt-0 md:h-[min(28.8vw,62svh)]">
-        <div className="hero-art absolute bottom-0 left-0 aspect-[1536/442] h-full min-w-full">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hero/artboard.webp" alt={t.art} width={1536} height={442} fetchPriority="high" className="h-full w-full object-cover object-bottom" />
-          <span className="hero-art-bubble absolute left-[69%] top-[38%] whitespace-nowrap rounded-full border-2 border-primary bg-primary-soft px-3 py-1 text-sm font-bold text-primary-ink shadow-sm sm:px-4 sm:text-base">
-            {t.here}
-          </span>
-        </div>
-        <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-surface to-transparent" />
+    <section id="hero" ref={ref} data-no-reveal className="relative flex min-h-[calc(100svh-3.5rem-env(safe-area-inset-bottom))] flex-col overflow-hidden bg-surface md:min-h-[100svh] lg:h-[100svh] lg:min-h-[40rem]">
+      {/* The story video: under the text on phones (uncut 16:9), the whole background from lg up */}
+      <div className="relative order-last mt-auto aspect-video w-full bg-background lg:absolute lg:inset-0 lg:order-none lg:mt-0 lg:aspect-auto">
+        <video
+          ref={video}
+          className="h-full w-full object-cover object-[center_30%]"
+          poster="/hero/story-poster.jpg"
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          aria-label={t.video}
+        >
+          <source src="/hero/story-480.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/hero/story-720.mp4" type="video/mp4" />
+        </video>
       </div>
 
-      {/* Top row: plain text links · language + account */}
-      <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 pt-3 sm:px-6 lg:px-8 lg:pt-5">
-        <nav aria-label={t.nav} className="flex items-center">
-          <MobileMenu lang={lang} userName={userName} />
-          <ul className="hidden items-center gap-7 lg:flex">
-            {links.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="flex min-h-11 items-center text-[1.05rem] text-muted transition-colors hover:text-text">
-                  {n.label[lang]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-4">
-          <LangSwitch lang={lang} />
-          <Link href={userName ? "/account" : "/login"} className="hidden min-h-11 items-center text-[1.05rem] text-muted transition-colors hover:text-text sm:flex">
-            {userName ? t.account : t.login}
-          </Link>
+      {/* Top row: phones — menu · language; lg+ — logo · plain text links · language + account, on a white bar */}
+      <div className="relative z-10 w-full lg:bg-surface/90 lg:shadow-[0_1px_0_var(--color-border)] lg:backdrop-blur">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 pt-3 sm:px-6 lg:px-8 lg:py-2.5">
+          <nav aria-label={t.nav} className="flex items-center gap-8">
+            <MobileMenu lang={lang} userName={userName} />
+            <Link href="/" aria-label={t.home} className="hidden items-center gap-2 lg:flex">
+              <span aria-hidden className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-surface">
+                <HeartPulse className="h-6 w-6" strokeWidth={2.25} />
+              </span>
+              <span className="font-heading text-[1.6rem] font-extrabold leading-none tracking-tight text-primary-ink">Dukhee</span>
+            </Link>
+            <ul className="hidden items-center gap-7 lg:flex">
+              {links.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="flex min-h-11 items-center text-[1.05rem] text-muted transition-colors hover:text-text">
+                    {n.label[lang]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex items-center gap-4">
+            <LangSwitch lang={lang} />
+            <Link href={userName ? "/account" : "/login"} className="hidden min-h-11 items-center text-[1.05rem] text-muted transition-colors hover:text-text sm:flex">
+              {userName ? t.account : t.login}
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Logo in the middle */}
-      <Link href="/" aria-label={t.home} className="mx-auto mt-2 flex items-center gap-2.5 sm:mt-4">
+      {/* Logo in the middle (phones and tablets; on lg it is in the bar) */}
+      <Link href="/" aria-label={t.home} className="mx-auto mt-2 flex items-center gap-2.5 sm:mt-4 lg:hidden">
         <span aria-hidden className="grid h-11 w-11 place-items-center rounded-xl bg-primary text-surface sm:h-12 sm:w-12">
           <HeartPulse className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.25} />
         </span>
@@ -97,20 +117,20 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
         </span>
       </Link>
 
-      {/* Headline, one line, one button */}
-      <div className="relative mx-auto mt-[clamp(1.5rem,5svh,4rem)] max-w-4xl px-4 pb-6 text-center">
+      {/* Headline, one line, one button — centred on phones; a white card at the bottom left on lg+ */}
+      <div className="relative mx-auto mt-[clamp(1.5rem,5svh,4rem)] max-w-4xl px-4 pb-6 text-center lg:absolute lg:bottom-[clamp(1.25rem,4svh,2.5rem)] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:m-0 lg:max-w-[min(34rem,40vw)] lg:rounded-card lg:border lg:border-border lg:bg-surface/92 lg:p-8 lg:text-left lg:shadow-[0_24px_60px_-24px_var(--color-overlay)] lg:backdrop-blur">
         <h1 className={cn(
           "animate-fade-up font-heading font-bold tracking-tight text-text [text-wrap:balance]",
-          lang === "bn" ? "text-[clamp(2.1rem,min(6vw,8svh),4.25rem)] leading-[1.3]" : "text-[clamp(2.1rem,min(5.6vw,8.5svh),4.5rem)] leading-[1.1]",
+          lang === "bn" ? "text-[clamp(2.1rem,min(6vw,8svh),4.25rem)] leading-[1.3] lg:text-[clamp(2rem,min(2.9vw,6.5svh),3.1rem)]" : "text-[clamp(2.1rem,min(5.6vw,8.5svh),4.5rem)] leading-[1.1] lg:text-[clamp(2rem,min(2.9vw,6.5svh),3.25rem)]",
         )}>
           {t.h1a}{" "}
           {/* The promise, highlighted with a colour band that sweeps in */}
           <span className="hero-hl text-primary-ink">{t.h1b}</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted sm:text-xl">{t.lead}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted sm:text-xl lg:mx-0 lg:mt-3 lg:text-lg">{t.lead}</p>
         <Link
           href="/doctors"
-          className="mt-[clamp(1.25rem,4svh,2.5rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary px-9 text-lg font-bold text-surface shadow-[0_14px_34px_-10px_var(--color-primary)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-primary-hover"
+          className="mt-[clamp(1.25rem,4svh,2.5rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary px-9 text-lg font-bold text-surface shadow-[0_14px_34px_-10px_var(--color-primary)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-primary-hover lg:mt-6"
         >
           <Search className="h-5 w-5" aria-hidden /> {t.find}
         </Link>
