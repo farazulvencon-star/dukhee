@@ -58,7 +58,7 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
   const links = mainNav.filter((n) => n.href !== "/" && n.href !== "/health-card");
 
   return (
-    <section id="hero" ref={ref} data-no-reveal className="relative flex min-h-[calc(100svh-3.5rem-env(safe-area-inset-bottom))] flex-col overflow-hidden bg-surface md:min-h-[100svh]">
+    <section id="hero" ref={ref} data-no-reveal className="relative flex min-h-[clamp(32rem,68svh,38rem)] flex-col overflow-hidden bg-surface md:min-h-[100svh]">
       {/* The story video, behind everything, with a white overlay for the text */}
       <div className="absolute inset-0">
         <video
