@@ -54,7 +54,7 @@ export function SocialIcons({ className, tip = "left", lang = "en" }: { classNam
 // Floating white bar on the right edge (xl+ only, where it does not cover content). Slides in after load.
 export default function SocialRail({ lang = "en" }: { lang?: Lang }) {
   return (
-    <nav aria-label={lang === "bn" ? "সোশ্যাল মিডিয়া" : "Social media"} className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+    <nav aria-label={lang === "bn" ? "সোশ্যাল মিডিয়া" : "Social media"} className="social-rail fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
       <div className="rail-in rounded-full border border-border bg-surface px-1 py-2 shadow-lift">
         <SocialIcons lang={lang} className="flex flex-col items-center gap-0.5" />
       </div>

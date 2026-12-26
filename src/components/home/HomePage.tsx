@@ -18,10 +18,10 @@ import HospitalCompanion from "./HospitalCompanion";
 import type { Lang } from "@/lib/i18n";
 
 // The home page, in either language (English at "/", Bengali at "/bn").
-export default function HomePage({ lang }: { lang: Lang }) {
+export default function HomePage({ lang, userName = null }: { lang: Lang; userName?: string | null }) {
   return (
     <>
-      <Hero lang={lang} />
+      <Hero lang={lang} userName={userName} />
       <Services lang={lang} />
       <Specialties lang={lang} />
       <Trust lang={lang} />

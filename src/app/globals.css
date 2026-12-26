@@ -473,3 +473,19 @@
 @layer base {
   button:not(:disabled), [role="button"], label:has(> input[type="radio"]), select, summary { cursor: pointer; }
 }
+
+/* ===== হোম: হিরোর নিজের উপরের সারি আছে, তাই সাইটের হেডার লুকানো (ইউজার, ২০২৬-১২-২৬) =====
+   মোবাইলে হোমে হেডার নেই (হিরোর মেনু + নিচের মেনু যথেষ্ট)। md+-এ হিরো পার হলে উপর থেকে নেমে আসে। */
+.site:has(#hero) .hdr { display: none; }
+@media (min-width: 768px) {
+  .site:has(#hero) .hdr {
+    display: block; position: fixed; left: 0; right: 0; top: 0;
+    transform: translateY(-105%); visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+  html.hero-past .site:has(#hero) .hdr { transform: none; visibility: visible; transition: transform 0.3s ease; }
+}
+/* সোশ্যাল রেল হিরোর বুদবুদ ঢেকে দিত — হিরো পার হলে তবেই দেখায় */
+html:not(.hero-past) .site:has(#hero) .social-rail { opacity: 0; visibility: hidden; }
+.social-rail { transition: opacity 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .site:has(#hero) .hdr { transition: none; } }

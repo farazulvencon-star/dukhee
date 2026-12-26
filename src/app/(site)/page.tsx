@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/home/HomePage";
 import { getLang } from "@/lib/lang";
+import { getCurrentUser } from "@/lib/auth";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -14,5 +15,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  return <HomePage lang={await getLang()} />;
+  const user = await getCurrentUser();
+  return <HomePage lang={await getLang()} userName={user?.name.split(/\s+/)[0] ?? null} />;
 }
