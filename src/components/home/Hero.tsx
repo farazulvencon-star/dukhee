@@ -114,17 +114,17 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
       {/* Headline, one line, one button — directly on the video */}
       <div className="relative mx-auto mt-[clamp(1.5rem,5svh,4rem)] max-w-4xl px-4 pb-10 text-center">
         <h1 className={cn(
-          "animate-fade-up font-heading font-bold tracking-tight text-text [text-wrap:balance]",
+          "animate-fade-up font-heading font-semibold tracking-tight text-text",
           lang === "bn" ? "text-[clamp(2rem,min(5.6vw,7.5svh),4rem)] leading-[1.35]" : "text-[clamp(2rem,min(5.2vw,8svh),4.25rem)] leading-[1.15]",
         )}>
           {t.h1a}<br />
           {/* The promise, highlighted with a colour band that sweeps in */}
           <span className="hero-hl">{t.h1b}</span>
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-text [text-wrap:balance] sm:mt-6 sm:text-xl">{t.lead}</p>
+        <p className="mx-auto mt-[clamp(1.25rem,3.5svh,2rem)] max-w-2xl text-lg leading-relaxed text-text/85 [text-wrap:balance] sm:text-xl">{t.lead}</p>
         <Link
           href="/doctors"
-          className="mt-[clamp(1.5rem,4.5svh,2.75rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary px-9 text-lg font-bold text-surface shadow-[0_14px_34px_-10px_var(--color-primary)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-primary-hover"
+          className={cn("mt-[clamp(2rem,7svh,4.5rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary px-11 text-lg font-bold text-surface shadow-[0_12px_36px_-6px_var(--color-primary)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-primary-hover", lang === "en" && "uppercase tracking-wide")}
         >
           <Search className="h-5 w-5" aria-hidden /> {t.find}
         </Link>

@@ -492,15 +492,14 @@ html:not(.hero-past) .site:has(#hero) .social-rail { opacity: 0; visibility: hid
 
 /* হিরো শিরোনামের মূল কথা ("আর একা ছুটতে হবে না") — পেছনে টিলের রঙের পট্টি, বাঁ থেকে টেনে আসে */
 .hero-hl {
-  /* গাঢ় টিল (primary-ink) পট্টি, সাদা লেখা — ভিডিওর উপরেও শক্তভাবে বসে; প্যাডিং সহ, গোল কোণ */
+  /* lemonade.com-এর মতো: লেখার গায়ে লাগানো সোজা চারকোনা গাঢ় টিল পট্টি, সাদা লেখা, গোল কোণ বা ছায়া নেই */
   display: inline-block;
   background: linear-gradient(var(--color-primary-ink), var(--color-primary-ink)) no-repeat 0 0 / 100% 100%;
   color: var(--color-surface);
-  border-radius: 0.22em;
-  padding: 0.06em 0.32em 0.1em;
-  margin-top: 0.12em;
-  box-shadow: 0 10px 28px -12px var(--color-primary-ink);
+  line-height: 1.12;
+  padding: 0.02em 0.12em 0.08em;
 }
+[lang="bn"] .hero-hl { line-height: 1.32; padding: 0 0.14em 0.04em; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-hl { animation: hlSweep 0.9s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   @keyframes hlSweep { from { background-size: 0% 100%; } }
