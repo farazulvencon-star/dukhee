@@ -498,6 +498,7 @@ html:not(.hero-past) .site:has(#hero) .social-rail { opacity: 0; visibility: hid
   color: var(--color-surface);
   line-height: 1.12;
   padding: 0.02em 0.12em 0.08em;
+  margin-top: 0.16em; /* প্রথম লাইন থেকে একটু নিচে, যাতে গায়ে না লাগে */
 }
 [lang="bn"] .hero-hl { line-height: 1.32; padding: 0 0.14em 0.04em; }
 @media (prefers-reduced-motion: no-preference) {

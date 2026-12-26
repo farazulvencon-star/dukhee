@@ -124,7 +124,7 @@ export default function Hero({ lang, userName = null }: { lang: Lang; userName?:
         <p className="mx-auto mt-[clamp(1.25rem,3.5svh,2rem)] max-w-2xl text-lg leading-relaxed text-text/85 [text-wrap:balance] sm:text-xl">{t.lead}</p>
         <Link
           href="/doctors"
-          className={cn("mt-[clamp(2rem,7svh,4.5rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary px-11 text-lg font-bold text-surface shadow-[0_12px_36px_-6px_var(--color-primary)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-primary-hover", lang === "en" && "uppercase tracking-wide")}
+          className={cn("mt-[clamp(2rem,7svh,4.5rem)] inline-flex min-h-14 items-center gap-2.5 rounded-btn bg-primary-ink px-11 text-lg font-bold text-surface shadow-[0_12px_36px_-8px_var(--color-primary-ink)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-text", lang === "en" && "uppercase tracking-wide")}
         >
           <Search className="h-5 w-5" aria-hidden /> {t.find}
         </Link>
