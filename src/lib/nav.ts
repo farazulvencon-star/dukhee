@@ -16,6 +16,8 @@ export const mainNav = [
 
 // "More" dropdown — live service pages (clickable)
 export const serviceLinks = [
+  { href: "/online-consultation", label: { en: "Online Consultation", bn: "অনলাইনে ডাক্তার দেখানো" } },
+  { href: "/medicine", label: { en: "Medicine", bn: "ঘরে বসেই ওষুধ" } },
   { href: "/serial", label: { en: "Doctor Serial", bn: "ডাক্তারের সিরিয়াল" } },
   { href: "/lab-tests", label: { en: "Lab Tests", bn: "ল্যাব টেস্ট" } },
   { href: "/mother-child", label: { en: "Mother & Child", bn: "মা ও শিশু" } },
@@ -25,11 +27,8 @@ export const serviceLinks = [
 ] as const satisfies readonly { href: string; label: L }[];
 
 // "More" dropdown — not built yet, so not clickable ("Soon").
-// Telemedicine and medicine sales wait for the user's legal permission (original brief).
-export const moreNav: L[] = [
-  { en: "Online Consultation", bn: "অনলাইনে ডাক্তার দেখানো" },
-  { en: "Affordable Medicine", bn: "কম দামে ওষুধ" },
-];
+// Empty now — add an item here to show it with a "Soon" label.
+export const moreNav: L[] = [];
 export const soonLabel: L = { en: "Soon", bn: "শীঘ্রই" };
 
 // Header row 1 small links

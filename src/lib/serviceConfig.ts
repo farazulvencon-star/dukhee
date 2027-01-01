@@ -2,11 +2,12 @@
  * অনুরোধ-ভিত্তিক সেবা (সিরিয়াল, ল্যাব টেস্ট, মা ও শিশু, ফিজিওথেরাপি, মেডিকেল ক্যাম্প) — এক জায়গায় সব লেখা আর বাছাই।
  * একই নকশার পাতা (ServicePage) আর একই ৪ ধাপের ফর্ম (ServiceRequestForm); অনুরোধ যায় service_requests টেবিলে।
  * ডাটাবেস ছাড়া — ক্লায়েন্ট আর সার্ভার দুদিকেই চলে। টাকা নেওয়া নয়; কোনো দাম, ডাক্তার বা ক্যাম্প বানানো নয়।
- * অনলাইন পরামর্শ (টেলিমেডিসিন) আর ওষুধ বিক্রি এখানে নেই — আইনি অনুমতির আগে বানানো নিষেধ (মূল নির্দেশ)।
+ * অনলাইন পরামর্শ আর ওষুধ: ইউজার আইনি অনুমতি নিশ্চিত করেছেন (২০২৭-০১-০১)। তবু অনলাইন পেমেন্ট নেই — শুধু অনুরোধ, টিম ফোন করে।
+ * ওষুধ: প্রেসক্রিপশনের ওষুধ/অ্যান্টিবায়োটিক শুধু প্রেসক্রিপশন দেখে; টেলিমেডিসিন: শুধু BMDC নিবন্ধিত ডাক্তার।
  */
 import type { Lang } from "./i18n";
 
-export const SERVICE_KEYS = ["serial", "lab", "mother_child", "physio", "camp"] as const;
+export const SERVICE_KEYS = ["serial", "lab", "mother_child", "physio", "camp", "consult", "medicine"] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
 export const isServiceKey = (v: unknown): v is ServiceKey => SERVICE_KEYS.includes(v as ServiceKey);
 
@@ -30,7 +31,7 @@ export type ServiceText = {
 };
 
 export const SERVICE_PATH: Record<ServiceKey, string> = {
-  serial: "/serial", lab: "/lab-tests", mother_child: "/mother-child", physio: "/physiotherapy", camp: "/medical-camps",
+  serial: "/serial", lab: "/lab-tests", mother_child: "/mother-child", physio: "/physiotherapy", camp: "/medical-camps", consult: "/online-consultation", medicine: "/medicine",
 };
 
 // সার্ভারের যাচাইয়ের জন্য বাছাইয়ের কী (লেখা থেকে আলাদা রাখা)
@@ -40,6 +41,8 @@ export const SERVICE_CHOICES: Record<ServiceKey, string[]> = {
   mother_child: ["pregnancy", "delivery", "newborn", "vaccine", "feeding", "child_ill"],
   physio: ["back", "stroke", "fracture", "joint", "elderly", "other"],
   camp: ["general", "eye", "dental", "diabetes", "mother_child", "other"],
+  consult: ["general", "child", "gyne", "skin", "mental", "report"],
+  medicine: ["prescription", "regular", "common", "baby", "device", "other"],
 };
 export const SERVICE_TIMINGS: Record<ServiceKey, string[]> = {
   serial: ["today", "tomorrow", "week"],
@@ -47,6 +50,8 @@ export const SERVICE_TIMINGS: Record<ServiceKey, string[]> = {
   mother_child: ["today", "tomorrow", "week"],
   physio: ["today", "tomorrow", "week"],
   camp: ["month", "next_month", "flexible"],
+  consult: ["today", "tomorrow", "week"],
+  medicine: ["today", "tomorrow", "week"],
 };
 
 const common = {
@@ -393,6 +398,142 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
       ],
       joinT: "ডাক্তার বা স্বাস্থ্যকর্মী? ক্যাম্পে স্বেচ্ছাসেবী হোন", joinS: "আপনার কয়েক ঘণ্টা শত মানুষের উপকারে আসতে পারে।", join: "স্বেচ্ছাসেবী হিসেবে যোগ দিন",
       okT: "অনুরোধ পেয়েছি", ok: "আমাদের টিম ফোন করে ক্যাম্পের পরিকল্পনা করবে। ফোনটা কাছে রাখুন।",
+    },
+  },
+  consult: {
+    en: {
+      metaTitle: "Online Consultation", metaDesc: "See a registered doctor by video call from home — the Dukhee team fixes the doctor and the time.",
+      eyebrow: "Dukhee Online Consultation", title: "See a doctor from home", sub: "No need to travel far for every problem. Tell us the problem — our team fixes a registered doctor and a time, and the doctor talks to you by video call.",
+      ask: "Ask for a video consult", second: "Find a verified doctor",
+      facts: ["Registered (BMDC) doctors", "Video call on your phone", "Fee told before the call"],
+      listT: "Which doctor do you need?", listS: "Tap one to choose it in the form",
+      choices: {
+        general: { t: "General doctor", d: "Fever, cold, gastric, pressure and sugar" },
+        child: { t: "Child specialist", d: "Babies and children" },
+        gyne: { t: "Gynae", d: "Women’s health and pregnancy questions" },
+        skin: { t: "Skin", d: "Rash, itching, allergy" },
+        mental: { t: "Mental health", d: "Worry, sadness, sleep problems" },
+        report: { t: "Show a report", d: "Ask a doctor about test reports or old prescriptions" },
+      },
+      steps: [{ t: "Send a request", d: "Problem, doctor and day" }, { t: "We fix the time", d: "We call to confirm the doctor, fee and time" }, { t: "Video call", d: "The doctor talks to you and gives advice" }],
+      formT: "Ask for a video consultation", formS: "Four short steps. Takes about a minute.",
+      q: ["Which doctor?", "Which day?", "About the patient", "How can we reach you?"], stepNames: common.en.stepNames,
+      timingL: "Which day?", timings: common.en.timingsDay,
+      placeL: "Which app for the video call?", placePh: "e.g. WhatsApp, IMO or Messenger", infoL: "Patient’s age", infoPh: "e.g. 35", noteL: "What is the problem?", notePh: "e.g. skin rash for a week",
+      forT: "Who it helps", forList: [{ t: "People far from town", d: "No good doctor nearby" }, { t: "Elderly and sick", d: "Who can’t travel easily" }, { t: "Follow-up visits", d: "Showing reports after treatment" }, { t: "Families abroad", d: "Joining the call for parents at home" }],
+      infoT: "Good to know", info: [
+        { t: "Before the call", list: ["Keep old prescriptions and reports near you", "Sit in a quiet place with good light", "Charge the phone and check the internet"] },
+        { t: "About the fee", list: ["The doctor’s fee is told before the call", "No payment is taken on this site", "We tell you how to pay the doctor when we call"] },
+        { t: "Not for emergencies", list: ["Chest pain, breathing trouble, heavy bleeding — call 999", "Fits or unconsciousness — go to hospital now", "Some problems need an in-person check; the doctor will say so"] },
+      ],
+      faqT: "Questions", faq: [
+        { q: "Are the doctors real and registered?", a: "Yes. Only doctors with a BMDC registration consult through Dukhee. We tell you the doctor’s name before the call." },
+        { q: "Will I get a prescription?", a: "If the doctor thinks it is right, they give advice and a prescription after the call. Some medicines need an in-person check." },
+        { q: "Do I need a smartphone?", a: "A phone with video call (WhatsApp, IMO or Messenger) is best. If you don’t have one, write it in the form and we will find a way." },
+      ],
+      joinT: "Doctor? Give consultations through Dukhee", joinS: "Join Dukhee and reach patients in villages from your chamber or home.", join: "Join as a provider",
+      okT: "Request received", ok: "Our team will call you to fix the doctor, fee and time. Keep your phone close.",
+    },
+    bn: {
+      metaTitle: "অনলাইন পরামর্শ", metaDesc: "বাসায় বসে ভিডিও কলে নিবন্ধিত ডাক্তার দেখান — দূঃখি টিম ডাক্তার আর সময় ঠিক করে দেয়।",
+      eyebrow: "দূঃখি অনলাইন পরামর্শ", title: "বাসায় বসে ডাক্তার দেখান", sub: "সব সমস্যায় দূরে যাওয়ার দরকার নেই। সমস্যাটা জানান — আমাদের টিম নিবন্ধিত ডাক্তার আর সময় ঠিক করে দেবে, ডাক্তার ভিডিও কলে আপনার সাথে কথা বলবেন।",
+      ask: "ভিডিওতে ডাক্তার চাই", second: "যাচাই করা ডাক্তার খুঁজুন",
+      facts: ["নিবন্ধিত (BMDC) ডাক্তার", "মোবাইলেই ভিডিও কল", "কলের আগেই ফি জানাই"],
+      listT: "কেমন ডাক্তার লাগবে?", listS: "যেকোনোটায় চাপলে ফর্মে বাছাই হয়ে যাবে",
+      choices: {
+        general: { t: "সাধারণ ডাক্তার", d: "জ্বর, সর্দি, গ্যাস্ট্রিক, প্রেসার আর সুগার" },
+        child: { t: "শিশু বিশেষজ্ঞ", d: "নবজাতক আর শিশুদের জন্য" },
+        gyne: { t: "গাইনি", d: "মেয়েদের স্বাস্থ্য আর গর্ভকালীন প্রশ্ন" },
+        skin: { t: "চর্মরোগ", d: "চুলকানি, দাগ, অ্যালার্জি" },
+        mental: { t: "মনের স্বাস্থ্য", d: "দুশ্চিন্তা, মন খারাপ, ঘুমের সমস্যা" },
+        report: { t: "রিপোর্ট দেখানো", d: "টেস্টের রিপোর্ট বা পুরনো প্রেসক্রিপশন নিয়ে প্রশ্ন" },
+      },
+      steps: [{ t: "অনুরোধ পাঠান", d: "কী সমস্যা, কেমন ডাক্তার, কোন দিন" }, { t: "সময় ঠিক করি", d: "ফোন করে ডাক্তার, ফি আর সময় নিশ্চিত করি" }, { t: "ভিডিও কল", d: "ডাক্তার কথা বলে পরামর্শ দেন" }],
+      formT: "ভিডিওতে ডাক্তার দেখানোর অনুরোধ", formS: "চারটা ছোট ধাপ, এক মিনিটের মতো লাগবে।",
+      q: ["কেমন ডাক্তার লাগবে?", "কোন দিন?", "রোগীর কথা", "আপনার সাথে কীভাবে যোগাযোগ করব?"], stepNames: common.bn.stepNames,
+      timingL: "কোন দিন?", timings: common.bn.timingsDay,
+      placeL: "কোন অ্যাপে ভিডিও কল?", placePh: "যেমন: WhatsApp, IMO বা Messenger", infoL: "রোগীর বয়স", infoPh: "যেমন: ৩৫", noteL: "কী সমস্যা?", notePh: "যেমন: এক সপ্তাহ ধরে গায়ে চুলকানি",
+      forT: "কাদের কাজে লাগবে", forList: [{ t: "শহর থেকে দূরের মানুষ", d: "কাছে ভালো ডাক্তার নেই" }, { t: "বয়স্ক ও অসুস্থ", d: "যাদের যাতায়াতে কষ্ট" }, { t: "ফলো-আপ", d: "চিকিৎসার পর রিপোর্ট দেখানো" }, { t: "প্রবাসী পরিবার", d: "দেশে বাবা-মায়ের কলে যোগ দিন" }],
+      infoT: "জেনে রাখুন", info: [
+        { t: "কলের আগে", list: ["পুরনো প্রেসক্রিপশন আর রিপোর্ট হাতের কাছে রাখুন", "চুপচাপ, আলো আছে এমন জায়গায় বসুন", "ফোনে চার্জ আর ইন্টারনেট দেখে নিন"] },
+        { t: "ফি নিয়ে", list: ["কলের আগেই ডাক্তারের ফি জানাই", "এই সাইটে কোনো টাকা নেওয়া হয় না", "ফোন করার সময় ফি কীভাবে দেবেন বলে দেব"] },
+        { t: "জরুরি হলে নয়", list: ["বুকে ব্যথা, শ্বাসকষ্ট, বেশি রক্ত যাওয়া — ৯৯৯-এ ফোন করুন", "খিঁচুনি বা অজ্ঞান হলে এখনই হাসপাতালে যান", "কিছু সমস্যায় সামনাসামনি দেখাতে হয়, ডাক্তার বলে দেবেন"] },
+      ],
+      faqT: "প্রশ্ন ও উত্তর", faq: [
+        { q: "ডাক্তাররা কি আসল ও নিবন্ধিত?", a: "হ্যাঁ। শুধু BMDC নিবন্ধন আছে এমন ডাক্তার দূঃখির মাধ্যমে পরামর্শ দেন। কলের আগেই ডাক্তারের নাম জানিয়ে দেব।" },
+        { q: "প্রেসক্রিপশন পাব?", a: "ডাক্তার ঠিক মনে করলে কলের পরে পরামর্শ আর প্রেসক্রিপশন দেবেন। কিছু ওষুধের জন্য সামনাসামনি দেখাতে হয়।" },
+        { q: "স্মার্টফোন লাগবে?", a: "ভিডিও কল করা যায় এমন ফোন (WhatsApp, IMO বা Messenger) হলে ভালো। না থাকলে ফর্মে লিখে দিন, আমরা উপায় বের করব।" },
+      ],
+      joinT: "ডাক্তার? দূঃখির মাধ্যমে পরামর্শ দিন", joinS: "দূঃখিতে যোগ দিয়ে চেম্বার বা বাসা থেকেই গ্রামের রোগীদের কাছে পৌঁছান।", join: "সেবাদাতা হিসেবে যোগ দিন",
+      okT: "অনুরোধ পেয়েছি", ok: "আমাদের টিম ফোন করে ডাক্তার, ফি আর সময় ঠিক করবে। ফোনটা কাছে রাখুন।",
+    },
+  },
+  medicine: {
+    en: {
+      metaTitle: "Medicine", metaDesc: "Medicine from a registered pharmacy, brought to your home — prescription medicines only with a prescription.",
+      eyebrow: "Dukhee Medicine", title: "Medicine at your door", sub: "Write the medicine names from your prescription. Our team gets them from a registered pharmacy, tells you the price, and arranges delivery to your home.",
+      ask: "Order medicine", second: "What we bring",
+      facts: ["From a registered pharmacy", "Prescription medicine only with a prescription", "Price told first, pay when you receive"],
+      listT: "What we bring", listS: "Tap one to choose it in the form",
+      choices: {
+        prescription: { t: "Prescription medicine", d: "Medicines a doctor wrote for you" },
+        regular: { t: "Regular medicine", d: "Monthly diabetes, pressure or heart medicine" },
+        common: { t: "Common medicine", d: "Paracetamol, saline, antacid" },
+        baby: { t: "Mother and baby", d: "Baby medicine, ORS, iron and vitamins" },
+        device: { t: "Health devices", d: "Sugar meter, pressure machine, strips" },
+        other: { t: "Other", d: "Write what you need" },
+      },
+      steps: [{ t: "Send the list", d: "Medicine names and address" }, { t: "We call you", d: "We check the prescription and tell the price" }, { t: "Delivered home", d: "Check the medicine, then pay" }],
+      formT: "Order medicine", formS: "Four short steps. Takes about a minute.",
+      q: ["What kind of medicine?", "When do you need it?", "Medicine and address", "How can we reach you?"], stepNames: common.en.stepNames,
+      timingL: "When do you need it?", timings: common.en.timingsDay,
+      placeL: "Delivery address", placePh: "House, road, village, area", infoL: "For how long?", infoPh: "e.g. 1 month", noteL: "Medicine names (as in the prescription)", notePh: "e.g. Napa 500 – 10 tablets",
+      forT: "Who it helps", forList: [{ t: "Elderly patients", d: "Monthly medicine without going out" }, { t: "Villages", d: "Where the pharmacy is far" }, { t: "Long-term patients", d: "Diabetes, pressure, heart" }, { t: "Families abroad", d: "Sending medicine to parents at home" }],
+      infoT: "Good to know", info: [
+        { t: "Prescription", list: ["Prescription medicines are given only with a valid prescription", "We tell you how to send the prescription photo when we call", "Antibiotics are never given without a prescription"] },
+        { t: "Price and payment", list: ["We tell you the price before buying", "No payment is taken on this site", "Check the medicine and expiry date, then pay"] },
+        { t: "Safety", list: ["Don’t change the dose without a doctor", "Check the medicine name matches the prescription", "In an emergency call 999 — don’t wait for delivery"] },
+      ],
+      faqT: "Questions", faq: [
+        { q: "Can I get medicine without a prescription?", a: "Only common medicines that can be sold without one. Prescription medicines and antibiotics need a valid prescription." },
+        { q: "Where does the medicine come from?", a: "From a registered (DGDA licensed) pharmacy. We tell you the pharmacy name." },
+        { q: "How long does delivery take?", a: "It depends on your area. When we call, we tell you when it will reach you." },
+      ],
+      joinT: "Pharmacy owner? Work with Dukhee", joinS: "Join Dukhee and deliver medicine to patients near you.", join: "Join as a provider",
+      okT: "Request received", ok: "Our team will call you to check the prescription and tell the price. Keep your phone close.",
+    },
+    bn: {
+      metaTitle: "ওষুধ", metaDesc: "নিবন্ধিত ফার্মেসির ওষুধ বাসায় পৌঁছে দেওয়া — প্রেসক্রিপশনের ওষুধ শুধু প্রেসক্রিপশন দেখে।",
+      eyebrow: "দূঃখি ওষুধ", title: "ঘরে বসেই ওষুধ", sub: "প্রেসক্রিপশন দেখে ওষুধের নাম লিখুন। আমাদের টিম নিবন্ধিত ফার্মেসি থেকে ওষুধ নেবে, দাম জানাবে, আর বাসায় পৌঁছে দেওয়ার ব্যবস্থা করবে।",
+      ask: "ওষুধ চাই", second: "কী কী আনি",
+      facts: ["নিবন্ধিত ফার্মেসি থেকে", "প্রেসক্রিপশনের ওষুধ শুধু প্রেসক্রিপশন দেখে", "আগে দাম জানাই, হাতে পেয়ে টাকা"],
+      listT: "কী কী আনি", listS: "যেকোনোটায় চাপলে ফর্মে বাছাই হয়ে যাবে",
+      choices: {
+        prescription: { t: "প্রেসক্রিপশনের ওষুধ", d: "ডাক্তার যা লিখে দিয়েছেন" },
+        regular: { t: "নিয়মিত ওষুধ", d: "প্রতি মাসের ডায়াবেটিস, প্রেসার বা হার্টের ওষুধ" },
+        common: { t: "সাধারণ ওষুধ", d: "প্যারাসিটামল, স্যালাইন, গ্যাসের ওষুধ" },
+        baby: { t: "মা ও শিশু", d: "শিশুর ওষুধ, ওআরএস, আয়রন আর ভিটামিন" },
+        device: { t: "স্বাস্থ্য যন্ত্র", d: "সুগার মাপার যন্ত্র, প্রেসার মেশিন, স্ট্রিপ" },
+        other: { t: "অন্য", d: "কী লাগবে লিখুন" },
+      },
+      steps: [{ t: "তালিকা পাঠান", d: "ওষুধের নাম আর ঠিকানা" }, { t: "আমরা ফোন করি", d: "প্রেসক্রিপশন দেখি, দাম জানাই" }, { t: "বাসায় পৌঁছায়", d: "ওষুধ দেখে তারপর টাকা দিন" }],
+      formT: "ওষুধের অনুরোধ", formS: "চারটা ছোট ধাপ, এক মিনিটের মতো লাগবে।",
+      q: ["কেমন ওষুধ?", "কবে লাগবে?", "ওষুধ আর ঠিকানা", "আপনার সাথে কীভাবে যোগাযোগ করব?"], stepNames: common.bn.stepNames,
+      timingL: "কবে লাগবে?", timings: common.bn.timingsDay,
+      placeL: "কোথায় পৌঁছাব", placePh: "বাসা, রাস্তা, গ্রাম, এলাকা", infoL: "কত দিনের জন্য?", infoPh: "যেমন: ১ মাস", noteL: "ওষুধের নাম (প্রেসক্রিপশনে যেমন লেখা)", notePh: "যেমন: নাপা ৫০০ – ১০টা",
+      forT: "কাদের কাজে লাগবে", forList: [{ t: "বয়স্ক রোগী", d: "বাইরে না গিয়েই মাসের ওষুধ" }, { t: "গ্রামের মানুষ", d: "যেখানে ফার্মেসি দূরে" }, { t: "দীর্ঘদিনের রোগী", d: "ডায়াবেটিস, প্রেসার, হার্ট" }, { t: "প্রবাসী পরিবার", d: "দেশে বাবা-মায়ের কাছে ওষুধ পাঠানো" }],
+      infoT: "জেনে রাখুন", info: [
+        { t: "প্রেসক্রিপশন", list: ["প্রেসক্রিপশনের ওষুধ শুধু সঠিক প্রেসক্রিপশন দেখে দেওয়া হয়", "ফোন করার সময় প্রেসক্রিপশনের ছবি কীভাবে পাঠাবেন বলে দেব", "প্রেসক্রিপশন ছাড়া অ্যান্টিবায়োটিক কখনো নয়"] },
+        { t: "দাম ও টাকা", list: ["কেনার আগেই দাম জানাই", "এই সাইটে কোনো টাকা নেওয়া হয় না", "ওষুধ আর মেয়াদ দেখে তারপর টাকা দিন"] },
+        { t: "সাবধান", list: ["ডাক্তার ছাড়া ওষুধের মাত্রা বদলাবেন না", "ওষুধের নাম প্রেসক্রিপশনের সাথে মিলিয়ে নিন", "জরুরি হলে ৯৯৯-এ ফোন করুন — ওষুধের অপেক্ষা নয়"] },
+      ],
+      faqT: "প্রশ্ন ও উত্তর", faq: [
+        { q: "প্রেসক্রিপশন ছাড়া ওষুধ পাব?", a: "শুধু সাধারণ ওষুধ, যা প্রেসক্রিপশন ছাড়া বিক্রি করা যায়। প্রেসক্রিপশনের ওষুধ আর অ্যান্টিবায়োটিকের জন্য সঠিক প্রেসক্রিপশন লাগবে।" },
+        { q: "ওষুধ কোথা থেকে আসে?", a: "নিবন্ধিত (ঔষধ প্রশাসনের লাইসেন্স আছে এমন) ফার্মেসি থেকে। ফার্মেসির নাম জানিয়ে দেব।" },
+        { q: "পৌঁছাতে কত সময় লাগে?", a: "আপনার এলাকার উপর নির্ভর করে। ফোন করার সময় জানিয়ে দেব কবে পৌঁছাবে।" },
+      ],
+      joinT: "ফার্মেসির মালিক? দূঃখির সাথে কাজ করুন", joinS: "দূঃখিতে যোগ দিয়ে আপনার এলাকার রোগীদের কাছে ওষুধ পৌঁছে দিন।", join: "সেবাদাতা হিসেবে যোগ দিন",
+      okT: "অনুরোধ পেয়েছি", ok: "আমাদের টিম ফোন করে প্রেসক্রিপশন দেখবে আর দাম জানাবে। ফোনটা কাছে রাখুন।",
     },
   },
 };

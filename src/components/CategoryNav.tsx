@@ -63,7 +63,7 @@ export default function CategoryNav({ lang }: { lang: Lang }) {
                   <Link href={l.href} className="flex min-h-11 items-center rounded-btn px-3 font-medium text-text hover:bg-primary-soft hover:text-primary-ink">{l.label[lang]}</Link>
                 </li>
               ))}
-              <li aria-hidden className="my-1 border-t border-border" />
+              {moreNav.length > 0 && <li aria-hidden className="my-1 border-t border-border" />}
               {moreNav.map((m) => (
                 <li key={m.en} className="flex min-h-11 items-center justify-between gap-2 rounded-btn px-3 text-muted">
                   {m[lang]} <span className="rounded-full bg-primary-soft px-2 text-sm font-medium text-primary-ink">{soonLabel[lang]}</span>

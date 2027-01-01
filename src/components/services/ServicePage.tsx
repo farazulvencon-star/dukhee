@@ -33,7 +33,7 @@ export function servicePage(key: ServiceKey) {
     const saved = (await cookies()).get(LOCATION_COOKIE)?.value ?? "";
     const district = isDistrict(saved) ? saved : null;
     const n2 = (i: number) => num(lang, String(i + 1).padStart(2, "0"));
-    const secondHref = key === "serial" ? "/doctors" : "#list";
+    const secondHref = key === "serial" || key === "consult" ? "/doctors" : "#list";
     const campNote = lang === "bn" ? { t: "আসন্ন ক্যাম্প", d: "এখনো কোনো ক্যাম্প ঘোষণা হয়নি। তারিখ ঠিক হলে এখানে জানানো হবে।" } : { t: "Upcoming camps", d: "No camp has been announced yet. Dates will be shown here once fixed." };
     const pickNote = lang === "bn" ? "বাছাই করা হয়েছে" : "Chosen";
 

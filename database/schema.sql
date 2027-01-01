@@ -365,7 +365,7 @@ CREATE TABLE article_comments (
 -- 014: সিরিয়াল/ল্যাব/মা ও শিশু/ফিজিও/ক্যাম্পের অনুরোধ
 CREATE TABLE service_requests (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  service ENUM('serial','lab','mother_child','physio','camp') NOT NULL,
+  service ENUM('serial','lab','mother_child','physio','camp','consult','medicine') NOT NULL, -- 015: consult, medicine
   choice VARCHAR(30) NOT NULL,             -- যেমন সিরিয়ালে 'medicine', ল্যাবে 'blood'
   timing VARCHAR(20) NOT NULL,             -- today / tomorrow / week, ক্যাম্পে month / next_month / flexible
   district VARCHAR(60) NOT NULL,
