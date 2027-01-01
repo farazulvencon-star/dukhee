@@ -244,3 +244,21 @@ CREATE TABLE nurse_requests (
   INDEX idx_nurse_requests_status (status, created_at),
   INDEX idx_nurse_requests_phone (phone, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 009: হাসপাতাল/ক্লিনিকের জন্য নার্সের অনুরোধ
+CREATE TABLE hospital_nurse_requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  org_name VARCHAR(160) NOT NULL,            -- হাসপাতাল / ক্লিনিকের নাম
+  district VARCHAR(60) NOT NULL,
+  ward ENUM('general','icu','ot','emergency','night','other') NOT NULL,
+  nurses TINYINT UNSIGNED NOT NULL,          -- কতজন
+  term ENUM('days','monthly','regular') NOT NULL,
+  contact_name VARCHAR(120) NOT NULL,
+  designation VARCHAR(80) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  note VARCHAR(500) NOT NULL,
+  status ENUM('new','calling','arranged','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_hn_requests_status (status, created_at),
+  INDEX idx_hn_requests_phone (phone, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
