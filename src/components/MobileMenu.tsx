@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, LogIn, UserRound } from "lucide-react";
-import { mainNav, moreNav, topLinks, isActive, soonLabel } from "@/lib/nav";
+import { mainNav, moreNav, serviceLinks, topLinks, isActive, soonLabel } from "@/lib/nav";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
@@ -51,7 +51,7 @@ export default function MobileMenu({ lang, userName = null, className = "lg:hidd
               </button>
             </div>
             <ul className="flex flex-col">
-              {[...mainNav, ...topLinks].map((n) => (
+              {[...mainNav, ...serviceLinks, ...topLinks].map((n) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}

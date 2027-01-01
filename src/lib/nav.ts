@@ -14,11 +14,21 @@ export const mainNav = [
   { href: "/health-card", label: { en: "Health Card", bn: "হেলথ কার্ড" } },
 ] as const satisfies readonly { href: string; label: L }[];
 
-// "More" dropdown — no pages yet, so not clickable ("Soon")
+// "More" dropdown — live service pages (clickable)
+export const serviceLinks = [
+  { href: "/serial", label: { en: "Doctor Serial", bn: "ডাক্তারের সিরিয়াল" } },
+  { href: "/lab-tests", label: { en: "Lab Tests", bn: "ল্যাব টেস্ট" } },
+  { href: "/mother-child", label: { en: "Mother & Child", bn: "মা ও শিশু" } },
+  { href: "/physiotherapy", label: { en: "Physiotherapy", bn: "ফিজিওথেরাপি" } },
+  { href: "/hospital-companion", label: { en: "Hospital Companion", bn: "হাসপাতাল সঙ্গী" } },
+  { href: "/medical-camps", label: { en: "Free Medical Camps", bn: "ফ্রি মেডিকেল ক্যাম্প" } },
+] as const satisfies readonly { href: string; label: L }[];
+
+// "More" dropdown — not built yet, so not clickable ("Soon").
+// Telemedicine and medicine sales wait for the user's legal permission (original brief).
 export const moreNav: L[] = [
   { en: "Online Consultation", bn: "অনলাইনে ডাক্তার দেখানো" },
   { en: "Affordable Medicine", bn: "কম দামে ওষুধ" },
-  { en: "Free Medical Camps", bn: "ফ্রি মেডিকেল ক্যাম্প" },
 ];
 export const soonLabel: L = { en: "Soon", bn: "শীঘ্রই" };
 

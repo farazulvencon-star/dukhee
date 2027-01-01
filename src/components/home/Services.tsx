@@ -27,13 +27,13 @@ const services: { icon: HealthIconName; label: string; text: string; bn: [string
   { icon: "elderly", label: "Hospital Help", text: "A companion all day", bn: ["হাসপাতাল সঙ্গী", "সারাদিন রোগীর পাশে"], tone: "primary", href: "/hospital-companion" },
   { icon: "healthCard", label: "Health Card", text: "Your records in one card", bn: ["হেলথ কার্ড", "সব রেকর্ড এক কার্ডে"], tone: "primary", href: "/health-card" },
   { icon: "nutrition", label: "Health Tips", text: "Advice to stay well", bn: ["স্বাস্থ্য পরামর্শ", "ভালো থাকার সহজ টিপস"], tone: "primary", href: "/health-tips" },
-  { icon: "clinic", label: "Appointments", text: "Book a visit online", bn: ["সিরিয়াল", "অনলাইনে সিরিয়াল দিন"], tone: "primary" },
+  { icon: "clinic", label: "Doctor Serial", text: "Book a serial without the queue", bn: ["সিরিয়াল", "লাইন ছাড়াই সিরিয়াল"], tone: "primary", href: "/serial" },
   { icon: "video", label: "Online Consult", text: "Talk to a doctor online", bn: ["অনলাইন পরামর্শ", "ভিডিওতে ডাক্তার দেখান"], tone: "primary" },
   { icon: "pills", label: "Medicine", text: "Affordable medicines", bn: ["ওষুধ", "কম দামে ওষুধ"], tone: "primary" },
-  { icon: "mobileClinic", label: "Medical Camps", text: "Free health camps", bn: ["মেডিকেল ক্যাম্প", "ফ্রি স্বাস্থ্য ক্যাম্প"], tone: "primary" },
-  { icon: "microscope", label: "Lab Tests", text: "Tests and home sample", bn: ["ল্যাব টেস্ট", "বাসা থেকে নমুনা সংগ্রহ"], tone: "primary" },
-  { icon: "pregnant", label: "Mother & Child", text: "Pregnancy and baby care", bn: ["মা ও শিশু", "গর্ভকালীন ও শিশুর যত্ন"], tone: "primary" },
-  { icon: "backPain", label: "Physiotherapy", text: "Therapy at home", bn: ["ফিজিওথেরাপি", "বাসায় থেরাপি"], tone: "primary" },
+  { icon: "mobileClinic", label: "Medical Camps", text: "Free health camps", bn: ["মেডিকেল ক্যাম্প", "ফ্রি স্বাস্থ্য ক্যাম্প"], tone: "primary", href: "/medical-camps" },
+  { icon: "microscope", label: "Lab Tests", text: "Tests and home sample", bn: ["ল্যাব টেস্ট", "বাসা থেকে নমুনা সংগ্রহ"], tone: "primary", href: "/lab-tests" },
+  { icon: "pregnant", label: "Mother & Child", text: "Pregnancy and baby care", bn: ["মা ও শিশু", "গর্ভকালীন ও শিশুর যত্ন"], tone: "primary", href: "/mother-child" },
+  { icon: "backPain", label: "Physiotherapy", text: "Therapy at home", bn: ["ফিজিওথেরাপি", "বাসায় থেরাপি"], tone: "primary", href: "/physiotherapy" },
 ];
 
 export default function Services({ lang }: { lang: Lang }) {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { mainNav, moreNav, topLinks, isActive, soonLabel } from "@/lib/nav";
+import { mainNav, moreNav, serviceLinks, topLinks, isActive, soonLabel } from "@/lib/nav";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
@@ -58,7 +58,7 @@ export default function CategoryNav({ lang }: { lang: Lang }) {
           </button>
           {open && (
             <ul id="more-menu" className="absolute right-0 top-full z-50 w-72 animate-fade-up rounded-card border border-border bg-surface p-2 shadow-lift">
-              {topLinks.map((l) => (
+              {[...serviceLinks, ...topLinks].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="flex min-h-11 items-center rounded-btn px-3 font-medium text-text hover:bg-primary-soft hover:text-primary-ink">{l.label[lang]}</Link>
                 </li>

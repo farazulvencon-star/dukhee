@@ -1,5 +1,4 @@
 import { Check, HeartPulse } from "lucide-react";
-import Badge from "../Badge";
 import Button from "../Button";
 import SectionTitle from "../SectionTitle";
 import type { Lang } from "@/lib/i18n";
@@ -8,12 +7,12 @@ const T = {
   en: {
     eyebrow: "For underserved people", title: "Dukhee Health Card", sub: "One card to lower the cost of care.",
     perks: ["Discounts at doctors and diagnostics", "Some services free of charge", "Priority at medical camps"],
-    more: "Learn more", soon: "Applications open soon", card: "Health Card", sample: "Sample design",
+    more: "Apply now", soon: "Applying is free", card: "Health Card", sample: "Sample design",
   },
   bn: {
     eyebrow: "অসহায় ও সুবিধাবঞ্চিত মানুষের জন্য", title: "দূঃখি হেলথ কার্ড", sub: "একটি কার্ডেই চিকিৎসার খরচ কমবে।",
     perks: ["ডাক্তার দেখানো আর টেস্টে ছাড়", "কিছু সেবা একদম বিনামূল্যে", "মেডিকেল ক্যাম্পে আগে সুযোগ"],
-    more: "বিস্তারিত জানুন", soon: "আবেদন শীঘ্রই শুরু হবে", card: "হেলথ কার্ড", sample: "নমুনা ডিজাইন",
+    more: "আবেদন করুন", soon: "আবেদন বিনামূল্যে", card: "হেলথ কার্ড", sample: "নমুনা ডিজাইন",
   },
 };
 
@@ -36,7 +35,7 @@ export default function HealthCardSection({ lang }: { lang: Lang }) {
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button href="/health-card" variant="outline">{t.more}</Button>
-            <Badge variant="soon">{t.soon}</Badge>
+            <span className="text-sm text-muted">{t.soon}</span>
           </div>
         </div>
 

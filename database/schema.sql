@@ -361,3 +361,21 @@ CREATE TABLE article_comments (
   FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 014: সিরিয়াল/ল্যাব/মা ও শিশু/ফিজিও/ক্যাম্পের অনুরোধ
+CREATE TABLE service_requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  service ENUM('serial','lab','mother_child','physio','camp') NOT NULL,
+  choice VARCHAR(30) NOT NULL,             -- যেমন সিরিয়ালে 'medicine', ল্যাবে 'blood'
+  timing VARCHAR(20) NOT NULL,             -- today / tomorrow / week, ক্যাম্পে month / next_month / flexible
+  district VARCHAR(60) NOT NULL,
+  place VARCHAR(200) NOT NULL,             -- ঠিকানা / ডাক্তার-হাসপাতাল / ক্যাম্পের জায়গা
+  info VARCHAR(60) NOT NULL,               -- রোগীর বয়স, ক্যাম্পে আনুমানিক মানুষ
+  note VARCHAR(500) NOT NULL,
+  contact_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  status ENUM('new','calling','arranged','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_service_requests_status (service, status, created_at),
+  INDEX idx_service_requests_phone (phone, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
