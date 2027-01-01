@@ -97,6 +97,9 @@ export default async function ArticlePage({ params }: { params: P }) {
           <ShareBox lang={lang} title={a.title} />
         </div>
 
+        {/* লিখতে আমন্ত্রণ — মন্তব্যের আগে, যাতে নিচে হারিয়ে না যায় */}
+        <WriteInvite lang={lang} compact className="mt-12" />
+
         {/* মন্তব্য */}
         <div id="comments" className="mt-10 scroll-mt-32 border-t border-border pt-8">
           <h2 data-reveal className="font-heading text-2xl font-medium">{t.commentsT}{a.comments.length > 0 && <span className="ml-2 text-lg text-muted">{num(lang, a.comments.length)}</span>}</h2>
@@ -138,7 +141,6 @@ export default async function ArticlePage({ params }: { params: P }) {
           )}
         </div>
       </section>
-      <WriteInvite lang={lang} />
     </div>
   );
 }

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { num, type Lang } from "@/lib/i18n";
 
 /*
- * "লিখুন" আমন্ত্রণ কার্ড — আলাদা কার্ডে মন ছোঁয়া কথা, যাতে মানুষ নিজের নাম-পরিচয়ে লিখতে উদ্বুদ্ধ হন (ইউজারের সিদ্ধান্ত:
- * মাথায় সরাসরি "লিখুন" বোতাম নয়)। তালিকা পাতা আর পড়ার পাতা দুই জায়গাতেই। আইকন নেই — লেখা, নম্বর আর দাগ।
+ * "লিখুন" আমন্ত্রণ কার্ড (শুধু কার্ড; জায়গা ঠিক করে পাতা) — আলাদা কার্ডে মন ছোঁয়া কথা, যাতে মানুষ নিজের নাম-পরিচয়ে লিখতে উদ্বুদ্ধ হন (ইউজারের সিদ্ধান্ত:
+ * মাথায় সরাসরি "লিখুন" বোতাম নয়)। তালিকায় প্রথম সারির লেখার পরে (নিচে পড়ে গেলে কেউ দেখবে না — ইউজার), পড়ার পাতায় রেটিং/শেয়ারের পরে, মন্তব্যের আগে। আইকন নেই — লেখা, নম্বর আর দাগ।
  */
 const T = {
   en: {
@@ -30,12 +30,10 @@ const T = {
   },
 };
 
-export default function WriteInvite({ lang }: { lang: Lang }) {
+export default function WriteInvite({ lang, compact = false, className = "" }: { lang: Lang; compact?: boolean; className?: string }) {
   const t = T[lang];
   return (
-    <section data-no-reveal className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-14">
-        <div data-reveal="rise" className="grid gap-10 rounded-card border border-primary/25 bg-[linear-gradient(135deg,var(--color-primary-soft)_0%,var(--color-surface)_70%)] p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        <div data-reveal="rise" className={`grid gap-10 rounded-card border border-primary/25 bg-[linear-gradient(135deg,var(--color-primary-soft)_0%,var(--color-surface)_70%)] p-6 sm:p-10 ${compact ? "" : "lg:grid-cols-[1.1fr_1fr] lg:gap-14"} ${className}`}>
           <div>
             <p className="text-sm tracking-wide text-primary-ink">{t.eyebrow}</p>
             <h2 className="mt-3 font-heading text-2xl font-medium leading-snug sm:text-3xl">{t.title}</h2>
@@ -53,7 +51,5 @@ export default function WriteInvite({ lang }: { lang: Lang }) {
             ))}
           </ol>
         </div>
-      </div>
-    </section>
   );
 }

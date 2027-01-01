@@ -132,6 +132,9 @@ export default async function HealthTipsPage({ searchParams }: { searchParams: S
             <p className="mx-auto mt-2 max-w-md text-muted">{cat ? t.emptyCatS : t.emptyS}</p>
             {cat && <Link href={href(null)} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-primary-ink px-7 font-medium text-surface transition hover:bg-text">{t.seeAll}</Link>}
           </div>
+        ) : null}
+        {res.ok && items.length === 0 ? (
+          <WriteInvite lang={lang} className="mt-10" />
         ) : (
           <>
             {/* ৩. সবচেয়ে নতুন লেখা — বড় করে */}
@@ -147,12 +150,15 @@ export default async function HealthTipsPage({ searchParams }: { searchParams: S
               </Link>
             )}
 
-            {/* ৪. বাকি লেখা — ৩ কলাম */}
+            {/* ৪. বাকি লেখা — ৩ কলাম; প্রথম সারির পরে "লিখুন" কার্ড, তারপর বাকিগুলো */}
             {rest.length > 0 && (
               <>
                 <h2 data-reveal className={cn("font-heading text-2xl font-medium sm:text-3xl", featured && "mt-14")}>{cat ? categoryLabel[cat][lang] : t.listT}</h2>
-                <ul data-stagger className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                  {rest.map((a, i) => (
+                {[rest.slice(0, 3), rest.slice(3)].map((chunk, part) => chunk.length === 0 ? null : (
+                  <div key={part}>
+                    {part === 1 && <WriteInvite lang={lang} className="mt-14" />}
+                    <ul data-stagger className={cn("grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3", part === 0 ? "mt-8" : "mt-14")}>
+                  {chunk.map((a, j) => { const i = j + part * 3; return (
                     <li key={a.slug} className="draw-line pt-5">
                       <Link href={`/health-tips/${a.slug}`} className="group block">
                         <p className="font-heading text-sm text-muted">{num(lang, String((cur - 1) * PER + i + (featured ? 2 : 1)).padStart(2, "0"))}</p>
@@ -161,10 +167,15 @@ export default async function HealthTipsPage({ searchParams }: { searchParams: S
                         <div className="mt-4"><Meta lang={lang} a={a} t={t} /></div>
                       </Link>
                     </li>
-                  ))}
-                </ul>
+                  ); })}
+                    </ul>
+                  </div>
+                ))}
+                {rest.length <= 3 && <WriteInvite lang={lang} className="mt-14" />}
               </>
             )}
+
+            {rest.length === 0 && <WriteInvite lang={lang} className="mt-14" />}
 
             {/* পাতা: ‹ ১ … ৪ ৫ ৬ … ২০ › */}
             {pages > 1 && (() => {
@@ -190,10 +201,7 @@ export default async function HealthTipsPage({ searchParams }: { searchParams: S
         )}
       </section>
 
-      {/* ৫. লিখতে আমন্ত্রণ — আলাদা কার্ড */}
-      <WriteInvite lang={lang} />
-
-      {/* ৬. মনে রাখুন */}
+      {/* ৫. মনে রাখুন */}
       <section data-no-reveal className="border-t border-border bg-surface">
         <div className={`${W} py-14`}>
           <h2 data-reveal className="font-heading text-2xl font-medium sm:text-3xl">{t.noteT}</h2>
