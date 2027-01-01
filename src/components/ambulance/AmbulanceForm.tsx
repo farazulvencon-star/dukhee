@@ -12,24 +12,24 @@ const T = {
     kind: "Which ambulance?", regular: "Regular", ac: "AC", icu: "ICU", unsure: "Not sure",
     needed: "When?", now: "Right now", today: "Later today", later: "Another day",
     district: "District", pick: "Select district", pickup: "Where is the patient?", pickupPh: "Village / area, road, a landmark",
-    destination: "Going to (optional)", destinationPh: "For example: district sadar hospital",
+    destination: "Going to", destinationPh: "For example: district sadar hospital",
     name: "Your name", phone: "Your mobile number", phoneHint: "Our team will call this number",
-    note: "Anything else? (optional)", notePh: "e.g. needs oxygen, 3rd floor",
+    note: "Patient’s condition", notePh: "e.g. breathing trouble, needs oxygen",
     send: "Ask for an ambulance", sending: "Sending…",
     okTitle: "Request received!", ok: "Our team will call you and help find an ambulance near you. Keep your phone close. If the patient’s life is in danger, call 999 now.", call: "Call 999",
-    errors: { pickup: "Please write where the patient is.", name: "Please write your name.", phone: "Please give a correct mobile number (01XXXXXXXXX).", busy: "You sent many requests. Please wait a few minutes.", server: "Sorry, it could not be sent. Please call 999 if it is urgent." },
+    errors: { district: "Please select the district.", pickup: "Please write where the patient is.", destination: "Please write where the patient will go.", note: "Please write how the patient is.", name: "Please write your name.", phone: "Please give a correct mobile number (01XXXXXXXXX).", busy: "You sent many requests. Please wait a few minutes.", server: "Sorry, it could not be sent. Please call 999 if it is urgent." },
     privacy: "Your number is only used by the Dukhee team for this request. No payment is taken here.",
   },
   bn: {
     kind: "কেমন অ্যাম্বুলেন্স?", regular: "সাধারণ", ac: "এসি", icu: "আইসিইউ", unsure: "জানি না",
     needed: "কখন লাগবে?", now: "এখনই", today: "আজ পরে", later: "অন্য দিন",
     district: "জেলা", pick: "জেলা বাছুন", pickup: "রোগী কোথায় আছেন?", pickupPh: "গ্রাম / এলাকা, রাস্তা, চেনা কোনো জায়গা",
-    destination: "কোথায় যাবেন? (না দিলেও চলবে)", destinationPh: "যেমন: জেলা সদর হাসপাতাল",
+    destination: "কোথায় যাবেন?", destinationPh: "যেমন: জেলা সদর হাসপাতাল",
     name: "আপনার নাম", phone: "আপনার মোবাইল নম্বর", phoneHint: "এই নম্বরে আমাদের টিম ফোন করবে",
-    note: "আর কিছু? (না লিখলেও চলবে)", notePh: "যেমন: অক্সিজেন লাগবে, চারতলায়",
+    note: "রোগীর অবস্থা", notePh: "যেমন: শ্বাসকষ্ট, অক্সিজেন লাগবে",
     send: "অ্যাম্বুলেন্স চাই", sending: "পাঠানো হচ্ছে…",
     okTitle: "অনুরোধ পেয়েছি!", ok: "আমাদের টিম আপনাকে ফোন করে কাছের অ্যাম্বুলেন্স খুঁজে দিতে সাহায্য করবে। ফোনটা কাছে রাখুন। রোগীর জীবন ঝুঁকিতে থাকলে এখনই ৯৯৯-এ ফোন করুন।", call: "৯৯৯-এ কল করুন",
-    errors: { pickup: "রোগী কোথায় আছেন লিখুন।", name: "আপনার নাম লিখুন।", phone: "সঠিক মোবাইল নম্বর দিন (০১XXXXXXXXX)।", busy: "অনেকবার অনুরোধ পাঠিয়েছেন। কয়েক মিনিট পরে চেষ্টা করুন।", server: "দুঃখিত, এখন পাঠানো গেল না। জরুরি হলে ৯৯৯-এ ফোন করুন।" },
+    errors: { district: "জেলা বাছুন।", pickup: "রোগী কোথায় আছেন লিখুন।", destination: "কোথায় যাবেন লিখুন।", note: "রোগীর অবস্থা লিখুন।", name: "আপনার নাম লিখুন।", phone: "সঠিক মোবাইল নম্বর দিন (০১XXXXXXXXX)।", busy: "অনেকবার অনুরোধ পাঠিয়েছেন। কয়েক মিনিট পরে চেষ্টা করুন।", server: "দুঃখিত, এখন পাঠানো গেল না। জরুরি হলে ৯৯৯-এ ফোন করুন।" },
     privacy: "আপনার নম্বর শুধু এই কাজের জন্য দূঃখি টিম ব্যবহার করবে। এখানে কোনো টাকা নেওয়া হয় না।",
   },
 };
@@ -93,7 +93,7 @@ export default function AmbulanceForm({ lang, district }: { lang: Lang; district
       <div className="grid gap-5 md:grid-cols-3">
         <label className="block">
           <span className={label}>{t.district}</span>
-          <select name="district" value={dist} onChange={(e) => setDist(e.target.value)} className={field}>
+          <select required aria-required name="district" value={dist} onChange={(e) => setDist(e.target.value)} className={field}>
             <option value="">{t.pick}</option>
             {Object.entries(divisions).map(([div, list]) => (
               <optgroup key={div} label={lang === "bn" ? divisionBn[div] : div}>
@@ -104,26 +104,26 @@ export default function AmbulanceForm({ lang, district }: { lang: Lang; district
         </label>
         <label className="block">
           <span className={label}>{t.pickup}</span>
-          <input name="pickup" defaultValue={v.pickup} maxLength={160} placeholder={t.pickupPh} className={field} />
+          <input required aria-required name="pickup" defaultValue={v.pickup} maxLength={160} placeholder={t.pickupPh} className={field} />
         </label>
         <label className="block">
           <span className={label}>{t.destination}</span>
-          <input name="destination" defaultValue={v.destination} maxLength={160} placeholder={t.destinationPh} className={field} />
+          <input required aria-required name="destination" defaultValue={v.destination} maxLength={160} placeholder={t.destinationPh} className={field} />
         </label>
       </div>
       <div className="grid gap-5 md:grid-cols-3">
         <label className="block">
           <span className={label}>{t.name}</span>
-          <input name="name" defaultValue={v.name} autoComplete="name" maxLength={120} className={field} />
+          <input required aria-required name="name" defaultValue={v.name} autoComplete="name" maxLength={120} className={field} />
         </label>
         <label className="block">
           <span className={label}>{t.phone}</span>
-          <input name="phone" defaultValue={v.phone} type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" maxLength={16} className={field} />
+          <input required aria-required name="phone" defaultValue={v.phone} type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" maxLength={16} className={field} />
           <span className="mt-1 block text-sm text-muted">{t.phoneHint}</span>
         </label>
         <label className="block">
           <span className={label}>{t.note}</span>
-          <input name="note" defaultValue={v.note} maxLength={500} placeholder={t.notePh} className={field} />
+          <input required aria-required name="note" defaultValue={v.note} maxLength={500} placeholder={t.notePh} className={field} />
         </label>
       </div>
 

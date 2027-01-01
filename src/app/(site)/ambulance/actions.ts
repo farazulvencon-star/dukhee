@@ -13,7 +13,7 @@ const dbReady = () => Boolean(process.env.DB_NAME && process.env.DB_USER);
  */
 export type AmbulanceState = {
   status: "idle" | "ok" | "error";
-  error?: "name" | "phone" | "pickup" | "busy" | "server";
+  error?: "district" | "pickup" | "destination" | "note" | "name" | "phone" | "busy" | "server";
   values?: Record<string, string>;
 };
 const KINDS = new Set(["regular", "ac", "icu", "unsure"]);
@@ -26,9 +26,13 @@ export async function requestAmbulance(_prev: AmbulanceState, form: FormData): P
   const fail = (error: NonNullable<AmbulanceState["error"]>): AmbulanceState => ({ status: "error", error, values });
 
   const phone = normalizePhone(values.phone);
+  // সব ঘর পূরণ করতে হবে (ইউজারের সিদ্ধান্ত)
+  if (!isDistrict(values.district)) return fail("district");
   if (values.pickup.length < 2) return fail("pickup");
+  if (values.destination.length < 2) return fail("destination");
   if (values.name.length < 2) return fail("name");
   if (!phone) return fail("phone");
+  if (values.note.length < 2) return fail("note");
   if (!dbReady()) return fail("server");
 
   try {
@@ -36,7 +40,7 @@ export async function requestAmbulance(_prev: AmbulanceState, form: FormData): P
     if (Number(recent[0]?.c ?? 0) >= 5) return fail("busy");
     await db.query(
       "INSERT INTO ambulance_requests (kind, needed, district, pickup, destination, note, contact_name, phone) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-      [KINDS.has(values.kind) ? values.kind : "unsure", NEEDED.has(values.needed) ? values.needed : "now", isDistrict(values.district) ? values.district : null, values.pickup, values.destination || null, values.note || null, values.name, phone],
+      [KINDS.has(values.kind) ? values.kind : "unsure", NEEDED.has(values.needed) ? values.needed : "now", values.district, values.pickup, values.destination, values.note, values.name, phone],
     );
     return { status: "ok" };
   } catch (e) {
