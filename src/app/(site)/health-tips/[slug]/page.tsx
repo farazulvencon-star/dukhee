@@ -5,6 +5,7 @@ import { getLang } from "@/lib/lang";
 import { num } from "@/lib/i18n";
 import { categoryLabel, formatDate, getArticle } from "@/lib/articles";
 import ArticleBody from "@/components/articles/ArticleBody";
+import WriteInvite from "@/components/articles/WriteInvite";
 import { CommentForm, RateBox, ShareBox } from "@/components/articles/ArticleActions";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -17,13 +18,13 @@ const T = {
     back: "Health Tips", min: (m: string) => `${m} min read`, by: "Written by", reviewed: "Checked by",
     noteT: "Please note", note: "This is general information, not treatment. For any serious problem see a registered doctor. In an emergency call 999.",
     moreT: "More on this topic", all: "See all articles", aboutT: "About the writer",
-    commentsT: "Comments", noComments: "No comments yet. Be the first to write.", write: "Write for Health Tips",
+    commentsT: "Comments", noComments: "No comments yet. Be the first to write.",
   },
   bn: {
     back: "স্বাস্থ্য পরামর্শ", min: (m: string) => `${m} মিনিটে পড়া`, by: "লিখেছেন", reviewed: "দেখে দিয়েছেন",
     noteT: "মনে রাখুন", note: "এটা সাধারণ তথ্য, চিকিৎসা নয়। বড় কোনো সমস্যায় রেজিস্টার্ড ডাক্তার দেখান। জরুরি অবস্থায় ৯৯৯-এ ফোন করুন।",
     moreT: "এই বিষয়ে আরো লেখা", all: "সব লেখা দেখুন", aboutT: "লেখক সম্পর্কে",
-    commentsT: "মন্তব্য", noComments: "এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটা আপনিই লিখুন।", write: "আপনিও লিখুন",
+    commentsT: "মন্তব্য", noComments: "এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটা আপনিই লিখুন।",
   },
 };
 type P = Promise<{ slug: string }>;
@@ -120,10 +121,7 @@ export default async function ArticlePage({ params }: { params: P }) {
         <div className={`${W} py-14`}>
           <div data-reveal className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.moreT}</h2>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/health-tips/write" className="inline-flex min-h-11 items-center text-primary-ink hover:underline">{t.write}</Link>
-              <Link href="/health-tips#articles" className="inline-flex min-h-11 items-center text-primary-ink hover:underline">{t.all}</Link>
-            </div>
+            <Link href="/health-tips#articles" className="inline-flex min-h-11 items-center text-primary-ink hover:underline">{t.all}</Link>
           </div>
           {related.length > 0 && (
             <ul data-stagger className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -140,6 +138,7 @@ export default async function ArticlePage({ params }: { params: P }) {
           )}
         </div>
       </section>
+      <WriteInvite lang={lang} />
     </div>
   );
 }

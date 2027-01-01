@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getLang } from "@/lib/lang";
 import { num, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import WriteInvite from "@/components/articles/WriteInvite";
 import { ARTICLE_CATEGORIES, categoryLabel, formatDate, isCategory, listArticles, type ArticleCard, type ArticleCategory } from "@/lib/articles";
 
 /*
@@ -14,8 +15,7 @@ const T = {
   en: {
     metaTitle: "Health Tips", metaDesc: "Simple, reliable health advice from the Dukhee team — mother and child, elderly care, food, common diseases and first aid.",
     eyebrow: "Dukhee Health Tips", title: "Health tips in simple words", sub: "Reliable advice for everyday health — written simply, so everyone in the family can understand.",
-    facts: ["Written in simple language", "Checked before publishing", "Anyone can write — log in and send"],
-    write: "Write an article", browse: "Read articles",
+    facts: ["Written in simple language", "Checked before publishing", "Free to read"],
     all: "All", latest: "Latest", read: "Read", min: (m: string) => `${m} min read`,
     listT: "All articles", catsL: "Topics",
     emptyT: "Articles are coming soon", emptyS: "Our team is writing the first health tips. Please check back soon.",
@@ -27,8 +27,7 @@ const T = {
   bn: {
     metaTitle: "স্বাস্থ্য পরামর্শ", metaDesc: "দূঃখি টিমের সহজ ভাষায় নির্ভরযোগ্য স্বাস্থ্য পরামর্শ — মা ও শিশু, বয়স্কদের যত্ন, খাবার, সাধারণ রোগ আর প্রাথমিক চিকিৎসা।",
     eyebrow: "দূঃখি স্বাস্থ্য পরামর্শ", title: "সহজ ভাষায় স্বাস্থ্য পরামর্শ", sub: "রোজকার ভালো থাকার নির্ভরযোগ্য কথা — এমন সহজ করে লেখা, যাতে পরিবারের সবাই বুঝতে পারেন।",
-    facts: ["সহজ বাংলায় লেখা", "যাচাই করে প্রকাশ", "যে কেউ লিখতে পারেন — লগ ইন করে পাঠান"],
-    write: "আপনিও লিখুন", browse: "লেখা পড়ুন",
+    facts: ["সহজ বাংলায় লেখা", "যাচাই করে প্রকাশ", "বিনামূল্যে পড়ুন"],
     all: "সব", latest: "নতুন লেখা", read: "পড়ুন", min: (m: string) => `${m} মিনিটে পড়া`,
     listT: "সব লেখা", catsL: "বিষয়",
     emptyT: "লেখা শীঘ্রই আসছে", emptyS: "আমাদের টিম প্রথম স্বাস্থ্য পরামর্শগুলো লিখছে। কিছুদিন পর আবার দেখুন।",
@@ -96,10 +95,6 @@ export default async function HealthTipsPage({ searchParams }: { searchParams: S
           <p className="text-sm tracking-wide text-primary-ink">{t.eyebrow}</p>
           <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{t.title}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.sub}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/health-tips/write" className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary-ink px-9 font-medium text-surface transition hover:bg-text">{t.write}</Link>
-            <a href="#articles" className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-ink/30 bg-surface px-7 font-medium text-primary-ink transition hover:border-primary-ink">{t.browse}</a>
-          </div>
           <dl className="mt-12 grid gap-6 sm:grid-cols-3">
             {t.facts.map((f, i) => (
               <div key={f} className="border-t border-border pt-4">
@@ -195,7 +190,10 @@ export default async function HealthTipsPage({ searchParams }: { searchParams: S
         )}
       </section>
 
-      {/* ৫. মনে রাখুন */}
+      {/* ৫. লিখতে আমন্ত্রণ — আলাদা কার্ড */}
+      <WriteInvite lang={lang} />
+
+      {/* ৬. মনে রাখুন */}
       <section data-no-reveal className="border-t border-border bg-surface">
         <div className={`${W} py-14`}>
           <h2 data-reveal className="font-heading text-2xl font-medium sm:text-3xl">{t.noteT}</h2>
