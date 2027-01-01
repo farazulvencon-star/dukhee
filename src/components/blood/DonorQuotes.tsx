@@ -43,11 +43,11 @@ export default function DonorQuotes({ lang, className }: { lang: Lang; className
       className={cn("relative", className)}
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}
     >
-      <Droplet className="h-6 w-6 fill-current text-emergency" aria-hidden />
+      <Droplet className="h-5 w-5 text-emergency" aria-hidden />
       {/* সব লেখা একই জায়গায়, শুধু একটা দেখা যায় — তাই উচ্চতা লাফায় না */}
       <div className="mt-2 grid">
         {list.map((q, k) => (
-          <blockquote key={k} aria-hidden={k !== i} className={cn("col-start-1 row-start-1 font-heading text-lg font-semibold leading-snug transition-opacity duration-700 sm:text-2xl", k === i ? "opacity-100" : "opacity-0")}>
+          <blockquote key={k} aria-hidden={k !== i} className={cn("col-start-1 row-start-1 font-heading text-lg font-normal leading-snug text-text/80 transition-opacity duration-700 sm:text-xl", k === i ? "opacity-100" : "opacity-0")}>
             {q}
           </blockquote>
         ))}

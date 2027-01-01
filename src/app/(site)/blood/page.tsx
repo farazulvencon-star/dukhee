@@ -18,7 +18,7 @@ import { cn } from "@/lib/cn";
 const T = {
   en: {
     metaTitle: "Blood Donors", metaDesc: "Find blood donors near you by blood group. Donors’ numbers are never shown — the Dukhee team calls donors and connects you. Register as a blood donor.",
-    title: "Blood donors", ask: "Which blood group do you need?", all: "All groups",
+    title: "Blood donors", sub: "Find a donor near you, or ask our team — we call the donor for you.", ask: "Which blood group do you need?", groupL: "Blood group", areaL: "Area", all: "All groups", results: "Donors",
     private: "Donors’ numbers are never shown — our team calls the donor and connects you.",
     readyH: (n: string) => `Can give now · ${n}`, waitH: (n: string) => `Can give later · ${n}`,
     inArea: (d: string) => `in ${d}`, allBd: "in Bangladesh",
@@ -36,7 +36,7 @@ const T = {
   },
   bn: {
     metaTitle: "রক্তদাতা — রক্ত লাগলে বা রক্ত দিতে", metaDesc: "গ্রুপ আর এলাকা দিয়ে কাছের রক্তদাতা খুঁজুন। রক্তদাতার নম্বর কখনো দেখানো হয় না — দূঃখি টিম রক্তদাতাকে ফোন করে যোগাযোগ করিয়ে দেয়। রক্তদাতা হিসেবে নাম লেখান।",
-    title: "রক্তদাতা", ask: "কোন গ্রুপের রক্ত লাগবে?", all: "সব গ্রুপ",
+    title: "রক্তদাতা", sub: "কাছের রক্তদাতা খুঁজুন, বা টিমকে জানান — আমরাই রক্তদাতাকে ফোন করি।", ask: "কোন গ্রুপের রক্ত লাগবে?", groupL: "রক্তের গ্রুপ", areaL: "এলাকা", all: "সব গ্রুপ", results: "রক্তদাতা",
     private: "রক্তদাতার নম্বর দেখানো হয় না — আমাদের টিম রক্তদাতাকে ফোন করে যোগাযোগ করিয়ে দেয়।",
     readyH: (n: string) => `এখন দিতে পারবেন · ${n} জন`, waitH: (n: string) => `কিছুদিন পর পারবেন · ${n} জন`,
     inArea: (d: string) => `${d}-এ`, allBd: "সারা দেশে",
@@ -63,7 +63,7 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 const str = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 /*
- * রক্তদাতা পাতা — সহজ ধাপ: (১) গ্রুপ বাছুন (বড় ৮টি বোতাম) + এলাকা → (২) "এখন দিতে পারবেন" তালিকা,
+ * রক্তদাতা পাতা (২০২৭-০১-০১ হালকা নকশা: পাতলা বর্ডার, হালকা ফন্ট, সব তথ্য এক জায়গায়) — সহজ ধাপ: (১) গ্রুপ বাছুন (বড় ৮টি বোতাম) + এলাকা → (২) "এখন দিতে পারবেন" তালিকা,
  * প্রতিটিতে "অনুরোধ" (পপ-আপ ফর্ম) → (৩) কাউকে না বাছলে একটাই "রক্ত চাই" অনুরোধ। নিচে রক্তদাতা হওয়ার আহ্বান।
  */
 export default async function BloodPage({ searchParams }: { searchParams: SP }) {
@@ -110,96 +110,114 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
 
   return (
     <BloodAskProvider lang={lang} group={group} district={district}>
-      <div className="mx-auto max-w-6xl px-4 pb-28 pt-5 sm:pt-8">
-        <h1 className="sr-only">{t.title}</h1>
+      <div className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:pt-10">
+        {/* মাথা: ছোট শিরোনাম আর এক লাইন */}
+        <header className="max-w-2xl">
+          <h1 className="font-heading text-2xl font-medium tracking-tight text-text sm:text-3xl">{t.title}</h1>
+          <p className="mt-1.5 text-muted">{t.sub}</p>
+        </header>
 
-        {/* ১. গ্রুপ + এলাকা */}
-        <section data-no-reveal className="rounded-card border border-border bg-surface p-4 sm:p-6">
-          <h2 className="font-heading text-xl font-semibold sm:text-2xl">{t.ask}</h2>
-          <nav aria-label={t.ask} className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8 sm:gap-3">
-            {bloodGroups.map((g) => {
-              const on = group === g;
-              return (
-                <Link key={g} href={qs({ group: on ? "" : g })} scroll={false} aria-current={on ? "page" : undefined}
-                  className={cn("grid h-14 place-items-center rounded-btn border font-heading text-xl font-bold transition sm:h-16 sm:text-2xl", on ? "border-emergency bg-emergency text-surface shadow-soft" : "border-emergency/25 bg-surface text-emergency hover:border-emergency hover:bg-emergency-soft")}>
-                  {g}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="mt-3 sm:max-w-sm">
-            <LocationPicker lang={lang} state={state} path="/blood" />
+        {/* ১. খোঁজা: গ্রুপ আর এলাকা, এক কার্ডে */}
+        <section data-no-reveal className="mt-5 rounded-card border border-border bg-surface p-4 sm:mt-6 sm:p-6">
+          <div className="grid gap-5 md:grid-cols-[1fr_17rem] md:gap-8">
+            <div>
+              <h2 className="text-sm font-medium text-muted">{t.ask}</h2>
+              <nav aria-label={t.ask} className="mt-2.5 grid grid-cols-4 gap-2 sm:grid-cols-8">
+                {bloodGroups.map((g) => {
+                  const on = group === g;
+                  return (
+                    <Link key={g} href={qs({ group: on ? "" : g })} scroll={false} aria-current={on ? "page" : undefined}
+                      className={cn("grid h-12 place-items-center rounded-btn border text-lg font-semibold transition sm:h-14", on ? "border-emergency bg-emergency text-surface" : "border-border bg-surface text-emergency hover:border-emergency/40 hover:bg-emergency-soft")}>
+                      {g}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+            <div>
+              <h2 className="text-sm font-medium text-muted">{t.areaL}</h2>
+              <div className="mt-2.5"><LocationPicker lang={lang} state={state} path="/blood" /></div>
+            </div>
           </div>
-          <p className="mt-3 flex items-start gap-2 text-sm text-muted"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" aria-hidden /> {t.private}</p>
+          <p className="mt-4 flex items-start gap-2 border-t border-border pt-4 text-sm text-muted"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" aria-hidden /> {t.private}</p>
         </section>
 
-        {/* ২. তালিকা */}
-        <section data-no-reveal aria-live="polite" className="mt-6">
+        {/* ২. ফলাফল */}
+        <section data-no-reveal aria-live="polite" className="mt-8">
           {!res.ok ? (
             <StateBox icon={<WifiOff className="h-7 w-7" aria-hidden />} title={t.errTitle} text={t.errText} />
+          ) : list.length === 0 ? (
+            <StateBox icon={<SearchX className="h-7 w-7" aria-hidden />} title={t.noneTitle} text={t.noneText}>
+              <AskButton group={group} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-emergency px-6 font-medium text-surface hover:bg-emergency-hover"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
+            </StateBox>
           ) : (
-            <>
-              {samples && <p className="mb-3 text-sm text-muted">{t.sampleNote}</p>}
-              {widened && place && <p className="mb-3 text-sm text-muted">{t.widened(place)}</p>}
-              {!samples && <p className="mb-3 text-sm text-muted">{t.stats(num(lang, res.total), num(lang, res.available))}</p>}
-
-              {list.length === 0 ? (
-                <StateBox icon={<SearchX className="h-7 w-7" aria-hidden />} title={t.noneTitle} text={t.noneText}>
-                  <AskButton group={group} className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-emergency px-6 font-semibold text-surface hover:bg-emergency-hover"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
-                </StateBox>
-              ) : (
-                <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
-                  <div className="min-w-0 space-y-6">
-                    {ready.length > 0 && (
-                      <div>
-                        <h2 className="mb-2 flex items-center gap-2 font-heading text-lg font-semibold"><CircleCheck className="h-5 w-5 text-primary-ink" aria-hidden /> {t.readyH(num(lang, ready.length))} <span className="font-normal text-muted">{where}</span></h2>
-                        <ul className="grid gap-2 sm:grid-cols-2">{ready.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
-                      </div>
-                    )}
-                    {waiting.length > 0 && (
-                      <div>
-                        <h2 className="mb-2 font-heading text-base font-semibold text-muted">{t.waitH(num(lang, waiting.length))}</h2>
-                        <ul className="grid gap-2 sm:grid-cols-2">{waiting.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ৩. কাউকে না বাছলে একটাই অনুরোধ */}
-                  <aside className="rounded-card border border-emergency/25 bg-emergency-soft p-5 lg:sticky lg:top-32">
-                    <p className="font-heading text-lg font-semibold">{t.want(group)}</p>
-                    <p className="mt-1 text-[0.95rem] text-muted">{t.wantText}</p>
-                    <AskButton group={group} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emergency px-5 font-semibold text-surface transition hover:bg-emergency-hover"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
-                    {group && canReceiveFrom[group as BloodGroup].length > 1 && (
-                      <p className="mt-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
-                        {t.compat(group)}
-                        {canReceiveFrom[group as BloodGroup].filter((g) => g !== group).map((g) => (
-                          <Link key={g} href={qs({ group: g })} scroll={false} className="rounded-full border border-emergency/25 bg-surface px-2 py-0.5 font-semibold text-emergency hover:border-emergency">{g}</Link>
-                        ))}
-                      </p>
-                    )}
-                    <ol className="mt-4 space-y-1.5 border-t border-emergency/15 pt-4 text-sm">
-                      {t.how.map((s, i) => (
-                        <li key={s} className="flex items-center gap-2"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-surface text-xs font-bold text-emergency">{num(lang, i + 1)}</span>{s}</li>
-                      ))}
-                    </ol>
-                  </aside>
+            <div className="grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
+              <div className="min-w-0">
+                {/* ফলাফলের মাথা: এক জায়গায় সব তথ্য */}
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-3">
+                  <h2 className="font-heading text-lg font-medium">
+                    {t.results} <span className="text-muted">· {where}</span>
+                  </h2>
+                  {!samples && <p className="text-sm text-muted">{t.stats(num(lang, res.total), num(lang, res.available))}</p>}
                 </div>
-              )}
-            </>
+                {(samples || (widened && place)) && (
+                  <div className="mt-3 flex flex-wrap gap-2 text-sm text-muted">
+                    {samples && <span>{t.sampleNote}</span>}
+                    {widened && place && <span>{t.widened(place)}</span>}
+                  </div>
+                )}
+
+                {ready.length > 0 && (
+                  <div className="mt-5">
+                    <h3 className="mb-3 flex items-center gap-2 text-[0.95rem] font-medium text-primary-ink"><CircleCheck className="h-4 w-4" aria-hidden /> {t.readyH(num(lang, ready.length))}</h3>
+                    <ul className="grid gap-3 sm:grid-cols-2">{ready.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
+                  </div>
+                )}
+                {waiting.length > 0 && (
+                  <div className="mt-7">
+                    <h3 className="mb-3 text-[0.95rem] font-medium text-muted">{t.waitH(num(lang, waiting.length))}</h3>
+                    <ul className="grid gap-3 sm:grid-cols-2">{waiting.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
+                  </div>
+                )}
+              </div>
+
+              {/* ৩. কাউকে না বাছলে একটাই অনুরোধ */}
+              <aside className="rounded-card border border-border bg-surface p-5 lg:sticky lg:top-32">
+                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-emergency-soft text-emergency"><Droplet className="h-5 w-5" /></span>
+                <p className="mt-3 font-heading text-lg font-medium">{t.want(group)}</p>
+                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{t.wantText}</p>
+                <AskButton group={group} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emergency px-5 font-medium text-surface transition hover:bg-emergency-hover"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
+                {group && canReceiveFrom[group as BloodGroup].length > 1 && (
+                  <div className="mt-5 border-t border-border pt-4">
+                    <p className="text-sm text-muted">{t.compat(group)}</p>
+                    <p className="mt-2 flex flex-wrap gap-1.5">
+                      {canReceiveFrom[group as BloodGroup].filter((g) => g !== group).map((g) => (
+                        <Link key={g} href={qs({ group: g })} scroll={false} className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm font-medium text-emergency hover:border-emergency/40 hover:bg-emergency-soft">{g}</Link>
+                      ))}
+                    </p>
+                  </div>
+                )}
+                <ol className="mt-5 space-y-2.5 border-t border-border pt-4 text-sm text-muted">
+                  {t.how.map((s, i) => (
+                    <li key={s} className="flex items-center gap-2.5"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-background text-xs font-medium text-text">{num(lang, i + 1)}</span>{s}</li>
+                  ))}
+                </ol>
+              </aside>
+            </div>
           )}
         </section>
 
         {/* রক্তদাতা হোন */}
-        <section className="mt-10 grid gap-5 rounded-card border border-border bg-surface p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+        <section className="mt-12 grid gap-6 rounded-card border border-border bg-surface p-5 sm:p-8 md:grid-cols-[1fr_18rem] md:items-center md:gap-10">
           <div className="min-w-0">
-            <p className="mb-2 text-sm font-semibold text-emergency">{t.giveTitle}</p>
-            <DonorQuotes lang={lang} />
+            <h2 className="font-heading text-xl font-medium">{t.giveTitle}</h2>
+            <div className="mt-3"><DonorQuotes lang={lang} /></div>
           </div>
-          <div className="md:w-72">
-            <ul className="grid grid-cols-2 gap-2 text-sm">
+          <div>
+            <ul className="grid grid-cols-2 gap-2 text-sm text-muted">
               {t.who.map((w) => <li key={w} className="flex items-center gap-1.5 rounded-btn bg-background px-2.5 py-2"><CircleCheck className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden /> {w}</li>)}
             </ul>
-            <Link href="/blood/register" className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-emergency px-5 font-semibold text-surface transition hover:bg-emergency-hover">
+            <Link href="/blood/register" className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-emergency/40 px-5 font-medium text-emergency transition hover:bg-emergency-soft">
               <UserPlus className="h-5 w-5" aria-hidden /> {me ? t.myDonor : t.become}
             </Link>
           </div>
@@ -209,7 +227,7 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
       {/* মোবাইলে সবসময় হাতের কাছে: "রক্ত চাই" */}
       {res.ok && (
         <div className="fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 md:bottom-6 lg:hidden">
-          <AskButton group={group} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emergency px-5 font-semibold text-surface shadow-lift transition hover:bg-emergency-hover">
+          <AskButton group={group} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emergency px-5 font-medium text-surface shadow-lift transition hover:bg-emergency-hover">
             <Droplet className="h-5 w-5 fill-current" aria-hidden /> {t.wantShort(group)}
           </AskButton>
         </div>
@@ -220,9 +238,9 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
 
 function StateBox({ icon, title, text, children }: { icon: React.ReactNode; title: string; text: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-card border border-dashed border-border bg-surface px-6 py-10 text-center">
-      <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emergency-soft text-emergency">{icon}</span>
-      <h2 className="mt-4 font-heading text-xl font-bold">{title}</h2>
+    <div className="rounded-card border border-border bg-surface px-6 py-12 text-center">
+      <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emergency-soft text-emergency">{icon}</span>
+      <h2 className="mt-4 font-heading text-xl font-medium">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-muted">{text}</p>
       {children}
     </div>

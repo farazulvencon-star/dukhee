@@ -34,12 +34,12 @@ export default function DonorCard({ d, lang, sample, displayName, areaLabel }: {
   const name = displayName ?? d.name;
 
   return (
-    <article className={cn("flex w-full min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-3 sm:p-4", !ready && "bg-background")}>
-      <span aria-label={d.blood_group} className={cn("grid h-14 w-14 shrink-0 place-items-center rounded-2xl font-heading text-xl font-bold", ready ? "bg-emergency-soft text-emergency" : "bg-surface text-muted")}>
+    <article className={cn("flex w-full min-w-0 items-center gap-3.5 rounded-card border border-border bg-surface p-4 transition hover:border-emergency/25", !ready && "bg-background/60")}>
+      <span aria-label={d.blood_group} className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-full text-lg font-semibold", ready ? "bg-emergency-soft text-emergency" : "bg-surface text-muted ring-1 ring-border")}>
         {d.blood_group}
       </span>
       <div className="min-w-0 flex-1">
-        <h3 className="flex items-center gap-1.5 font-semibold leading-tight">
+        <h3 className="flex items-center gap-1.5 font-medium leading-tight">
           <span className="truncate">{name}</span>
           {d.verified && !sample && <BadgeCheck className="h-4 w-4 shrink-0 text-primary-ink" aria-label={t.verified} />}
           {sample && <span className="shrink-0 rounded-full bg-background px-1.5 text-xs font-medium text-muted">{t.sample}</span>}
@@ -47,14 +47,14 @@ export default function DonorCard({ d, lang, sample, displayName, areaLabel }: {
         <p className="mt-0.5 flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden /><span className="truncate">{place}</span></p>
         <p className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-sm" title={`${t.last}: ${since}`}>
           <span aria-hidden className={cn("h-2 w-2 shrink-0 rounded-full", ready ? "bg-primary" : "bg-muted")} />
-          <span className={ready ? "font-medium text-primary-ink" : "text-muted"}>{ready ? t.ready : t.wait(num(lang, wait))}</span>
+          <span className={ready ? "text-primary-ink" : "text-muted"}>{ready ? t.ready : t.wait(num(lang, wait))}</span>
         </p>
       </div>
       {ready && (
         <AskButton
           donor={sample ? null : { id: d.id, name, group: d.blood_group, place }}
           group={d.blood_group}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-emergency px-4 text-[0.95rem] font-semibold text-surface transition hover:bg-emergency-hover"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-emergency/40 px-4 text-[0.95rem] font-medium text-emergency transition hover:bg-emergency hover:text-surface"
         >
           {t.ask}
         </AskButton>
