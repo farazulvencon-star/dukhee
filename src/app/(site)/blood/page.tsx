@@ -18,7 +18,7 @@ import { cn } from "@/lib/cn";
 const T = {
   en: {
     metaTitle: "Blood Donors", metaDesc: "Find blood donors near you by blood group. Donors’ numbers are never shown — the Dukhee team calls donors and connects you. Register as a blood donor.",
-    title: "Blood donors", sub: "Find a donor near you, or ask our team — we call the donor for you.", ask: "Which blood group do you need?", groupL: "Blood group", areaL: "Area", all: "All groups", results: "Donors", tabAll: "All", tabNow: "Can give now", prev: "← Previous", next: "Next →", pageOf: (a: string, b: string) => `Page ${a} of ${b}`, pagesL: "Pages",
+    title: "Blood donors", sub: "Find a donor near you, or ask our team — we call the donor for you.", ask: "Which blood group do you need?", groupL: "Blood group", areaL: "Area", all: "All groups", results: "Donors", tabAll: "All", tabNow: "Can give now", prev: "Previous page", next: "Next page", pagesL: "Pages",
     private: "Donors’ numbers are never shown — our team calls the donor and connects you.",
     readyH: (n: string) => `Can give now · ${n}`, waitH: (n: string) => `Can give later · ${n}`,
     inArea: (d: string) => `in ${d}`, allBd: "in Bangladesh",
@@ -36,7 +36,7 @@ const T = {
   },
   bn: {
     metaTitle: "রক্তদাতা — রক্ত লাগলে বা রক্ত দিতে", metaDesc: "গ্রুপ আর এলাকা দিয়ে কাছের রক্তদাতা খুঁজুন। রক্তদাতার নম্বর কখনো দেখানো হয় না — দূঃখি টিম রক্তদাতাকে ফোন করে যোগাযোগ করিয়ে দেয়। রক্তদাতা হিসেবে নাম লেখান।",
-    title: "রক্তদাতা", sub: "কাছের রক্তদাতা খুঁজুন, বা টিমকে জানান — আমরাই রক্তদাতাকে ফোন করি।", ask: "কোন গ্রুপের রক্ত লাগবে?", groupL: "রক্তের গ্রুপ", areaL: "এলাকা", all: "সব গ্রুপ", results: "রক্তদাতা", tabAll: "সবাই", tabNow: "এখন দিতে পারবেন", prev: "← আগের", next: "পরের →", pageOf: (a: string, b: string) => `পাতা ${a} / ${b}`, pagesL: "পাতা",
+    title: "রক্তদাতা", sub: "কাছের রক্তদাতা খুঁজুন, বা টিমকে জানান — আমরাই রক্তদাতাকে ফোন করি।", ask: "কোন গ্রুপের রক্ত লাগবে?", groupL: "রক্তের গ্রুপ", areaL: "এলাকা", all: "সব গ্রুপ", results: "রক্তদাতা", tabAll: "সবাই", tabNow: "এখন দিতে পারবেন", prev: "আগের পাতা", next: "পরের পাতা", pagesL: "পাতা",
     private: "রক্তদাতার নম্বর দেখানো হয় না — আমাদের টিম রক্তদাতাকে ফোন করে যোগাযোগ করিয়ে দেয়।",
     readyH: (n: string) => `এখন দিতে পারবেন · ${n} জন`, waitH: (n: string) => `কিছুদিন পর পারবেন · ${n} জন`,
     inArea: (d: string) => `${d}-এ`, allBd: "সারা দেশে",
@@ -79,7 +79,7 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
 
   const nowOnly = str(sp.now) === "1";
   const page = Math.max(1, Math.trunc(Number(str(sp.page)) || 1));
-  const PER = 24;
+  const PER = 9; // কম্পিউটারে ৩ সারি × ৩ — রক্তদাতা যত বাড়ুক, পাতা লম্বা হয় না
   const input = { group: group ? (group as BloodGroup) : null, near: district, availableOnly: nowOnly, page, perPage: PER };
   let res: DonorResult = await searchDonors({ ...input, district });
   let widened = false;
@@ -172,7 +172,7 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
         )}
 
         {/* ৩. তালিকা — অনেক রক্তদাতার জন্য: ট্যাব, ঘন কার্ড (কম্পিউটারে এক সারিতে ৩টি), পাতা ভাগ */}
-        <section data-no-reveal aria-live="polite" className="mt-8">
+        <section id="donors" data-no-reveal aria-live="polite" className="mt-8 scroll-mt-40">
           {!res.ok ? (
             <StateBox icon={<WifiOff className="h-7 w-7" aria-hidden />} title={t.errTitle} text={t.errText} />
           ) : (
@@ -204,13 +204,28 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{list.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
               )}
 
-              {pages > 1 && (
-                <nav aria-label={t.pagesL} className="mt-6 flex items-center justify-center gap-3 text-[0.95rem]">
-                  {page > 1 ? <Link href={qs({ page: String(page - 1) })} className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 hover:border-emergency/40">{t.prev}</Link> : <span className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-muted/50">{t.prev}</span>}
-                  <span className="text-muted">{t.pageOf(num(lang, Math.min(page, pages)), num(lang, pages))}</span>
-                  {page < pages ? <Link href={qs({ page: String(page + 1) })} className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 hover:border-emergency/40">{t.next}</Link> : <span className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-muted/50">{t.next}</span>}
-                </nav>
-              )}
+              {pages > 1 && (() => {
+                // পাতার নম্বর: ১ … ৪ ৫ ৬ … ২০ — অনেক পাতা হলেও এক লাইনে
+                const cur = Math.min(page, pages);
+                const nums = [...new Set([1, cur - 1, cur, cur + 1, pages])].filter((n) => n >= 1 && n <= pages).sort((x, y) => x - y);
+                const go = (n: number) => `${qs({ page: n > 1 ? String(n) : "" })}#donors`;
+                const arrow = "grid h-11 w-11 place-items-center rounded-full border border-border bg-surface text-lg";
+                return (
+                  <nav aria-label={t.pagesL} className="mt-6 flex flex-wrap items-center justify-center gap-1.5 text-[0.95rem]">
+                    {cur > 1 ? <Link href={go(cur - 1)} aria-label={t.prev} className={cn(arrow, "hover:border-emergency/40")}>‹</Link> : <span aria-hidden className={cn(arrow, "text-muted/40")}>‹</span>}
+                    {nums.map((n, i) => (
+                      <span key={n} className="flex items-center gap-1.5">
+                        {i > 0 && n - nums[i - 1] > 1 && <span aria-hidden className="px-1 text-muted">…</span>}
+                        <Link href={go(n)} aria-current={n === cur ? "page" : undefined}
+                          className={cn("grid h-11 min-w-11 place-items-center rounded-full px-2", n === cur ? "bg-emergency font-medium text-surface" : "text-muted hover:bg-emergency-soft hover:text-emergency")}>
+                          {num(lang, n)}
+                        </Link>
+                      </span>
+                    ))}
+                    {cur < pages ? <Link href={go(cur + 1)} aria-label={t.next} className={cn(arrow, "hover:border-emergency/40")}>›</Link> : <span aria-hidden className={cn(arrow, "text-muted/40")}>›</span>}
+                  </nav>
+                );
+              })()}
 
               {/* কীভাবে কাজ করে — ছোট করে, তালিকার নিচে */}
               <ol className="mt-8 grid gap-2 text-sm text-muted sm:grid-cols-3">
