@@ -130,6 +130,9 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-visible { opacity: 1; transform: none; }
+/* হেলথ কার্ডের নমুনা কার্ড — আলতো ভাসা */
+.hc-float { animation: hcFloat 6s ease-in-out infinite; }
+@keyframes hcFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(-1deg); } }
 /* data-reveal="rise" — কার্ড একটু নিচ থেকে, সামান্য ছোট থেকে ওঠে */
 .reveal.reveal-rise { transform: translateY(44px) scale(0.98); }
 .reveal.reveal-rise.is-visible { transform: none; }

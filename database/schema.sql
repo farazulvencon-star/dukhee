@@ -280,3 +280,23 @@ CREATE TABLE companion_requests (
   INDEX idx_companion_requests_status (status, created_at),
   INDEX idx_companion_requests_phone (phone, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 011: হেলথ কার্ডের আবেদন
+CREATE TABLE health_card_applications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  for_whom ENUM('self','parent','family') NOT NULL,
+  reason ENUM('low_income','elderly','disability','long_illness','other') NOT NULL,
+  family_size TINYINT UNSIGNED NOT NULL,
+  income ENUM('lt5k','5to10k','10to20k','gt20k') NOT NULL,
+  occupation VARCHAR(120) NOT NULL,
+  holder_name VARCHAR(120) NOT NULL,
+  holder_age VARCHAR(20) NOT NULL,
+  district VARCHAR(60) NOT NULL,
+  address VARCHAR(200) NOT NULL,
+  contact_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  status ENUM('new','calling','verified','rejected','issued') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_hc_apps_status (status, created_at),
+  INDEX idx_hc_apps_phone (phone, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
