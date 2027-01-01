@@ -336,9 +336,9 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
     en: {
       metaTitle: "Medical Camps", metaDesc: "Free health camps in villages and towns — ask for a camp in your area, or join as a volunteer doctor.",
       eyebrow: "Dukhee Medical Camps", title: "Free health camps, near you", sub: "Dukhee holds free health camps with volunteer doctors in villages and towns. Ask for a camp in your area — schools, mosques, clubs and unions can apply.",
-      ask: "Ask for a camp", second: "Kinds of camps",
+      ask: "Ask for a camp", second: "See our camps",
       facts: ["Free check-up for everyone", "Volunteer doctors", "Health Card holders go first"],
-      listT: "Kinds of camps", listS: "Tap one to choose it in the form",
+      listT: "What kind of camp do you want?", listS: "Tap one to choose it in the form",
       choices: {
         general: { t: "General health camp", d: "Pressure, sugar, general check-up" },
         eye: { t: "Eye camp", d: "Eye check-up and advice" },
@@ -359,7 +359,7 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
         { t: "Not at a camp", list: ["Operations or emergency treatment", "Selling medicine", "In an emergency call 999"] },
       ],
       faqT: "Questions", faq: [
-        { q: "Is there a camp coming soon?", a: "No camp has been announced yet. When a camp is fixed, it will be shown on this page." },
+        { q: "How will I know about a camp near me?", a: "Every camp is listed on this page with the date, place and map. Check the list for your district." },
         { q: "Is the camp really free?", a: "Yes. Check-up and advice at a Dukhee camp are free. No payment is taken." },
         { q: "I am a doctor. Can I volunteer?", a: "Yes. Join as a provider and tell us you want to volunteer at camps." },
       ],
@@ -369,9 +369,9 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
     bn: {
       metaTitle: "মেডিকেল ক্যাম্প", metaDesc: "গ্রাম আর শহরে ফ্রি স্বাস্থ্য ক্যাম্প — আপনার এলাকায় ক্যাম্প চান, অথবা স্বেচ্ছাসেবী ডাক্তার হিসেবে যোগ দিন।",
       eyebrow: "দূঃখি মেডিকেল ক্যাম্প", title: "আপনার কাছেই ফ্রি স্বাস্থ্য ক্যাম্প", sub: "দূঃখি স্বেচ্ছাসেবী ডাক্তারদের নিয়ে গ্রাম আর শহরে ফ্রি স্বাস্থ্য ক্যাম্প করে। আপনার এলাকায় ক্যাম্প চান — স্কুল, মসজিদ, ক্লাব বা ইউনিয়ন আবেদন করতে পারে।",
-      ask: "ক্যাম্প চাই", second: "কেমন ক্যাম্প",
+      ask: "ক্যাম্প চাই", second: "ক্যাম্পের তালিকা",
       facts: ["সবার জন্য ফ্রি চেকআপ", "স্বেচ্ছাসেবী ডাক্তার", "হেলথ কার্ডধারীরা আগে সুযোগ পান"],
-      listT: "কেমন ক্যাম্প", listS: "যেকোনোটায় চাপলে ফর্মে বাছাই হয়ে যাবে",
+      listT: "কেমন ক্যাম্প চান?", listS: "যেকোনোটায় চাপলে ফর্মে বাছাই হয়ে যাবে",
       choices: {
         general: { t: "সাধারণ স্বাস্থ্য ক্যাম্প", d: "প্রেসার, সুগার, সাধারণ চেকআপ" },
         eye: { t: "চোখের ক্যাম্প", d: "চোখ পরীক্ষা আর পরামর্শ" },
@@ -392,7 +392,7 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
         { t: "ক্যাম্পে যা হয় না", list: ["অপারেশন বা জরুরি চিকিৎসা", "ওষুধ বিক্রি", "জরুরি হলে ৯৯৯-এ ফোন করুন"] },
       ],
       faqT: "প্রশ্ন ও উত্তর", faq: [
-        { q: "শীঘ্রই কি কোনো ক্যাম্প আছে?", a: "এখনো কোনো ক্যাম্প ঘোষণা হয়নি। ক্যাম্প ঠিক হলে এই পাতায় জানানো হবে।" },
+        { q: "কাছের ক্যাম্পের খবর কীভাবে পাব?", a: "প্রতিটি ক্যাম্প তারিখ, জায়গা আর ম্যাপসহ এই পাতার তালিকায় থাকে। আপনার জেলা বেছে দেখে নিন।" },
         { q: "ক্যাম্প কি সত্যিই ফ্রি?", a: "হ্যাঁ। দূঃখির ক্যাম্পে চেকআপ আর পরামর্শ বিনামূল্যে। কোনো টাকা নেওয়া হয় না।" },
         { q: "আমি ডাক্তার। স্বেচ্ছাসেবী হতে পারি?", a: "হ্যাঁ। সেবাদাতা হিসেবে যোগ দিন, আর জানান যে ক্যাম্পে স্বেচ্ছাসেবী হতে চান।" },
       ],

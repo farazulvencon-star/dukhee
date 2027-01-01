@@ -6,6 +6,7 @@ import ServiceRequestForm, { type PickedDoctor } from "./ServiceRequestForm";
 import SerialDoctorFinder from "./SerialDoctorFinder";
 import MedicineShop from "@/components/medicine/MedicineShop";
 import CartBar from "@/components/medicine/CartBar";
+import CampsSection from "@/components/camps/CampsSection";
 import { doctorName } from "@/components/doctors/DoctorCard";
 import { serialDoctor } from "@/lib/doctors";
 import { specialtyLabel } from "@/lib/specialties";
@@ -58,9 +59,8 @@ export function servicePage(key: ServiceKey) {
       }
     }
     const n2 = (i: number) => num(lang, String(i + 1).padStart(2, "0"));
-    const secondHref = key === "serial" ? "#find" : key === "consult" ? "/doctors" : key === "medicine" ? "#request" : "#list";
+    const secondHref = key === "serial" ? "#find" : key === "consult" ? "/doctors" : key === "medicine" ? "#request" : key === "camp" ? "#camps" : "#list";
     const askHref = key === "medicine" ? "#shop" : "#request";
-    const campNote = lang === "bn" ? { t: "আসন্ন ক্যাম্প", d: "এখনো কোনো ক্যাম্প ঘোষণা হয়নি। তারিখ ঠিক হলে এখানে জানানো হবে।" } : { t: "Upcoming camps", d: "No camp has been announced yet. Dates will be shown here once fixed." };
     const pickNote = lang === "bn" ? "বাছাই করা হয়েছে" : "Chosen";
 
     return (
@@ -89,6 +89,9 @@ export function servicePage(key: ServiceKey) {
         {/* সিরিয়াল: নির্দিষ্ট ডাক্তার খোঁজা (জেলা → উপজেলা → বিভাগ) */}
         {key === "serial" && <SerialDoctorFinder lang={lang} district={fd || (isDistrict(saved) ? saved : "")} area={one("fa")} specialty={one("fs")} picked={picked?.id ?? null} />}
 
+        {/* ক্যাম্প: আমাদের ক্যাম্পের তালিকা + ম্যাপ */}
+        {key === "camp" && <CampsSection lang={lang} district={one("district")} />}
+
         {/* ওষুধ: দোকান (খোঁজ, বিভাগ, কার্ট) */}
         {key === "medicine" && <MedicineShop lang={lang} q={one("q").slice(0, 80)} cat={one("cat")} page={Math.max(1, Math.min(500, Number(one("page")) || 1))} />}
         {key === "medicine" && <CartBar lang={lang} />}
@@ -115,15 +118,6 @@ export function servicePage(key: ServiceKey) {
           </ul>
         </section>}
 
-        {/* ক্যাম্প: আসন্ন ক্যাম্প — বানানো তারিখ নয় */}
-        {key === "camp" && (
-          <section data-no-reveal className={`${W} pb-14`}>
-            <div data-reveal className="rounded-card border border-dashed border-border bg-surface px-6 py-8">
-              <p className="font-heading text-xl font-medium">{campNote.t}</p>
-              <p className="mt-1 text-muted">{campNote.d}</p>
-            </div>
-          </section>
-        )}
 
         {/* ৩. কীভাবে কাজ করে */}
         <section data-no-reveal className="border-y border-border bg-surface">
