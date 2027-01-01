@@ -36,7 +36,9 @@ const STEP_FIELDS: Err[][] = [["choice"], ["timing"], ["district", "place", "inf
 const stepOfError = (e?: Err) => Math.max(0, STEP_FIELDS.findIndex((s) => e && s.includes(e)));
 const initial: ServiceState = { status: "idle" };
 
-export default function ServiceRequestForm({ lang, serviceKey, district, choice }: { lang: Lang; serviceKey: ServiceKey; district?: string | null; choice?: string | null }) {
+export type PickedDoctor = { id: number; name: string; sub: string; place: string };
+
+export default function ServiceRequestForm({ lang, serviceKey, district, choice, doctor }: { lang: Lang; serviceKey: ServiceKey; district?: string | null; choice?: string | null; doctor?: PickedDoctor | null }) {
   const t = T[lang];
   const s = SERVICE_TEXT[serviceKey][lang];
   const timings = Object.fromEntries(SERVICE_TIMINGS[serviceKey].map((k) => [k, s.timings[k]]));
@@ -117,6 +119,17 @@ export default function ServiceRequestForm({ lang, serviceKey, district, choice 
     <form ref={formRef} className="scroll-mt-40" onSubmit={submit} onInput={() => localErr && setLocalErr(null)} noValidate>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <input type="hidden" name="service" value={serviceKey} />
+      {doctor && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-card border border-primary/40 bg-primary-soft/50 px-4 py-3">
+          <input type="hidden" name="doctor_id" value={doctor.id} />
+          <div className="min-w-0">
+            <p className="text-sm text-primary-ink">{lang === "bn" ? "বাছাই করা ডাক্তার" : "Chosen doctor"}</p>
+            <p className="font-medium">{doctor.name}</p>
+            <p className="text-[0.95rem] text-muted">{doctor.sub}</p>
+          </div>
+          <a href="?#find" className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-[0.95rem] font-medium text-primary-ink hover:border-primary-ink">{lang === "bn" ? "বদলান" : "Change"}</a>
+        </div>
+      )}
 
       {/* অগ্রগতি */}
       <ol className="grid grid-cols-4 gap-2" aria-label={t.stepOf(num(lang, step + 1), num(lang, 4))}>
@@ -168,7 +181,7 @@ export default function ServiceRequestForm({ lang, serviceKey, district, choice 
           </label>
           <label className="block">
             <span className={label}>{s.placeL}</span>
-            <input name="place" defaultValue={v.place} maxLength={200} placeholder={s.placePh} className={field} />
+            <input name="place" defaultValue={v.place ?? doctor?.place} maxLength={200} placeholder={s.placePh} className={field} />
           </label>
           <label className="block">
             <span className={label}>{s.infoL}</span>

@@ -35,12 +35,20 @@ export async function requestService(_prev: ServiceState, form: FormData): Promi
   if (!phone) return fail("phone");
   if (!dbReady()) return fail("server");
 
+  // সিরিয়ালে বাছাই করা ডাক্তার — শুধু published ডাক্তার মানা হয়, না মিললে NULL
+  let doctorId: number | null = null;
+  const rawDoctor = Number(g("doctor_id", 10));
+  if (service === "serial" && Number.isInteger(rawDoctor) && rawDoctor > 0) {
+    const [d] = await db.query<RowDataPacket[]>("SELECT id FROM doctors WHERE id = ? AND published = 1", [rawDoctor]).catch(() => [[]] as unknown as [RowDataPacket[]]);
+    doctorId = d[0] ? Number(d[0].id) : null;
+  }
+
   try {
     const [recent] = await db.query<RowDataPacket[]>("SELECT COUNT(*) AS c FROM service_requests WHERE phone = ? AND created_at > (NOW() - INTERVAL 10 MINUTE)", [phone]);
     if (Number(recent[0]?.c ?? 0) >= 5) return fail("busy");
     await db.query(
-      "INSERT INTO service_requests (service, choice, timing, district, place, info, note, contact_name, phone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      [service, values.choice, values.timing, values.district, values.place, values.info, values.note, values.name, phone],
+      "INSERT INTO service_requests (service, doctor_id, choice, timing, district, place, info, note, contact_name, phone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      [service, doctorId, values.choice, values.timing, values.district, values.place, values.info, values.note, values.name, phone],
     );
     return { status: "ok" };
   } catch (e) {

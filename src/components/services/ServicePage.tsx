@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ChevronDown } from "lucide-react";
-import ServiceRequestForm from "./ServiceRequestForm";
+import ServiceRequestForm, { type PickedDoctor } from "./ServiceRequestForm";
+import SerialDoctorFinder from "./SerialDoctorFinder";
+import { doctorName } from "@/components/doctors/DoctorCard";
+import { serialDoctor } from "@/lib/doctors";
+import { specialtyLabel } from "@/lib/specialties";
 import { getLang } from "@/lib/lang";
-import { isDistrict, LOCATION_COOKIE } from "@/lib/districts";
+import { districtLabel, isDistrict, LOCATION_COOKIE } from "@/lib/districts";
 import { num } from "@/lib/i18n";
 import { SERVICE_CHOICES, SERVICE_TEXT, type ServiceKey } from "@/lib/serviceConfig";
 
@@ -14,6 +18,12 @@ import { SERVICE_CHOICES, SERVICE_TEXT, type ServiceKey } from "@/lib/serviceCon
  * ক্রম: মাথা → কী কী (চাপলে ফর্মে বাছাই, ?choice=) → কীভাবে কাজ করে → ৪ ধাপের ফর্ম → কাদের জন্য → জেনে রাখুন → প্রশ্ন → সেবাদাতা।
  */
 type SP = Promise<Record<string, string | string[] | undefined>>;
+
+// ডাক্তারের বিভাগ → সিরিয়াল ফর্মের ধাপ ১-এর বাছাই
+const specialtyChoice = (sp: string) =>
+  ["Internal Medicine", "General Physician", "Family Medicine", "Endocrinology", "Gastroenterology", "Nephrology"].includes(sp) ? "medicine"
+  : sp === "Pediatrics" ? "child" : sp === "Gynaecology & Obstetrics" ? "gyne" : sp === "Cardiology" ? "heart"
+  : ["Orthopedics", "Rheumatology", "Physical Medicine"].includes(sp) ? "bone" : "other";
 const W = "mx-auto max-w-6xl px-4";
 
 export function serviceMetadata(key: ServiceKey) {
@@ -28,12 +38,25 @@ export function servicePage(key: ServiceKey) {
     const lang = await getLang();
     const s = SERVICE_TEXT[key][lang];
     const sp = await searchParams;
-    const raw = Array.isArray(sp.choice) ? sp.choice[0] : sp.choice;
-    const choice = raw && SERVICE_CHOICES[key].includes(raw) ? raw : null;
+    const one = (k: string) => { const v = sp[k]; return (Array.isArray(v) ? v[0] : v) ?? ""; };
+    const raw = one("choice");
+    let choice = raw && SERVICE_CHOICES[key].includes(raw) ? raw : null;
     const saved = (await cookies()).get(LOCATION_COOKIE)?.value ?? "";
-    const district = isDistrict(saved) ? saved : null;
+    // সিরিয়াল: খোঁজের জেলা (?fd=) আগে, না থাকলে হেডারে বাছাই করা এলাকা
+    const fd = isDistrict(one("fd")) ? one("fd") : "";
+    const district = fd || (isDistrict(saved) ? saved : null);
+    let picked: PickedDoctor | null = null;
+    const doctorId = key === "serial" ? Number(one("doctor")) : 0;
+    if (doctorId > 0) {
+      const d = await serialDoctor(doctorId);
+      if (d) {
+        const where = [d.area, districtLabel(d.district, lang)].filter(Boolean).join(", ");
+        picked = { id: d.id, name: doctorName(d, lang), sub: [specialtyLabel(d.specialty, lang), where, d.hospital ?? d.chamber].filter(Boolean).join(" · "), place: [doctorName(d, lang), d.hospital ?? d.chamber].filter(Boolean).join(", ") };
+        choice = choice ?? specialtyChoice(d.specialty);
+      }
+    }
     const n2 = (i: number) => num(lang, String(i + 1).padStart(2, "0"));
-    const secondHref = key === "serial" || key === "consult" ? "/doctors" : "#list";
+    const secondHref = key === "serial" ? "#find" : key === "consult" ? "/doctors" : "#list";
     const campNote = lang === "bn" ? { t: "আসন্ন ক্যাম্প", d: "এখনো কোনো ক্যাম্প ঘোষণা হয়নি। তারিখ ঠিক হলে এখানে জানানো হবে।" } : { t: "Upcoming camps", d: "No camp has been announced yet. Dates will be shown here once fixed." };
     const pickNote = lang === "bn" ? "বাছাই করা হয়েছে" : "Chosen";
 
@@ -59,6 +82,9 @@ export function servicePage(key: ServiceKey) {
             </dl>
           </div>
         </section>
+
+        {/* সিরিয়াল: নির্দিষ্ট ডাক্তার খোঁজা (জেলা → উপজেলা → বিভাগ) */}
+        {key === "serial" && <SerialDoctorFinder lang={lang} district={fd || (isDistrict(saved) ? saved : "")} area={one("fa")} specialty={one("fs")} picked={picked?.id ?? null} />}
 
         {/* ২. কী কী — চাপলে ফর্মে বাছাই */}
         <section data-no-reveal id="list" className={`${W} scroll-mt-32 py-14`}>
@@ -114,7 +140,7 @@ export function servicePage(key: ServiceKey) {
             <h2 data-reveal className="font-heading text-2xl font-medium sm:text-3xl">{s.formT}</h2>
             <p data-reveal className="mt-1 text-muted">{s.formS}</p>
             <div data-reveal="rise" className="mt-8 rounded-card border border-border bg-surface p-5 shadow-soft sm:p-8">
-              <ServiceRequestForm key={choice ?? "none"} lang={lang} serviceKey={key} district={district} choice={choice} />
+              <ServiceRequestForm key={`${choice ?? "none"}-${picked?.id ?? 0}`} lang={lang} serviceKey={key} district={district} choice={choice} doctor={picked} />
             </div>
           </div>
         </section>

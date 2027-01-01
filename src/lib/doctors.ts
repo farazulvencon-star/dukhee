@@ -215,3 +215,42 @@ export async function countPublished(): Promise<number | null> {
     return null;
   }
 }
+
+/** সিরিয়াল পাতার খোঁজ: জেলা (বাধ্যতামূলক) + উপজেলা/এলাকা + বিভাগ। শুধু published ডাক্তার। */
+export async function serialDoctors(district: string, area: string | null, specialty: string | null): Promise<DoctorCardData[] | null> {
+  if (!dbReady()) return null;
+  const where = ["d.published = 1", "d.district = ?"];
+  const params: unknown[] = [district];
+  if (area) { where.push("d.area = ?"); params.push(area); }
+  if (specialty) { where.push("d.specialty = ?"); params.push(specialty); }
+  try {
+    const [rows] = await db.query<RowDataPacket[]>(`${SELECT} WHERE ${where.join(" AND ")} ORDER BY d.verified DESC, (r.avg_rating IS NULL), r.avg_rating DESC, d.id DESC LIMIT 30`, params);
+    return rows.map(toCard);
+  } catch (e) {
+    console.error("[doctors] serial search failed:", (e as { code?: string }).code ?? (e as Error).message);
+    return null;
+  }
+}
+
+/** একটা জেলায় যেসব উপজেলা/এলাকা আর বিভাগে published ডাক্তার আছে — খোঁজের বাছাইয়ের জন্য (বানানো তালিকা নয়)। */
+export async function serialFilters(district: string): Promise<{ areas: string[]; specialties: string[] }> {
+  if (!dbReady()) return { areas: [], specialties: [] };
+  try {
+    const [a] = await db.query<RowDataPacket[]>("SELECT DISTINCT area FROM doctors WHERE published = 1 AND district = ? AND area IS NOT NULL AND area <> '' ORDER BY area", [district]);
+    const [s] = await db.query<RowDataPacket[]>("SELECT DISTINCT specialty FROM doctors WHERE published = 1 AND district = ? ORDER BY specialty", [district]);
+    return { areas: a.map((r) => String(r.area)), specialties: s.map((r) => String(r.specialty)) };
+  } catch {
+    return { areas: [], specialties: [] };
+  }
+}
+
+/** সিরিয়ালের ফর্মে বাছাই করা ডাক্তার (শুধু published)। */
+export async function serialDoctor(id: number): Promise<DoctorCardData | null> {
+  if (!dbReady() || !Number.isInteger(id) || id <= 0) return null;
+  try {
+    const [rows] = await db.query<RowDataPacket[]>(`${SELECT} WHERE d.published = 1 AND d.id = ? LIMIT 1`, [id]);
+    return rows[0] ? toCard(rows[0]) : null;
+  } catch {
+    return null;
+  }
+}

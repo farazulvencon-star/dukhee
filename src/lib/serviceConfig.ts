@@ -64,9 +64,9 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
     en: {
       metaTitle: "Doctor Serial", metaDesc: "Tell us which doctor you need — the Dukhee team calls you and helps book the serial.",
       eyebrow: "Dukhee Serial", title: "Doctor’s serial without the queue", sub: "No need to stand in line from early morning. Tell us what kind of doctor you need — our team calls you and helps book the serial.",
-      ask: "Ask for a serial", second: "Find a verified doctor",
+      ask: "Ask for a serial", second: "Find a doctor near you",
       facts: ["Sending a request is free", "Our team calls to confirm", "Doctor’s fee is paid at the chamber"],
-      listT: "Which doctor do you need?", listS: "Tap one to choose it in the form",
+      listT: "Don’t know the doctor? Choose the type", listS: "Tap one to choose it in the form",
       choices: {
         medicine: { t: "Medicine", d: "Fever, pressure, sugar, gastric and general problems" },
         child: { t: "Child specialist", d: "Babies and children up to 18 years" },
@@ -97,9 +97,9 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
     bn: {
       metaTitle: "ডাক্তারের সিরিয়াল", metaDesc: "কেমন ডাক্তার লাগবে জানান — দূঃখি টিম ফোন করে সিরিয়াল নিতে সাহায্য করবে।",
       eyebrow: "দূঃখি সিরিয়াল", title: "লাইনে না দাঁড়িয়ে ডাক্তারের সিরিয়াল", sub: "ভোর থেকে লাইনে দাঁড়ানোর দরকার নেই। কেমন ডাক্তার লাগবে জানান — আমাদের টিম ফোন করে সিরিয়াল নিতে সাহায্য করবে।",
-      ask: "সিরিয়াল চাই", second: "যাচাই করা ডাক্তার খুঁজুন",
+      ask: "সিরিয়াল চাই", second: "কাছের ডাক্তার খুঁজুন",
       facts: ["অনুরোধ পাঠানো ফ্রি", "টিম ফোন করে নিশ্চিত করে", "ডাক্তারের ফি চেম্বারে দিতে হয়"],
-      listT: "কেমন ডাক্তার লাগবে?", listS: "যেকোনোটায় চাপলে ফর্মে বাছাই হয়ে যাবে",
+      listT: "ডাক্তার চেনেন না? ধরন বাছুন", listS: "যেকোনোটায় চাপলে ফর্মে বাছাই হয়ে যাবে",
       choices: {
         medicine: { t: "মেডিসিন", d: "জ্বর, প্রেসার, ডায়াবেটিস, গ্যাস্ট্রিক আর সাধারণ সমস্যা" },
         child: { t: "শিশু বিশেষজ্ঞ", d: "নবজাতক থেকে ১৮ বছর পর্যন্ত" },

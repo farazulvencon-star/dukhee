@@ -366,6 +366,7 @@ CREATE TABLE article_comments (
 CREATE TABLE service_requests (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   service ENUM('serial','lab','mother_child','physio','camp','consult','medicine') NOT NULL, -- 015: consult, medicine
+  doctor_id INT UNSIGNED NULL, -- 016: সিরিয়ালে বাছাই করা ডাক্তার (FK doctors, ON DELETE SET NULL)
   choice VARCHAR(30) NOT NULL,             -- যেমন সিরিয়ালে 'medicine', ল্যাবে 'blood'
   timing VARCHAR(20) NOT NULL,             -- today / tomorrow / week, ক্যাম্পে month / next_month / flexible
   district VARCHAR(60) NOT NULL,
