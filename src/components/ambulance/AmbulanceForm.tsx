@@ -5,7 +5,6 @@ import { CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { requestAmbulance, type AmbulanceState } from "@/app/(site)/ambulance/actions";
 import { divisions, districtBn, divisionBn } from "@/lib/districts";
 import { EMERGENCY_TEL } from "@/lib/nav";
-import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
@@ -78,60 +77,38 @@ export default function AmbulanceForm({ lang, district }: { lang: Lang; district
           ))}
         </div>
       </fieldset>
-      <fieldset>
-        <legend className={label}>{t.needed}</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {(["now", "today", "later"] as const).map((w) => (
-            <label key={w}>
-              <input type="radio" name="needed" value={w} defaultChecked={(v.needed || "now") === w} className="peer sr-only" />
-              <span className={chip}>{t[w]}</span>
-            </label>
+      <input type="hidden" name="needed" value="now" />
+      <label className="block">
+        <span className={label}>{t.district}</span>
+        <select name="district" value={dist} onChange={(e) => setDist(e.target.value)} className={field}>
+          <option value="">{t.pick}</option>
+          {Object.entries(divisions).map(([div, list]) => (
+            <optgroup key={div} label={lang === "bn" ? divisionBn[div] : div}>
+              {list.map((d) => <option key={d} value={d}>{lang === "bn" ? districtBn[d] ?? d : d}</option>)}
+            </optgroup>
           ))}
-        </div>
-      </fieldset>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block">
-          <span className={label}>{t.district}</span>
-          <select name="district" value={dist} onChange={(e) => setDist(e.target.value)} className={field}>
-            <option value="">{t.pick}</option>
-            {Object.entries(divisions).map(([div, list]) => (
-              <optgroup key={div} label={lang === "bn" ? divisionBn[div] : div}>
-                {list.map((d) => <option key={d} value={d}>{lang === "bn" ? districtBn[d] ?? d : d}</option>)}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <label className="block">
-          <span className={label}>{t.pickup}</span>
-          <input name="pickup" defaultValue={v.pickup} maxLength={160} placeholder={t.pickupPh} className={field} />
-        </label>
-      </div>
-      <label className="block">
-        <span className={label}>{t.destination}</span>
-        <input name="destination" defaultValue={v.destination} maxLength={160} placeholder={t.destinationPh} className={field} />
+        </select>
       </label>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block">
-          <span className={label}>{t.name}</span>
-          <input name="name" defaultValue={v.name} autoComplete="name" maxLength={120} className={field} />
-        </label>
-        <label className="block">
-          <span className={label}>{t.phone}</span>
-          <input name="phone" defaultValue={v.phone} type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" maxLength={16} className={field} />
-          <span className="mt-1 block text-sm text-muted">{t.phoneHint}</span>
-        </label>
-      </div>
       <label className="block">
-        <span className={label}>{t.note}</span>
-        <textarea name="note" defaultValue={v.note} rows={2} maxLength={500} placeholder={t.notePh} className={cn(field, "py-2.5")} />
+        <span className={label}>{t.pickup}</span>
+        <input name="pickup" defaultValue={v.pickup} maxLength={160} placeholder={t.pickupPh} className={field} />
+      </label>
+      <label className="block">
+        <span className={label}>{t.name}</span>
+        <input name="name" defaultValue={v.name} autoComplete="name" maxLength={120} className={field} />
+      </label>
+      <label className="block">
+        <span className={label}>{t.phone}</span>
+        <input name="phone" defaultValue={v.phone} type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" maxLength={16} className={field} />
+        <span className="mt-1 block text-sm text-muted">{t.phoneHint}</span>
       </label>
 
       {err && <p role="alert" className="rounded-btn bg-emergency-soft px-3 py-2 text-[0.95rem] text-emergency-hover">{err}</p>}
       <div>
-        <button type="submit" disabled={pending} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emergency px-6 font-medium text-surface transition hover:bg-emergency-hover disabled:opacity-70 sm:w-auto">
+        <button type="submit" disabled={pending} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emergency px-6 font-medium text-surface transition hover:bg-emergency-hover disabled:opacity-70">
           {pending ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> {t.sending}</> : t.send}
         </button>
-        <p className="mt-3 flex items-start gap-1.5 text-sm text-muted"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" aria-hidden /> {t.privacy}</p>
+        <p className="mt-3 flex items-start justify-center gap-1.5 text-center text-sm text-muted"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" aria-hidden /> {t.privacy}</p>
       </div>
     </form>
   );
