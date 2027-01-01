@@ -8,6 +8,8 @@ import { usePathname } from "next/navigation";
  * blocks inside <main> sections fade up as they scroll into view; list items are staggered.
  * Classes are added by JS only, so content stays visible without JS.
  * Skips sections with data-no-reveal (e.g. the hero) and users who prefer reduced motion.
+ * Finer control anywhere inside <main>: [data-reveal] (or data-reveal="rise") animates that element;
+ * children of [data-stagger] come in one after another (and .draw-line children draw their top line).
  */
 export default function ScrollReveal() {
   const pathname = usePathname();
@@ -29,6 +31,18 @@ export default function ScrollReveal() {
         } else {
           targets.push(el);
         }
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>("main [data-reveal]").forEach((el) => {
+      if (el.dataset.reveal) el.classList.add(`reveal-${el.dataset.reveal}`);
+      if (!targets.includes(el)) targets.push(el);
+    });
+    document.querySelectorAll<HTMLElement>("main [data-stagger]").forEach((parent) => {
+      Array.from(parent.children).forEach((child, i) => {
+        const el = child as HTMLElement;
+        el.style.setProperty("--reveal-delay", `${Math.min(i, 8) * 110}ms`);
+        if (!targets.includes(el)) targets.push(el);
       });
     });
 

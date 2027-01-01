@@ -128,12 +128,12 @@ export default async function NursesPage({ searchParams }: { searchParams: SP })
       </section>
 
       {/* ২. সেবা — নম্বর আর দাগে, চাপলে ফর্মে বাছাই */}
-      <section className={`${W} py-14`}>
-        <div className="flex flex-wrap items-end justify-between gap-2">
+      <section data-no-reveal className={`${W} py-14`}>
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.servicesT}</h2>
           <p className="text-[0.95rem] text-muted">{t.pickS}</p>
         </div>
-        <ul className="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-stagger className="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {t.services.map((x, i) => (
             <li key={x.t} className="bg-surface">
               <a href={`?service=${SERVICE_KEYS[i]}#request`} className="group flex h-full gap-4 p-5 transition hover:bg-primary-soft/50 sm:p-6">
@@ -149,12 +149,12 @@ export default async function NursesPage({ searchParams }: { searchParams: SP })
       </section>
 
       {/* ৩. কীভাবে কাজ করে */}
-      <section className="border-y border-border bg-surface">
+      <section data-no-reveal className="border-y border-border bg-surface">
         <div className={`${W} py-14`}>
-          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.stepsT}</h2>
-          <ol className="mt-8 grid gap-8 sm:grid-cols-3">
+          <h2 data-reveal className="font-heading text-2xl font-medium sm:text-3xl">{t.stepsT}</h2>
+          <ol data-stagger className="mt-8 grid gap-8 sm:grid-cols-3">
             {t.steps.map((s, i) => (
-              <li key={s.t} className="border-t-2 border-primary pt-4">
+              <li key={s.t} className="draw-line draw-line-primary pt-4">
                 <p className="font-heading text-sm text-primary-ink">{n2(i)}</p>
                 <p className="mt-1 text-lg font-medium">{s.t}</p>
                 <p className="mt-1 text-[0.95rem] text-muted">{s.d}</p>
@@ -165,32 +165,32 @@ export default async function NursesPage({ searchParams }: { searchParams: SP })
       </section>
 
       {/* ৪. ফর্ম — ৪ ধাপ */}
-      <section id="request" className={`${W} scroll-mt-40 py-14`}>
+      <section data-no-reveal id="request" className={`${W} scroll-mt-40 py-14`}>
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.formT}</h2>
-          <p className="mt-1 text-muted">{t.formS}</p>
-          <div className="mt-8 rounded-card border border-border bg-surface p-5 shadow-soft sm:p-8">
+          <h2 data-reveal className="font-heading text-2xl font-medium sm:text-3xl">{t.formT}</h2>
+          <p data-reveal className="mt-1 text-muted">{t.formS}</p>
+          <div data-reveal="rise" className="mt-8 rounded-card border border-border bg-surface p-5 shadow-soft sm:p-8">
             <NurseForm key={service ?? "none"} lang={lang} district={district} service={service} />
           </div>
         </div>
       </section>
 
       {/* ৫. হাসপাতাল ও ক্লিনিকের জন্য — আলাদা অংশ */}
-      <section id="hospitals" className="scroll-mt-32 border-t border-border bg-surface">
+      <section data-no-reveal id="hospitals" className="scroll-mt-32 border-t border-border bg-surface">
         <div className={`${W} py-14`}>
-          <p className="text-sm tracking-wide text-primary-ink">{lang === "bn" ? "প্রতিষ্ঠানের জন্য" : "For institutions"}</p>
-          <h2 className="mt-2 max-w-3xl font-heading text-2xl font-medium sm:text-3xl">{t.hospT}</h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted">{t.hospS}</p>
-          <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+          <p data-reveal className="text-sm tracking-wide text-primary-ink">{lang === "bn" ? "প্রতিষ্ঠানের জন্য" : "For institutions"}</p>
+          <h2 data-reveal className="mt-2 max-w-3xl font-heading text-2xl font-medium sm:text-3xl">{t.hospT}</h2>
+          <p data-reveal className="mt-3 max-w-2xl leading-relaxed text-muted">{t.hospS}</p>
+          <dl data-stagger className="mt-8 grid gap-6 sm:grid-cols-3">
             {t.hospPoints.map((x, i) => (
-              <div key={x.t} className="border-t border-border pt-4">
+              <div key={x.t} className="draw-line pt-4">
                 <dt className="font-heading text-sm text-primary-ink">{n2(i)}</dt>
                 <dd className="mt-1 font-medium">{x.t}</dd>
                 <dd className="mt-1 text-[0.95rem] text-muted">{x.d}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-10 rounded-card border border-border bg-background p-5 sm:p-8">
+          <div data-reveal="rise" className="mt-10 rounded-card border border-border bg-background p-5 sm:p-8">
             <h3 className="font-heading text-xl font-medium">{t.hospFormT}</h3>
             <div className="mt-6"><HospitalNurseForm lang={lang} /></div>
           </div>
@@ -198,10 +198,10 @@ export default async function NursesPage({ searchParams }: { searchParams: SP })
       </section>
 
       {/* ৬. জেনে রাখুন — তিন ভাগ, বাক্স নয় */}
-      <section className="border-t border-border">
+      <section data-no-reveal className="border-t border-border">
         <div className={`${W} py-14`}>
-          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.infoT}</h2>
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
+          <h2 data-reveal className="font-heading text-2xl font-medium sm:text-3xl">{t.infoT}</h2>
+          <div data-stagger className="mt-8 grid gap-10 md:grid-cols-3">
             {infos.map(({ title, list }) => (
               <div key={title}>
                 <h3 className="border-b border-border pb-3 font-medium">{title}</h3>
@@ -215,10 +215,10 @@ export default async function NursesPage({ searchParams }: { searchParams: SP })
       </section>
 
       {/* ৭. প্রশ্ন ও উত্তর + সেবাদাতা */}
-      <section className="border-t border-border bg-surface"><div className={`${W} py-14`}>
+      <section data-no-reveal className="border-t border-border bg-surface"><div className={`${W} py-14`}>
         <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.faqT}</h2>
-          <div className="divide-y divide-border border-y border-border">
+          <h2 data-reveal className="font-heading text-2xl font-medium sm:text-3xl">{t.faqT}</h2>
+          <div data-stagger className="divide-y divide-border border-y border-border">
             {t.faq.map((f) => (
               <details key={f.q} className="group">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
@@ -230,7 +230,7 @@ export default async function NursesPage({ searchParams }: { searchParams: SP })
             ))}
           </div>
         </div>
-        <div className="mt-14 flex flex-col gap-4 rounded-card bg-primary-soft px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div data-reveal="rise" className="mt-14 flex flex-col gap-4 rounded-card bg-primary-soft px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
             <p className="font-heading text-lg font-medium">{t.joinT}</p>
             <p className="mt-1 text-[0.95rem] text-text/75">{t.joinS}</p>

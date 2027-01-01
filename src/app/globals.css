@@ -130,6 +130,15 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-visible { opacity: 1; transform: none; }
+/* data-reveal="rise" — কার্ড একটু নিচ থেকে, সামান্য ছোট থেকে ওঠে */
+.reveal.reveal-rise { transform: translateY(44px) scale(0.98); }
+.reveal.reveal-rise.is-visible { transform: none; }
+/* উপরের দাগ বাঁ থেকে ডানে আঁকা হয় (JS না থাকলে দাগ পুরো দেখা যায়) */
+.draw-line { position: relative; }
+.draw-line::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--color-border); transform-origin: left; }
+.draw-line-primary::before { height: 2px; background: var(--color-primary); }
+.reveal.draw-line::before { transform: scaleX(0); transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--reveal-delay, 0ms) + 150ms); }
+.reveal.is-visible.draw-line::before { transform: scaleX(1); }
 /* is-visible-এর পর হোভার ইত্যাদির transition দেরি না করুক */
 .reveal.is-visible:hover { transition-delay: 0ms; }
 
@@ -441,6 +450,7 @@
   }
   .pulse-stitch { clip-path: none; }
   .reveal { opacity: 1; transform: none; }
+  .reveal.draw-line::before { transform: none; }
   .scroll-progress { display: none; }
 }
 
