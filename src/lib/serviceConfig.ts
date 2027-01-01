@@ -471,8 +471,8 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
   medicine: {
     en: {
       metaTitle: "Medicine", metaDesc: "Medicine from a registered pharmacy, brought to your home — prescription medicines only with a prescription.",
-      eyebrow: "Dukhee Medicine", title: "Medicine at your door", sub: "Write the medicine names from your prescription. Our team gets them from a registered pharmacy, tells you the price, and arranges delivery to your home.",
-      ask: "Order medicine", second: "What we bring",
+      eyebrow: "Dukhee Medicine", title: "Medicine at your door", sub: "Find your medicine, add it to the cart, and order with your name, number and address. Our team confirms by phone and brings it from a registered pharmacy to your home.",
+      ask: "See medicines", second: "Send a list instead",
       facts: ["From a registered pharmacy", "Prescription medicine only with a prescription", "Price told first, pay when you receive"],
       listT: "What we bring", listS: "Tap one to choose it in the form",
       choices: {
@@ -483,14 +483,14 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
         device: { t: "Health devices", d: "Sugar meter, pressure machine, strips" },
         other: { t: "Other", d: "Write what you need" },
       },
-      steps: [{ t: "Send the list", d: "Medicine names and address" }, { t: "We call you", d: "We check the prescription and tell the price" }, { t: "Delivered home", d: "Check the medicine, then pay" }],
-      formT: "Order medicine", formS: "Four short steps. Takes about a minute.",
+      steps: [{ t: "Add to cart", d: "Find medicines and choose the quantity" }, { t: "Order", d: "Name, number, address — and the prescription if needed" }, { t: "Delivered home", d: "We call to confirm; check the medicine, then pay" }],
+      formT: "Didn’t find your medicine? Write the names", formS: "Four short steps. Our team will arrange it.",
       q: ["What kind of medicine?", "When do you need it?", "Medicine and address", "How can we reach you?"], stepNames: common.en.stepNames,
       timingL: "When do you need it?", timings: common.en.timingsDay,
       placeL: "Delivery address", placePh: "House, road, village, area", infoL: "For how long?", infoPh: "e.g. 1 month", noteL: "Medicine names (as in the prescription)", notePh: "e.g. Napa 500 – 10 tablets",
       forT: "Who it helps", forList: [{ t: "Elderly patients", d: "Monthly medicine without going out" }, { t: "Villages", d: "Where the pharmacy is far" }, { t: "Long-term patients", d: "Diabetes, pressure, heart" }, { t: "Families abroad", d: "Sending medicine to parents at home" }],
       infoT: "Good to know", info: [
-        { t: "Prescription", list: ["Prescription medicines are given only with a valid prescription", "We tell you how to send the prescription photo when we call", "Antibiotics are never given without a prescription"] },
+        { t: "Prescription", list: ["Prescription medicines are given only with a valid prescription", "Add a photo of the prescription when you order", "Antibiotics are never given without a prescription"] },
         { t: "Price and payment", list: ["We tell you the price before buying", "No payment is taken on this site", "Check the medicine and expiry date, then pay"] },
         { t: "Safety", list: ["Don’t change the dose without a doctor", "Check the medicine name matches the prescription", "In an emergency call 999 — don’t wait for delivery"] },
       ],
@@ -504,8 +504,8 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
     },
     bn: {
       metaTitle: "ওষুধ", metaDesc: "নিবন্ধিত ফার্মেসির ওষুধ বাসায় পৌঁছে দেওয়া — প্রেসক্রিপশনের ওষুধ শুধু প্রেসক্রিপশন দেখে।",
-      eyebrow: "দূঃখি ওষুধ", title: "ঘরে বসেই ওষুধ", sub: "প্রেসক্রিপশন দেখে ওষুধের নাম লিখুন। আমাদের টিম নিবন্ধিত ফার্মেসি থেকে ওষুধ নেবে, দাম জানাবে, আর বাসায় পৌঁছে দেওয়ার ব্যবস্থা করবে।",
-      ask: "ওষুধ চাই", second: "কী কী আনি",
+      eyebrow: "দূঃখি ওষুধ", title: "ঘরে বসেই ওষুধ", sub: "ওষুধ খুঁজুন, কার্টে যোগ করুন, তারপর নাম, নম্বর আর ঠিকানা দিয়ে অর্ডার করুন। টিম ফোনে নিশ্চিত করে নিবন্ধিত ফার্মেসি থেকে বাসায় পৌঁছে দেবে।",
+      ask: "ওষুধ দেখুন", second: "তালিকা লিখে পাঠান",
       facts: ["নিবন্ধিত ফার্মেসি থেকে", "প্রেসক্রিপশনের ওষুধ শুধু প্রেসক্রিপশন দেখে", "আগে দাম জানাই, হাতে পেয়ে টাকা"],
       listT: "কী কী আনি", listS: "যেকোনোটায় চাপলে ফর্মে বাছাই হয়ে যাবে",
       choices: {
@@ -516,14 +516,14 @@ export const SERVICE_TEXT: Record<ServiceKey, Record<Lang, ServiceText>> = {
         device: { t: "স্বাস্থ্য যন্ত্র", d: "সুগার মাপার যন্ত্র, প্রেসার মেশিন, স্ট্রিপ" },
         other: { t: "অন্য", d: "কী লাগবে লিখুন" },
       },
-      steps: [{ t: "তালিকা পাঠান", d: "ওষুধের নাম আর ঠিকানা" }, { t: "আমরা ফোন করি", d: "প্রেসক্রিপশন দেখি, দাম জানাই" }, { t: "বাসায় পৌঁছায়", d: "ওষুধ দেখে তারপর টাকা দিন" }],
-      formT: "ওষুধের অনুরোধ", formS: "চারটা ছোট ধাপ, এক মিনিটের মতো লাগবে।",
+      steps: [{ t: "কার্টে যোগ করুন", d: "ওষুধ খুঁজে পরিমাণ বাছুন" }, { t: "অর্ডার করুন", d: "নাম, নম্বর, ঠিকানা — দরকার হলে প্রেসক্রিপশন" }, { t: "বাসায় পৌঁছায়", d: "ফোনে নিশ্চিত করি; ওষুধ দেখে তারপর টাকা দিন" }],
+      formT: "তালিকায় ওষুধ পাননি? নাম লিখে পাঠান", formS: "চারটা ছোট ধাপ, আমাদের টিম ব্যবস্থা করবে।",
       q: ["কেমন ওষুধ?", "কবে লাগবে?", "ওষুধ আর ঠিকানা", "আপনার সাথে কীভাবে যোগাযোগ করব?"], stepNames: common.bn.stepNames,
       timingL: "কবে লাগবে?", timings: common.bn.timingsDay,
       placeL: "কোথায় পৌঁছাব", placePh: "বাসা, রাস্তা, গ্রাম, এলাকা", infoL: "কত দিনের জন্য?", infoPh: "যেমন: ১ মাস", noteL: "ওষুধের নাম (প্রেসক্রিপশনে যেমন লেখা)", notePh: "যেমন: নাপা ৫০০ – ১০টা",
       forT: "কাদের কাজে লাগবে", forList: [{ t: "বয়স্ক রোগী", d: "বাইরে না গিয়েই মাসের ওষুধ" }, { t: "গ্রামের মানুষ", d: "যেখানে ফার্মেসি দূরে" }, { t: "দীর্ঘদিনের রোগী", d: "ডায়াবেটিস, প্রেসার, হার্ট" }, { t: "প্রবাসী পরিবার", d: "দেশে বাবা-মায়ের কাছে ওষুধ পাঠানো" }],
       infoT: "জেনে রাখুন", info: [
-        { t: "প্রেসক্রিপশন", list: ["প্রেসক্রিপশনের ওষুধ শুধু সঠিক প্রেসক্রিপশন দেখে দেওয়া হয়", "ফোন করার সময় প্রেসক্রিপশনের ছবি কীভাবে পাঠাবেন বলে দেব", "প্রেসক্রিপশন ছাড়া অ্যান্টিবায়োটিক কখনো নয়"] },
+        { t: "প্রেসক্রিপশন", list: ["প্রেসক্রিপশনের ওষুধ শুধু সঠিক প্রেসক্রিপশন দেখে দেওয়া হয়", "অর্ডারের সময় প্রেসক্রিপশনের ছবি দিন", "প্রেসক্রিপশন ছাড়া অ্যান্টিবায়োটিক কখনো নয়"] },
         { t: "দাম ও টাকা", list: ["কেনার আগেই দাম জানাই", "এই সাইটে কোনো টাকা নেওয়া হয় না", "ওষুধ আর মেয়াদ দেখে তারপর টাকা দিন"] },
         { t: "সাবধান", list: ["ডাক্তার ছাড়া ওষুধের মাত্রা বদলাবেন না", "ওষুধের নাম প্রেসক্রিপশনের সাথে মিলিয়ে নিন", "জরুরি হলে ৯৯৯-এ ফোন করুন — ওষুধের অপেক্ষা নয়"] },
       ],

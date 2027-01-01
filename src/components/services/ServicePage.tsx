@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import { ChevronDown } from "lucide-react";
 import ServiceRequestForm, { type PickedDoctor } from "./ServiceRequestForm";
 import SerialDoctorFinder from "./SerialDoctorFinder";
+import MedicineShop from "@/components/medicine/MedicineShop";
+import CartBar from "@/components/medicine/CartBar";
 import { doctorName } from "@/components/doctors/DoctorCard";
 import { serialDoctor } from "@/lib/doctors";
 import { specialtyLabel } from "@/lib/specialties";
@@ -56,7 +58,8 @@ export function servicePage(key: ServiceKey) {
       }
     }
     const n2 = (i: number) => num(lang, String(i + 1).padStart(2, "0"));
-    const secondHref = key === "serial" ? "#find" : key === "consult" ? "/doctors" : "#list";
+    const secondHref = key === "serial" ? "#find" : key === "consult" ? "/doctors" : key === "medicine" ? "#request" : "#list";
+    const askHref = key === "medicine" ? "#shop" : "#request";
     const campNote = lang === "bn" ? { t: "আসন্ন ক্যাম্প", d: "এখনো কোনো ক্যাম্প ঘোষণা হয়নি। তারিখ ঠিক হলে এখানে জানানো হবে।" } : { t: "Upcoming camps", d: "No camp has been announced yet. Dates will be shown here once fixed." };
     const pickNote = lang === "bn" ? "বাছাই করা হয়েছে" : "Chosen";
 
@@ -69,7 +72,7 @@ export function servicePage(key: ServiceKey) {
             <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{s.title}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{s.sub}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#request" className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary-ink px-9 font-medium text-surface transition hover:bg-text">{s.ask}</a>
+              <a href={askHref} className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary-ink px-9 font-medium text-surface transition hover:bg-text">{s.ask}</a>
               <Link href={secondHref} className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-ink/30 bg-surface px-7 font-medium text-primary-ink transition hover:border-primary-ink">{s.second}</Link>
             </div>
             <dl className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -86,8 +89,12 @@ export function servicePage(key: ServiceKey) {
         {/* সিরিয়াল: নির্দিষ্ট ডাক্তার খোঁজা (জেলা → উপজেলা → বিভাগ) */}
         {key === "serial" && <SerialDoctorFinder lang={lang} district={fd || (isDistrict(saved) ? saved : "")} area={one("fa")} specialty={one("fs")} picked={picked?.id ?? null} />}
 
-        {/* ২. কী কী — চাপলে ফর্মে বাছাই */}
-        <section data-no-reveal id="list" className={`${W} scroll-mt-32 py-14`}>
+        {/* ওষুধ: দোকান (খোঁজ, বিভাগ, কার্ট) */}
+        {key === "medicine" && <MedicineShop lang={lang} q={one("q").slice(0, 80)} cat={one("cat")} page={Math.max(1, Math.min(500, Number(one("page")) || 1))} />}
+        {key === "medicine" && <CartBar lang={lang} />}
+
+        {/* ২. কী কী — চাপলে ফর্মে বাছাই (ওষুধে দোকানই সেই কাজ করে, তাই বাদ) */}
+        {key !== "medicine" && <section data-no-reveal id="list" className={`${W} scroll-mt-32 py-14`}>
           <div data-reveal className="flex flex-wrap items-end justify-between gap-2">
             <h2 className="font-heading text-2xl font-medium sm:text-3xl">{s.listT}</h2>
             <p className="text-[0.95rem] text-muted">{s.listS}</p>
@@ -106,7 +113,7 @@ export function servicePage(key: ServiceKey) {
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
 
         {/* ক্যাম্প: আসন্ন ক্যাম্প — বানানো তারিখ নয় */}
         {key === "camp" && (
