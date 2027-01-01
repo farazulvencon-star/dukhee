@@ -208,3 +208,20 @@ CREATE TABLE review_proof_chunks (          -- ফাইলের ৫১২KB �
   PRIMARY KEY (proof_id, seq),
   FOREIGN KEY (proof_id) REFERENCES review_proofs(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 007: অ্যাম্বুলেন্স অনুরোধ (টিম ফোন করে অ্যাম্বুলেন্স খুঁজে দেয়)
+CREATE TABLE ambulance_requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  kind ENUM('regular','ac','icu','unsure') NOT NULL DEFAULT 'unsure',
+  needed ENUM('now','today','later') NOT NULL DEFAULT 'now',
+  district VARCHAR(60) NULL,
+  pickup VARCHAR(160) NOT NULL,
+  destination VARCHAR(160) NULL,
+  note VARCHAR(500) NULL,
+  contact_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  status ENUM('new','calling','arranged','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_amb_requests_status (status, created_at),
+  INDEX idx_amb_requests_phone (phone, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
