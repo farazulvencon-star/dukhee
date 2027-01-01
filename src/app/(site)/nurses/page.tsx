@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { Accessibility, Baby, BadgeCheck, BedDouble, ChevronDown, ClipboardList, HandHeart, HeartHandshake, PhoneCall, Send, Syringe, UserRound, Wallet, Scissors } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import NurseForm from "@/components/nurses/NurseForm";
 import { getLang } from "@/lib/lang";
 import { isDistrict, LOCATION_COOKIE } from "@/lib/districts";
 import { num } from "@/lib/i18n";
 
 /*
- * নার্স ও হোম কেয়ার পাতা (২০২৭-০১-০১) — অ্যাম্বুলেন্স পাতার মতো পুরো চওড়ার হালকা ব্যান্ড (সাইডবার নয়)।
+ * নার্স ও হোম কেয়ার পাতা (২০২৭-০১-০১, দ্বিতীয় নকশা) — ছবি/আইকন/ইমোজি ছাড়া, শুধু লেখা, নম্বর আর পাতলা দাগে সাজানো;
+ * পুরো চওড়া; সেবায় চাপলে ফর্মে সেই সেবা বাছাই হয়ে যায় (?service=…#request); ফর্ম ৪ ধাপের।
  * এখনো কোনো নার্সের তালিকা/দাম নেই — ভুয়া তথ্য নয়। টাকা নেওয়া নয়। অনুরোধ nurse_requests-এ যায়।
  */
 const T = {
@@ -17,7 +18,7 @@ const T = {
     title: "Nurse & home care", sub: "Care for your loved one at home. Tell us what the patient needs — our team calls you and helps find a suitable nurse or carer.",
     ask: "Ask for a nurse",
     facts: ["Request from any of the 64 districts", "Our team calls you back", "No payment on this site"],
-    servicesT: "Care we can help with",
+    servicesT: "Care we can help with", pickS: "Tap one to start your request",
     services: [
       { t: "Elderly care", d: "Daily help for older parents — bathing, food, medicine on time." },
       { t: "After an operation", d: "Wound care, medicine and rest at home after hospital." },
@@ -28,7 +29,7 @@ const T = {
     ],
     stepsT: "How it works",
     steps: [{ t: "You send a request", d: "What care, for how long, where" }, { t: "We call you", d: "We understand the patient’s needs" }, { t: "Care starts", d: "Agree on hours and fee before starting" }],
-    formT: "Ask our team for a nurse", formS: "Fill in every box — it helps us find the right person quickly.",
+    formT: "Ask our team for a nurse", formS: "Four short steps. Takes about a minute.",
     infoT: "Good to know",
     checkT: "Before care starts", check: ["Ask to see the nurse’s certificate or BNMC registration", "Agree on working hours and the fee", "Show the doctor’s prescription and reports"],
     feeT: "About the fee", fee: ["Fee depends on the care, hours and number of days", "24-hour care costs more than a few hours", "Pay only for the agreed work, and ask for a receipt"],
@@ -46,7 +47,7 @@ const T = {
     title: "নার্স ও হোম কেয়ার", sub: "প্রিয় মানুষের যত্ন হোক বাসাতেই। রোগীর কী লাগবে জানান — আমাদের টিম ফোন করে উপযুক্ত নার্স বা কেয়ারগিভার খুঁজে দিতে সাহায্য করবে।",
     ask: "নার্স চাই",
     facts: ["৬৪ জেলা থেকেই অনুরোধ করা যায়", "আমাদের টিম আপনাকে ফোন করে", "এই সাইটে কোনো টাকা লাগে না"],
-    servicesT: "যেসব সেবায় সাহায্য করি",
+    servicesT: "যেসব সেবায় সাহায্য করি", pickS: "যেটা লাগবে চাপুন, অনুরোধ সেখান থেকেই শুরু হবে",
     services: [
       { t: "বয়স্কদের যত্ন", d: "বাবা-মায়ের প্রতিদিনের কাজে সাহায্য — গোসল, খাবার, সময়মতো ওষুধ।" },
       { t: "অপারেশনের পরে", d: "হাসপাতাল থেকে ফেরার পর বাসায় ক্ষতের যত্ন, ওষুধ আর বিশ্রাম।" },
@@ -57,7 +58,7 @@ const T = {
     ],
     stepsT: "কীভাবে কাজ করে",
     steps: [{ t: "অনুরোধ পাঠান", d: "কেমন সেবা, কতক্ষণ, কোথায়" }, { t: "আমরা ফোন করি", d: "রোগীর কী লাগবে ভালো করে বুঝি" }, { t: "সেবা শুরু", d: "শুরুর আগে সময় আর খরচ ঠিক করে নিন" }],
-    formT: "টিমকে নার্সের কথা জানান", formS: "সব ঘর পূরণ করুন — এতে ঠিক মানুষটি তাড়াতাড়ি খুঁজে দিতে পারব।",
+    formT: "টিমকে নার্সের কথা জানান", formS: "চারটা ছোট ধাপ, এক মিনিটের মতো লাগবে।",
     infoT: "জেনে রাখুন",
     checkT: "সেবা শুরুর আগে", check: ["নার্সের সার্টিফিকেট বা নার্সিং কাউন্সিলের (BNMC) নিবন্ধন দেখতে চান", "কাজের সময় আর খরচ আগেই ঠিক করুন", "ডাক্তারের প্রেসক্রিপশন আর রিপোর্ট দেখান"],
     feeT: "খরচ নিয়ে", fee: ["খরচ নির্ভর করে সেবার ধরন, সময় আর কত দিন তার উপর", "২৪ ঘণ্টার সেবার খরচ কয়েক ঘণ্টার চেয়ে বেশি", "ঠিক করা কাজের টাকাই দিন, রসিদ চেয়ে নিন"],
@@ -77,123 +78,132 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.metaTitle, description: t.metaDesc };
 }
 
-const serviceIcons = [UserRound, Scissors, Syringe, BedDouble, Baby, Accessibility];
-const stepIcons = [Send, PhoneCall, HeartHandshake];
+const SERVICE_KEYS = ["elderly", "postop", "injection", "bedridden", "mother_baby", "attendant"];
 const W = "mx-auto max-w-6xl px-4";
+type SP = Promise<Record<string, string | string[] | undefined>>;
 
-export default async function NursesPage() {
+export default async function NursesPage({ searchParams }: { searchParams: SP }) {
   const lang = await getLang();
   const t = T[lang];
+  const sp = await searchParams;
+  const raw = Array.isArray(sp.service) ? sp.service[0] : sp.service;
+  const service = raw && SERVICE_KEYS.includes(raw) ? raw : null;
   const saved = (await cookies()).get(LOCATION_COOKIE)?.value ?? "";
   const district = isDistrict(saved) ? saved : null;
   const infos = [
-    { Icon: BadgeCheck, title: t.checkT, list: t.check },
-    { Icon: Wallet, title: t.feeT, list: t.fee },
-    { Icon: ClipboardList, title: t.homeT, list: t.home },
+    { title: t.checkT, list: t.check },
+    { title: t.feeT, list: t.fee },
+    { title: t.homeT, list: t.home },
   ];
+  const n2 = (i: number) => num(lang, String(i + 1).padStart(2, "0"));
 
   return (
     <div>
-      {/* ১. মাথা */}
-      <section className="border-b border-border bg-surface">
-        <div className={`${W} py-10 sm:py-14`}>
-          <span aria-hidden className="grid h-12 w-12 place-items-center rounded-full bg-primary-soft text-primary-ink"><HandHeart className="h-6 w-6" /></span>
-          <h1 className="mt-4 font-heading text-3xl font-medium tracking-tight sm:text-4xl">{t.title}</h1>
-          <p className="mt-3 max-w-2xl text-lg text-muted">{t.sub}</p>
-          <a href="#request" className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary-ink px-8 font-medium text-surface transition hover:bg-text sm:w-auto">{t.ask}</a>
-          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-[0.95rem] text-muted">
-            {t.facts.map((f) => <li key={f} className="flex items-center gap-2"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />{f}</li>)}
-          </ul>
+      {/* ১. মাথা — হালকা টিল আভা, বড় লেখা */}
+      <section className="border-b border-border bg-[linear-gradient(180deg,var(--color-primary-soft)_0%,var(--color-surface)_100%)]">
+        <div className={`${W} py-14 sm:py-20`}>
+          <p className="text-sm tracking-wide text-primary-ink">{lang === "bn" ? "দূঃখি হোম কেয়ার" : "Dukhee Home Care"}</p>
+          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{t.title}</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.sub}</p>
+          <a href="#request" className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary-ink px-9 font-medium text-surface transition hover:bg-text sm:w-auto">{t.ask}</a>
+          <dl className="mt-12 grid max-w-3xl gap-6 border-t border-border pt-6 sm:grid-cols-3">
+            {t.facts.map((f, i) => (
+              <div key={f}>
+                <dt className="font-heading text-sm text-primary-ink">{n2(i)}</dt>
+                <dd className="mt-1 text-[0.95rem] text-text/80">{f}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* ২. সেবা */}
-      <section className={`${W} py-12`}>
-        <h2 className="font-heading text-2xl font-medium">{t.servicesT}</h2>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {t.services.map((x, i) => {
-            const Icon = serviceIcons[i];
-            return (
-              <li key={x.t} className="rounded-card border border-border bg-surface p-4 sm:p-5">
-                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary-ink"><Icon className="h-5 w-5" /></span>
-                <p className="mt-3 font-medium leading-snug">{x.t}</p>
-                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{x.d}</p>
-              </li>
-            );
-          })}
+      {/* ২. সেবা — নম্বর আর দাগে, চাপলে ফর্মে বাছাই */}
+      <section className={`${W} py-14`}>
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.servicesT}</h2>
+          <p className="text-[0.95rem] text-muted">{t.pickS}</p>
+        </div>
+        <ul className="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {t.services.map((x, i) => (
+            <li key={x.t} className="bg-surface">
+              <a href={`?service=${SERVICE_KEYS[i]}#request`} className="group flex h-full gap-4 p-5 transition hover:bg-primary-soft/50 sm:p-6">
+                <span className="font-heading text-sm text-muted">{n2(i)}</span>
+                <span className="min-w-0">
+                  <span className="block font-medium transition group-hover:text-primary-ink">{x.t}</span>
+                  <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{x.d}</span>
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </section>
 
       {/* ৩. কীভাবে কাজ করে */}
       <section className="border-y border-border bg-surface">
-        <div className={`${W} py-12`}>
-          <h2 className="font-heading text-2xl font-medium">{t.stepsT}</h2>
-          <ol className="mt-6 grid gap-6 sm:grid-cols-3">
-            {t.steps.map((s, i) => {
-              const Icon = stepIcons[i];
-              return (
-                <li key={s.t} className="flex gap-4">
-                  <span aria-hidden className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-background text-primary-ink ring-1 ring-border">
-                    <Icon className="h-5 w-5" />
-                    <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-primary text-xs font-medium text-surface">{num(lang, i + 1)}</span>
-                  </span>
-                  <div>
-                    <p className="font-medium">{s.t}</p>
-                    <p className="mt-0.5 text-[0.95rem] text-muted">{s.d}</p>
-                  </div>
-                </li>
-              );
-            })}
+        <div className={`${W} py-14`}>
+          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.stepsT}</h2>
+          <ol className="mt-8 grid gap-8 sm:grid-cols-3">
+            {t.steps.map((s, i) => (
+              <li key={s.t} className="border-t-2 border-primary pt-4">
+                <p className="font-heading text-sm text-primary-ink">{n2(i)}</p>
+                <p className="mt-1 text-lg font-medium">{s.t}</p>
+                <p className="mt-1 text-[0.95rem] text-muted">{s.d}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
-      {/* ৪. ফর্ম */}
-      <section id="request" className={`${W} scroll-mt-40 py-12`}>
-        <div className="rounded-card border border-border bg-surface p-5 sm:p-8">
-          <h2 className="font-heading text-2xl font-medium">{t.formT}</h2>
+      {/* ৪. ফর্ম — ৪ ধাপ */}
+      <section id="request" className={`${W} scroll-mt-40 py-14`}>
+        <div className="mx-auto max-w-4xl">
+          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.formT}</h2>
           <p className="mt-1 text-muted">{t.formS}</p>
-          <div className="mt-6"><NurseForm lang={lang} district={district} /></div>
+          <div className="mt-8 rounded-card border border-border bg-surface p-5 shadow-soft sm:p-8">
+            <NurseForm key={service ?? "none"} lang={lang} district={district} service={service} />
+          </div>
         </div>
       </section>
 
-      {/* ৫. জেনে রাখুন */}
-      <section className={`${W} pb-12`}>
-        <h2 className="font-heading text-2xl font-medium">{t.infoT}</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {infos.map(({ Icon, title, list }) => (
-            <div key={title} className="rounded-card border border-border bg-surface p-5">
-              <h3 className="flex items-center gap-2 font-medium"><Icon className="h-5 w-5 text-primary-ink" aria-hidden /> {title}</h3>
-              <ul className="mt-3 space-y-2.5 text-[0.95rem] text-muted">
-                {list.map((s) => <li key={s} className="flex gap-2.5"><span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{s}</li>)}
-              </ul>
-            </div>
-          ))}
+      {/* ৫. জেনে রাখুন — তিন ভাগ, বাক্স নয় */}
+      <section className="border-t border-border bg-surface">
+        <div className={`${W} py-14`}>
+          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.infoT}</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-3">
+            {infos.map(({ title, list }) => (
+              <div key={title}>
+                <h3 className="border-b border-border pb-3 font-medium">{title}</h3>
+                <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-muted">
+                  {list.map((s) => <li key={s} className="flex gap-3"><span aria-hidden className="mt-[0.7rem] h-px w-3 shrink-0 bg-primary" />{s}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ৬. প্রশ্ন ও উত্তর + সেবাদাতা */}
-      <section className="border-t border-border bg-surface">
-        <div className={`${W} py-12`}>
-          <h2 className="font-heading text-2xl font-medium">{t.faqT}</h2>
-          <div className="mt-5 divide-y divide-border border-y border-border">
+      <section className={`${W} py-14`}>
+        <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
+          <h2 className="font-heading text-2xl font-medium sm:text-3xl">{t.faqT}</h2>
+          <div className="divide-y divide-border border-y border-border">
             {t.faq.map((f) => (
               <details key={f.q} className="group">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-medium [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <ChevronDown className="h-5 w-5 shrink-0 text-muted transition group-open:rotate-180" aria-hidden />
                 </summary>
-                <p className="pb-4 text-muted">{f.a}</p>
+                <p className="pb-5 leading-relaxed text-muted">{f.a}</p>
               </details>
             ))}
           </div>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-medium">{t.joinT}</p>
-              <p className="text-[0.95rem] text-muted">{t.joinS}</p>
-            </div>
-            <Link href="/join" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-border px-6 font-medium text-primary-ink transition hover:border-primary hover:bg-primary-soft">{t.join}</Link>
+        </div>
+        <div className="mt-14 flex flex-col gap-4 rounded-card bg-primary-soft px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div>
+            <p className="font-heading text-lg font-medium">{t.joinT}</p>
+            <p className="mt-1 text-[0.95rem] text-text/75">{t.joinS}</p>
           </div>
+          <Link href="/join" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-surface px-7 font-medium text-primary-ink transition hover:bg-primary-ink hover:text-surface">{t.join}</Link>
         </div>
       </section>
     </div>
