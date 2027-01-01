@@ -116,9 +116,9 @@ export default async function NursesPage({ searchParams }: { searchParams: SP })
             <a href="#request" className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary-ink px-9 font-medium text-surface transition hover:bg-text">{t.ask}</a>
             <a href="#hospitals" className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-ink/30 bg-surface px-7 font-medium text-primary-ink transition hover:border-primary-ink">{t.forHosp}</a>
           </div>
-          <dl className="mt-12 grid max-w-3xl gap-6 border-t border-border pt-6 sm:grid-cols-3">
+          <dl className="mt-12 grid gap-6 sm:grid-cols-3">
             {t.facts.map((f, i) => (
-              <div key={f}>
+              <div key={f} className="border-t border-border pt-4">
                 <dt className="font-heading text-sm text-primary-ink">{n2(i)}</dt>
                 <dd className="mt-1 text-[0.95rem] text-text/80">{f}</dd>
               </div>
