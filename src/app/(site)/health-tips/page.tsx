@@ -8,13 +8,14 @@ import { ARTICLE_CATEGORIES, categoryLabel, formatDate, isCategory, listArticles
 /*
  * স্বাস্থ্য পরামর্শ (ব্লগ) তালিকা (২০২৭-০১-০১) — নার্স পাতার নকশা, ফন্ট আর কাঠামো (ইউজারের সিদ্ধান্ত):
  * আইকন/ইমোজি নেই; বিভাগের ট্যাব (?cat=), সবচেয়ে নতুন লেখা বড় করে, বাকিগুলো ৩ কলামে, প্রতি পাতায় ৯টি (?page=).
- * লেখা আসে অ্যাডমিন প্যানেল থেকে (articles টেবিল)। লেখা না থাকলে সৎ "শীঘ্রই" বার্তা — বানানো লেখা নয়।
+ * লেখা আসে অ্যাডমিন বা লগইন করা যেকোনো ইউজারের কাছ থেকে (/health-tips/write → অনুমোদনের পর প্রকাশ)। লেখা না থাকলে সৎ "শীঘ্রই" বার্তা — বানানো লেখা নয়।
  */
 const T = {
   en: {
     metaTitle: "Health Tips", metaDesc: "Simple, reliable health advice from the Dukhee team — mother and child, elderly care, food, common diseases and first aid.",
     eyebrow: "Dukhee Health Tips", title: "Health tips in simple words", sub: "Reliable advice for everyday health — written simply, so everyone in the family can understand.",
-    facts: ["Written in simple language", "Checked before publishing", "Free to read"],
+    facts: ["Written in simple language", "Checked before publishing", "Anyone can write — log in and send"],
+    write: "Write an article", browse: "Read articles",
     all: "All", latest: "Latest", read: "Read", min: (m: string) => `${m} min read`,
     listT: "All articles", catsL: "Topics",
     emptyT: "Articles are coming soon", emptyS: "Our team is writing the first health tips. Please check back soon.",
@@ -26,7 +27,8 @@ const T = {
   bn: {
     metaTitle: "স্বাস্থ্য পরামর্শ", metaDesc: "দূঃখি টিমের সহজ ভাষায় নির্ভরযোগ্য স্বাস্থ্য পরামর্শ — মা ও শিশু, বয়স্কদের যত্ন, খাবার, সাধারণ রোগ আর প্রাথমিক চিকিৎসা।",
     eyebrow: "দূঃখি স্বাস্থ্য পরামর্শ", title: "সহজ ভাষায় স্বাস্থ্য পরামর্শ", sub: "রোজকার ভালো থাকার নির্ভরযোগ্য কথা — এমন সহজ করে লেখা, যাতে পরিবারের সবাই বুঝতে পারেন।",
-    facts: ["সহজ বাংলায় লেখা", "যাচাই করে প্রকাশ", "বিনামূল্যে পড়ুন"],
+    facts: ["সহজ বাংলায় লেখা", "যাচাই করে প্রকাশ", "যে কেউ লিখতে পারেন — লগ ইন করে পাঠান"],
+    write: "আপনিও লিখুন", browse: "লেখা পড়ুন",
     all: "সব", latest: "নতুন লেখা", read: "পড়ুন", min: (m: string) => `${m} মিনিটে পড়া`,
     listT: "সব লেখা", catsL: "বিষয়",
     emptyT: "লেখা শীঘ্রই আসছে", emptyS: "আমাদের টিম প্রথম স্বাস্থ্য পরামর্শগুলো লিখছে। কিছুদিন পর আবার দেখুন।",
@@ -51,6 +53,8 @@ function Meta({ lang, a, t }: { lang: Lang; a: ArticleCard; t: (typeof T)["en"] 
   return (
     <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
       <span className="text-primary-ink">{categoryLabel[a.category][lang]}</span>
+      <span aria-hidden>·</span>
+      <span>{a.author}</span>
       <span aria-hidden>·</span>
       <time dateTime={a.published_at}>{formatDate(lang, a.published_at)}</time>
       <span aria-hidden>·</span>
@@ -92,6 +96,10 @@ export default async function HealthTipsPage({ searchParams }: { searchParams: S
           <p className="text-sm tracking-wide text-primary-ink">{t.eyebrow}</p>
           <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{t.title}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.sub}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/health-tips/write" className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary-ink px-9 font-medium text-surface transition hover:bg-text">{t.write}</Link>
+            <a href="#articles" className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-ink/30 bg-surface px-7 font-medium text-primary-ink transition hover:border-primary-ink">{t.browse}</a>
+          </div>
           <dl className="mt-12 grid gap-6 sm:grid-cols-3">
             {t.facts.map((f, i) => (
               <div key={f} className="border-t border-border pt-4">

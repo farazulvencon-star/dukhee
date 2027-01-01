@@ -313,13 +313,51 @@ CREATE TABLE articles (
   body_bn MEDIUMTEXT NOT NULL,
   body_en MEDIUMTEXT NULL,
   author_name VARCHAR(120) NOT NULL,
+  author_id INT UNSIGNED NULL,              -- 013: যে ইউজার লিখেছেন
   reviewed_by VARCHAR(160) NULL,           -- যে ডাক্তার লেখাটা দেখে দিয়েছেন (থাকলে)
-  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  status ENUM('draft','pending','published','rejected') NOT NULL DEFAULT 'draft',   -- 013: pending/rejected
   published_at DATETIME NULL,
   created_by INT UNSIGNED NULL,
+  admin_note VARCHAR(300) NULL,             -- 013: বাতিলের কারণ ইত্যাদি
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_articles_pub (status, published_at),
   INDEX idx_articles_cat (category, status, published_at),
   FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 013: লেখক, রেটিং, মন্তব্য
+CREATE TABLE author_profiles (
+  user_id INT UNSIGNED PRIMARY KEY,
+  display_name VARCHAR(120) NOT NULL,
+  identity VARCHAR(160) NOT NULL,           -- পরিচয়: যেমন "নার্স, রংপুর মেডিকেল"
+  bio VARCHAR(500) NULL,
+  photo MEDIUMBLOB NULL,                    -- ছোট করা ছবি (ব্রাউজারেই ৪০০px JPEG), সর্বোচ্চ ~১MB
+  photo_mime VARCHAR(30) NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE article_ratings (
+  article_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  rating TINYINT UNSIGNED NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (article_id, user_id),
+  FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE article_comments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  article_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  body VARCHAR(1000) NOT NULL,
+  status ENUM('visible','hidden') NOT NULL DEFAULT 'visible',   -- অ্যাডমিন লুকাতে পারবে
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_article_comments (article_id, status, created_at),
+  INDEX idx_article_comments_user (user_id, created_at),
+  FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
