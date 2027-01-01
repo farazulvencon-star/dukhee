@@ -17,8 +17,9 @@ export type Donor = {
   verified: boolean;
 };
 
-export type DonorSearch = { group?: BloodGroup | null; district?: string | null; near?: string | null; availableOnly?: boolean };
-export type DonorResult = { ok: true; donors: Donor[]; total: number; available: number } | { ok: false };
+export type DonorSearch = { group?: BloodGroup | null; district?: string | null; near?: string | null; availableOnly?: boolean; page?: number; perPage?: number };
+// total/available = সারা সাইটের সক্রিয় রক্তদাতা; matched/matchedNow = এই খোঁজে (গ্রুপ/এলাকা মিলিয়ে) মোট আর এখন দিতে পারবেন
+export type DonorResult = { ok: true; donors: Donor[]; total: number; available: number; matched: number; matchedNow: number } | { ok: false };
 
 const dbReady = () => Boolean(process.env.DB_NAME && process.env.DB_USER);
 const AVAILABLE = `(bd.last_donated IS NULL OR bd.last_donated <= (CURDATE() - INTERVAL ${GAP_DAYS} DAY))`;
@@ -36,7 +37,11 @@ export async function searchDonors(input: DonorSearch): Promise<DonorResult> {
   const params: unknown[] = [];
   if (input.group) { where.push("bd.blood_group = ?"); params.push(input.group); }
   if (input.district) { where.push("bd.district = ?"); params.push(input.district); }
+  const baseWhere = [...where];
+  const baseParams = [...params];
   if (input.availableOnly) where.push(AVAILABLE);
+  const perPage = Math.min(Math.max(Math.trunc(input.perPage ?? 24), 1), 60);
+  const offset = (Math.max(Math.trunc(input.page ?? 1), 1) - 1) * perPage;
   const order = [`${AVAILABLE} DESC`];
   const orderParams: unknown[] = [];
   if (input.near && !input.district) { order.push("(bd.district = ?) DESC"); orderParams.push(input.near); }
@@ -45,10 +50,11 @@ export async function searchDonors(input: DonorSearch): Promise<DonorResult> {
     const [rows] = await db.query<RowDataPacket[]>(
       `SELECT bd.user_id, u.name, bd.blood_group, bd.district, bd.area, bd.gender, bd.last_donated, bd.verified
        FROM blood_donors bd JOIN users u ON u.id = bd.user_id
-       WHERE ${where.join(" AND ")} ORDER BY ${order.join(", ")} LIMIT 60`,
-      [...params, ...orderParams],
+       WHERE ${where.join(" AND ")} ORDER BY ${order.join(", ")} LIMIT ? OFFSET ?`,
+      [...params, ...orderParams, perPage, offset],
     );
     const [c] = await db.query<RowDataPacket[]>(`SELECT COUNT(*) AS total, COALESCE(SUM(${AVAILABLE}), 0) AS available FROM blood_donors bd WHERE bd.status = 'active'`);
+    const [m] = await db.query<RowDataPacket[]>(`SELECT COUNT(*) AS n, COALESCE(SUM(${AVAILABLE}), 0) AS now FROM blood_donors bd WHERE ${baseWhere.join(" AND ")}`, baseParams);
     return {
       ok: true,
       donors: rows.map((r) => ({
@@ -57,6 +63,8 @@ export async function searchDonors(input: DonorSearch): Promise<DonorResult> {
       })),
       total: Number(c[0]?.total ?? 0),
       available: Number(c[0]?.available ?? 0),
+      matched: Number(m[0]?.n ?? 0),
+      matchedNow: Number(m[0]?.now ?? 0),
     };
   } catch (e) {
     console.error("[donors] search failed:", (e as { code?: string }).code ?? (e as Error).message);

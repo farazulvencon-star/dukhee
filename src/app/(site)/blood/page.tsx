@@ -18,7 +18,7 @@ import { cn } from "@/lib/cn";
 const T = {
   en: {
     metaTitle: "Blood Donors", metaDesc: "Find blood donors near you by blood group. Donors’ numbers are never shown — the Dukhee team calls donors and connects you. Register as a blood donor.",
-    title: "Blood donors", sub: "Find a donor near you, or ask our team — we call the donor for you.", ask: "Which blood group do you need?", groupL: "Blood group", areaL: "Area", all: "All groups", results: "Donors",
+    title: "Blood donors", sub: "Find a donor near you, or ask our team — we call the donor for you.", ask: "Which blood group do you need?", groupL: "Blood group", areaL: "Area", all: "All groups", results: "Donors", tabAll: "All", tabNow: "Can give now", prev: "← Previous", next: "Next →", pageOf: (a: string, b: string) => `Page ${a} of ${b}`, pagesL: "Pages",
     private: "Donors’ numbers are never shown — our team calls the donor and connects you.",
     readyH: (n: string) => `Can give now · ${n}`, waitH: (n: string) => `Can give later · ${n}`,
     inArea: (d: string) => `in ${d}`, allBd: "in Bangladesh",
@@ -36,7 +36,7 @@ const T = {
   },
   bn: {
     metaTitle: "রক্তদাতা — রক্ত লাগলে বা রক্ত দিতে", metaDesc: "গ্রুপ আর এলাকা দিয়ে কাছের রক্তদাতা খুঁজুন। রক্তদাতার নম্বর কখনো দেখানো হয় না — দূঃখি টিম রক্তদাতাকে ফোন করে যোগাযোগ করিয়ে দেয়। রক্তদাতা হিসেবে নাম লেখান।",
-    title: "রক্তদাতা", sub: "কাছের রক্তদাতা খুঁজুন, বা টিমকে জানান — আমরাই রক্তদাতাকে ফোন করি।", ask: "কোন গ্রুপের রক্ত লাগবে?", groupL: "রক্তের গ্রুপ", areaL: "এলাকা", all: "সব গ্রুপ", results: "রক্তদাতা",
+    title: "রক্তদাতা", sub: "কাছের রক্তদাতা খুঁজুন, বা টিমকে জানান — আমরাই রক্তদাতাকে ফোন করি।", ask: "কোন গ্রুপের রক্ত লাগবে?", groupL: "রক্তের গ্রুপ", areaL: "এলাকা", all: "সব গ্রুপ", results: "রক্তদাতা", tabAll: "সবাই", tabNow: "এখন দিতে পারবেন", prev: "← আগের", next: "পরের →", pageOf: (a: string, b: string) => `পাতা ${a} / ${b}`, pagesL: "পাতা",
     private: "রক্তদাতার নম্বর দেখানো হয় না — আমাদের টিম রক্তদাতাকে ফোন করে যোগাযোগ করিয়ে দেয়।",
     readyH: (n: string) => `এখন দিতে পারবেন · ${n} জন`, waitH: (n: string) => `কিছুদিন পর পারবেন · ${n} জন`,
     inArea: (d: string) => `${d}-এ`, allBd: "সারা দেশে",
@@ -77,19 +77,28 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
   const remembered = decodeURIComponent((await cookies()).get(LOCATION_COOKIE)?.value ?? "");
   const district = dParam === "all" ? null : isDistrict(dParam) ? dParam : isDistrict(remembered) ? remembered : null;
 
-  const input = { group: group ? (group as BloodGroup) : null, near: district };
+  const nowOnly = str(sp.now) === "1";
+  const page = Math.max(1, Math.trunc(Number(str(sp.page)) || 1));
+  const PER = 24;
+  const input = { group: group ? (group as BloodGroup) : null, near: district, availableOnly: nowOnly, page, perPage: PER };
   let res: DonorResult = await searchDonors({ ...input, district });
   let widened = false;
-  if (res.ok && res.donors.length === 0 && district && res.total > 0) {
+  if (res.ok && res.matched === 0 && district && res.total > 0) {
     const wider = await searchDonors({ ...input, district: null });
-    if (wider.ok && wider.donors.length) { res = wider; widened = true; }
+    if (wider.ok && wider.matched) { res = wider; widened = true; }
   }
   const samples = res.ok && res.total === 0;
   const sample = samples ? filterSampleDonors({ group, district, availableOnly: false }) : null;
   if (sample?.widened) widened = true;
-  const list: (Donor | SampleDonor)[] = sample ? sample.list : res.ok ? res.donors : [];
-  const ready = list.filter((d) => daysUntilEligible(d.last_donated) === 0);
-  const waiting = list.filter((d) => daysUntilEligible(d.last_donated) > 0);
+  // এই খোঁজে মোট কতজন আর এখন কতজন পারবেন (ট্যাবের সংখ্যা), আর এই পাতার তালিকা
+  const sampleNow = sample ? sample.list.filter((d) => daysUntilEligible(d.last_donated) === 0) : [];
+  const matched = sample ? sample.list.length : res.ok ? res.matched : 0;
+  const matchedNow = sample ? sampleNow.length : res.ok ? res.matchedNow : 0;
+  const shown = nowOnly ? matchedNow : matched;
+  const pages = Math.max(1, Math.ceil(shown / PER));
+  const list: (Donor | SampleDonor)[] = sample
+    ? (nowOnly ? sampleNow : sample.list).slice((page - 1) * PER, page * PER)
+    : res.ok ? res.donors : [];
 
   const user = await getCurrentUser();
   const me = user ? await getMyDonor(user.id) : null;
@@ -97,7 +106,7 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
   const state: FilterState = { q: "", district: district ?? "all", group, sort: "" };
   const qs = (patch: Record<string, string>) => {
     const p = new URLSearchParams();
-    for (const [k, v] of Object.entries({ district: dParam, group, ...patch })) if (v) p.set(k, v);
+    for (const [k, v] of Object.entries({ district: dParam, group, now: nowOnly ? "1" : "", ...patch })) if (v) p.set(k, v);
     const s = p.toString();
     return `/blood${s ? `?${s}` : ""}`;
   };
@@ -142,68 +151,74 @@ export default async function BloodPage({ searchParams }: { searchParams: SP }) 
           <p className="mt-4 flex items-start gap-2 border-t border-border pt-4 text-sm text-muted"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" aria-hidden /> {t.private}</p>
         </section>
 
-        {/* ২. ফলাফল */}
+        {/* ২. "রক্ত চাই" — তালিকার উপরে সরু এক সারি, তালিকার জায়গা নেয় না */}
+        {res.ok && (
+          <section className="mt-6 hidden gap-5 rounded-card border border-border bg-surface p-4 sm:flex sm:items-center sm:px-6">
+            <span aria-hidden className="hidden h-10 w-10 shrink-0 place-items-center rounded-full bg-emergency-soft text-emergency sm:grid"><Droplet className="h-5 w-5" /></span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">{t.want(group)}</p>
+              <p className="text-sm text-muted">{t.wantText}</p>
+              {group && canReceiveFrom[group as BloodGroup].length > 1 && (
+                <p className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-muted">
+                  {t.compat(group)}
+                  {canReceiveFrom[group as BloodGroup].filter((g) => g !== group).map((g) => (
+                    <Link key={g} href={qs({ group: g })} scroll={false} className="inline-flex min-h-8 items-center rounded-full border border-border px-2.5 font-medium text-emergency hover:border-emergency/40 hover:bg-emergency-soft">{g}</Link>
+                  ))}
+                </p>
+              )}
+            </div>
+            <AskButton group={group} className="hidden min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-emergency px-6 font-medium text-surface transition hover:bg-emergency-hover lg:inline-flex"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
+          </section>
+        )}
+
+        {/* ৩. তালিকা — অনেক রক্তদাতার জন্য: ট্যাব, ঘন কার্ড (কম্পিউটারে এক সারিতে ৩টি), পাতা ভাগ */}
         <section data-no-reveal aria-live="polite" className="mt-8">
           {!res.ok ? (
             <StateBox icon={<WifiOff className="h-7 w-7" aria-hidden />} title={t.errTitle} text={t.errText} />
-          ) : list.length === 0 ? (
-            <StateBox icon={<SearchX className="h-7 w-7" aria-hidden />} title={t.noneTitle} text={t.noneText}>
-              <AskButton group={group} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-emergency px-6 font-medium text-surface hover:bg-emergency-hover"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
-            </StateBox>
           ) : (
-            <div className="grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
-              <div className="min-w-0">
-                {/* ফলাফলের মাথা: এক জায়গায় সব তথ্য */}
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-3">
-                  <h2 className="font-heading text-lg font-medium">
-                    {t.results} <span className="text-muted">· {where}</span>
-                  </h2>
-                  {!samples && <p className="text-sm text-muted">{t.stats(num(lang, res.total), num(lang, res.available))}</p>}
-                </div>
-                {(samples || (widened && place)) && (
-                  <div className="mt-3 flex flex-wrap gap-2 text-sm text-muted">
-                    {samples && <span>{t.sampleNote}</span>}
-                    {widened && place && <span>{t.widened(place)}</span>}
-                  </div>
-                )}
-
-                {ready.length > 0 && (
-                  <div className="mt-5">
-                    <h3 className="mb-3 flex items-center gap-2 text-[0.95rem] font-medium text-primary-ink"><CircleCheck className="h-4 w-4" aria-hidden /> {t.readyH(num(lang, ready.length))}</h3>
-                    <ul className="grid gap-3 sm:grid-cols-2">{ready.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
-                  </div>
-                )}
-                {waiting.length > 0 && (
-                  <div className="mt-7">
-                    <h3 className="mb-3 text-[0.95rem] font-medium text-muted">{t.waitH(num(lang, waiting.length))}</h3>
-                    <ul className="grid gap-3 sm:grid-cols-2">{waiting.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
-                  </div>
-                )}
-              </div>
-
-              {/* ৩. কাউকে না বাছলে একটাই অনুরোধ */}
-              <aside className="rounded-card border border-border bg-surface p-5 lg:sticky lg:top-32">
-                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-emergency-soft text-emergency"><Droplet className="h-5 w-5" /></span>
-                <p className="mt-3 font-heading text-lg font-medium">{t.want(group)}</p>
-                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{t.wantText}</p>
-                <AskButton group={group} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emergency px-5 font-medium text-surface transition hover:bg-emergency-hover"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
-                {group && canReceiveFrom[group as BloodGroup].length > 1 && (
-                  <div className="mt-5 border-t border-border pt-4">
-                    <p className="text-sm text-muted">{t.compat(group)}</p>
-                    <p className="mt-2 flex flex-wrap gap-1.5">
-                      {canReceiveFrom[group as BloodGroup].filter((g) => g !== group).map((g) => (
-                        <Link key={g} href={qs({ group: g })} scroll={false} className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm font-medium text-emergency hover:border-emergency/40 hover:bg-emergency-soft">{g}</Link>
-                      ))}
-                    </p>
-                  </div>
-                )}
-                <ol className="mt-5 space-y-2.5 border-t border-border pt-4 text-sm text-muted">
-                  {t.how.map((s, i) => (
-                    <li key={s} className="flex items-center gap-2.5"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-background text-xs font-medium text-text">{num(lang, i + 1)}</span>{s}</li>
+            <>
+              <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-border">
+                <h2 className="pb-3 font-heading text-lg font-medium">
+                  {t.results} <span className="text-muted">· {where}</span>
+                </h2>
+                <nav aria-label={t.results} className="-mb-px flex gap-5 text-[0.95rem]">
+                  {[{ on: !nowOnly, label: t.tabAll, n: matched, href: qs({ now: "" }) }, { on: nowOnly, label: t.tabNow, n: matchedNow, href: qs({ now: "1" }) }].map((x) => (
+                    <Link key={x.label} href={x.href} scroll={false} aria-current={x.on ? "page" : undefined}
+                      className={cn("flex min-h-11 items-center gap-1.5 border-b-2 pb-2.5 transition", x.on ? "border-emergency font-medium text-text" : "border-transparent text-muted hover:text-text")}>
+                      {x.label} <span className={cn("rounded-full px-2 text-xs leading-5", x.on ? "bg-emergency-soft text-emergency" : "bg-background text-muted")}>{num(lang, x.n)}</span>
+                    </Link>
                   ))}
-                </ol>
-              </aside>
-            </div>
+                </nav>
+              </div>
+              {(samples || (widened && place)) && (
+                <p className="mt-3 text-sm text-muted">{[samples && t.sampleNote, widened && place && t.widened(place)].filter(Boolean).join(" ")}</p>
+              )}
+
+              {list.length === 0 ? (
+                <div className="mt-5">
+                  <StateBox icon={<SearchX className="h-7 w-7" aria-hidden />} title={t.noneTitle} text={t.noneText}>
+                    <AskButton group={group} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-emergency px-6 font-medium text-surface hover:bg-emergency-hover"><Droplet className="h-5 w-5" aria-hidden /> {t.wantShort(group)}</AskButton>
+                  </StateBox>
+                </div>
+              ) : (
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{list.map((d) => <li key={d.id} className="flex min-w-0">{card(d)}</li>)}</ul>
+              )}
+
+              {pages > 1 && (
+                <nav aria-label={t.pagesL} className="mt-6 flex items-center justify-center gap-3 text-[0.95rem]">
+                  {page > 1 ? <Link href={qs({ page: String(page - 1) })} className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 hover:border-emergency/40">{t.prev}</Link> : <span className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-muted/50">{t.prev}</span>}
+                  <span className="text-muted">{t.pageOf(num(lang, Math.min(page, pages)), num(lang, pages))}</span>
+                  {page < pages ? <Link href={qs({ page: String(page + 1) })} className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 hover:border-emergency/40">{t.next}</Link> : <span className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-muted/50">{t.next}</span>}
+                </nav>
+              )}
+
+              {/* কীভাবে কাজ করে — ছোট করে, তালিকার নিচে */}
+              <ol className="mt-8 grid gap-2 text-sm text-muted sm:grid-cols-3">
+                {t.how.map((s, i) => (
+                  <li key={s} className="flex items-center gap-2.5 rounded-btn bg-surface px-3 py-2.5 ring-1 ring-border"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-background text-xs font-medium text-text">{num(lang, i + 1)}</span>{s}</li>
+                ))}
+              </ol>
+            </>
           )}
         </section>
 

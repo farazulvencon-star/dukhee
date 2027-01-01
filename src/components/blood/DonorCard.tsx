@@ -34,8 +34,8 @@ export default function DonorCard({ d, lang, sample, displayName, areaLabel }: {
   const name = displayName ?? d.name;
 
   return (
-    <article className={cn("flex w-full min-w-0 items-center gap-3.5 rounded-card border border-border bg-surface p-4 transition hover:border-emergency/25", !ready && "bg-background/60")}>
-      <span aria-label={d.blood_group} className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-full text-lg font-semibold", ready ? "bg-emergency-soft text-emergency" : "bg-surface text-muted ring-1 ring-border")}>
+    <article className={cn("flex w-full min-w-0 items-center gap-3 rounded-card border border-border bg-surface px-3.5 py-3 transition hover:border-emergency/25", !ready && "bg-background/60")}>
+      <span aria-label={d.blood_group} className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-full text-base font-semibold", ready ? "bg-emergency-soft text-emergency" : "bg-surface text-muted ring-1 ring-border")}>
         {d.blood_group}
       </span>
       <div className="min-w-0 flex-1">
